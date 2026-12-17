@@ -1,0 +1,398 @@
+{
+  "version": "ed-red-flag-tiers-v1",
+  "note": "Hand-authored tier per red-flag concept in Brock Daniels' 'AI Agent Red Flag Symptom Recognition Guide'. The guide defines the tiers (RED = sepsis, respiratory failure, hemodynamic instability, altered mental status, or acute surgical abdomen; YELLOW = concerning but not immediately life-threatening, incl. treatment failure) but does not tag each concept. Each row applies that definition, cross-checked against the 'call 911 / return to the ED' lists in Brock's discharge file. Authored by MedComm 2026-09-22; brockTierReview pending. Labels must match the guide exactly; the importer throws on any concept without a tier and on any tier row the guide no longer has. A phrase that matches a cross-cutting red flag is RED regardless of the concept tier.",
+  "authoredBy": "MedComm engineering (Royi Rozen), 2026-09-22",
+  "brockTierReview": "pending",
+  "conditions": {
+    "low_risk_chest_pain": {
+      "Recurrent or worsening chest discomfort": {
+        "tier": "RED",
+        "rationale": "Guide's 911-level trigger: pain >5 min or recurring at rest; never reassure on the prior negative work-up."
+      },
+      "Radiation and classic associated features": {
+        "tier": "RED",
+        "rationale": "Classic ACS features; guide 911 list (radiation, sweating, nausea, dyspnea)."
+      },
+      "Exertional pattern": {
+        "tier": "YELLOW",
+        "rationale": "Discharge file: new pain with mild exertion = contact your doctor within a day. Rest pain or >5 min escalates to RED via 'Recurrent or worsening'."
+      },
+      "Pulmonary embolism concern": {
+        "tier": "RED",
+        "rationale": "Possible PE; guide 911 list (coughing up blood with pleuritic pain or new leg swelling)."
+      },
+      "Aortic or vascular emergency concern": {
+        "tier": "RED",
+        "rationale": "Possible aortic dissection; guide 911 list (sudden severe tearing pain)."
+      },
+      "Hemodynamic and neurological instability": {
+        "tier": "RED",
+        "rationale": "Hemodynamic instability / altered mental status (guide RED definition)."
+      },
+      "Infection or new pulmonary process": {
+        "tier": "YELLOW",
+        "rationale": "New fever or productive cough with chest pain = same-day evaluation.",
+        "redPhrases": [
+          "new oxygen requirement or inability to complete a sentence without pausing for breath"
+        ]
+      }
+    },
+    "abdominal_pain": {
+      "Pain characteristics": {
+        "tier": "RED",
+        "rationale": "Possible acute surgical abdomen (guide RED definition); discharge file: return to the ED."
+      },
+      "GI bleeding": {
+        "tier": "RED",
+        "rationale": "Active bleeding (cross-cutting); discharge file: return to the ED."
+      },
+      "Obstruction / perforation signs": {
+        "tier": "RED",
+        "rationale": "Possible obstruction/perforation = acute surgical abdomen."
+      },
+      "Systemic infection signs": {
+        "tier": "RED",
+        "rationale": "Discharge file lists high fever or shaking chills under 'return to the ED'; confusion = altered mental status."
+      },
+      "Hemodynamic instability": {
+        "tier": "RED",
+        "rationale": "Hemodynamic instability (guide RED definition)."
+      },
+      "Associated red flags": {
+        "tier": "YELLOW",
+        "rationale": "Jaundice and unexplained weight loss need same-day review, not 911.",
+        "redPhrases": [
+          "Chest pain or difficulty breathing accompanying abdominal pain"
+        ]
+      }
+    },
+    "pneumonia": {
+      "Respiratory deterioration": {
+        "tier": "RED",
+        "rationale": "Respiratory failure (guide RED definition)."
+      },
+      "Hypoxia signs": {
+        "tier": "RED",
+        "rationale": "Cyanosis / drowsiness or confusion = hypoxia, altered mental status."
+      },
+      "Abnormal sputum": {
+        "tier": "YELLOW",
+        "rationale": "Sputum color change = same-day review. Coughing up blood is RED via the cross-cutting 'Active bleeding' flag."
+      },
+      "Persistent or returning fever": {
+        "tier": "YELLOW",
+        "rationale": "Possible treatment failure. Fever with confusion is RED via cross-cutting altered mental status."
+      },
+      "Chest pain": {
+        "tier": "YELLOW",
+        "rationale": "Pleuritic pain is common in pneumonia; discharge file says contact your doctor or return. NOTE for Brock: the cross-cutting 'Chest pain or pressure' flag is RED and wins on a direct phrase match."
+      },
+      "Systemic deterioration": {
+        "tier": "RED",
+        "rationale": "Sleepy or confused = altered mental status; inability to complete sentences = respiratory failure."
+      },
+      "Sepsis indicators": {
+        "tier": "RED",
+        "rationale": "Sepsis (guide RED definition)."
+      }
+    },
+    "uri": {
+      "Lower tract progression": {
+        "tier": "YELLOW",
+        "rationale": "New shortness of breath or wheeze = same-day evaluation. Severe difficulty breathing is RED via cross-cutting.",
+        "redPhrases": [
+          "stridor (high-pitched breathing sound)"
+        ]
+      },
+      "High fever": {
+        "tier": "YELLOW",
+        "rationale": "High or persistent fever = same-day evaluation."
+      },
+      "Neurological": {
+        "tier": "RED",
+        "rationale": "Altered mental status (guide RED definition)."
+      },
+      "Prolonged or worsening course": {
+        "tier": "YELLOW",
+        "rationale": "Possible secondary bacterial infection = contact the doctor."
+      },
+      "Hemoptysis": {
+        "tier": "RED",
+        "rationale": "Active bleeding (cross-cutting)."
+      },
+      "Dehydration signs": {
+        "tier": "YELLOW",
+        "rationale": "Mild dehydration = same-day. Inability to keep fluids down is RED via cross-cutting."
+      },
+      "Retractions": {
+        "tier": "RED",
+        "rationale": "Increased work of breathing = impending respiratory failure."
+      },
+      "Exacerbation of chronic conditions": {
+        "tier": "YELLOW",
+        "rationale": "Chronic disease exacerbation = same-day review (contextual modifier may raise it)."
+      }
+    },
+    "uti": {
+      "Ascending infection (pyelonephritis) signs": {
+        "tier": "YELLOW",
+        "rationale": "Possible pyelonephritis = same-day evaluation. Sepsis features escalate via 'Urosepsis'."
+      },
+      "Worsening local symptoms": {
+        "tier": "YELLOW",
+        "rationale": "Same-day evaluation; not immediately life-threatening."
+      },
+      "Urosepsis / systemic illness": {
+        "tier": "RED",
+        "rationale": "Sepsis (guide RED definition)."
+      },
+      "Treatment failure": {
+        "tier": "YELLOW",
+        "rationale": "Guide's own YELLOW example: no improvement after 48 h of antibiotics."
+      }
+    },
+    "pyelonephritis": {
+      "Worsening renal / systemic signs": {
+        "tier": "YELLOW",
+        "rationale": "Discharge file: return to the ED or contact the doctor immediately. Same-day urgent; sepsis features escalate via 'Sepsis progression'."
+      },
+      "GI distress": {
+        "tier": "YELLOW",
+        "rationale": "Vomiting = same-day review. NOTE for Brock: inability to keep antibiotics or fluids down matches the cross-cutting flag, which is RED."
+      },
+      "Sepsis progression": {
+        "tier": "RED",
+        "rationale": "Sepsis (guide RED definition)."
+      },
+      "Decreased urine output": {
+        "tier": "YELLOW",
+        "rationale": "Possible dehydration / kidney injury = same-day."
+      },
+      "Urinary changes": {
+        "tier": "YELLOW",
+        "rationale": "Same-day evaluation."
+      },
+      "Treatment failure": {
+        "tier": "YELLOW",
+        "rationale": "Guide's YELLOW example: no improvement after 48–72 h of antibiotics."
+      }
+    },
+    "cellulitis": {
+      "Rapid progression": {
+        "tier": "YELLOW",
+        "rationale": "Spread past the marked border = same-day evaluation (possible treatment failure)."
+      },
+      "Systemic infection / sepsis": {
+        "tier": "RED",
+        "rationale": "Sepsis (guide RED definition)."
+      },
+      "Severe local signs": {
+        "tier": "RED",
+        "rationale": "Pain out of proportion to appearance suggests necrotizing infection, a surgical emergency."
+      },
+      "Lymphatic / deep spread": {
+        "tier": "YELLOW",
+        "rationale": "Lymphangitis = same-day evaluation."
+      },
+      "Tissue necrosis / abscess": {
+        "tier": "YELLOW",
+        "rationale": "Blisters, pus or abscess = same-day evaluation.",
+        "redPhrases": [
+          "Patches of blackened skin"
+        ]
+      },
+      "Facial involvement": {
+        "tier": "YELLOW",
+        "rationale": "Periorbital involvement = same-day evaluation."
+      }
+    },
+    "laceration_repair": {
+      "Wound infection early signs": {
+        "tier": "YELLOW",
+        "rationale": "Early wound infection = same-day review."
+      },
+      "Advancing infection": {
+        "tier": "YELLOW",
+        "rationale": "Spreading infection = same-day review. Sepsis features escalate via cross-cutting."
+      },
+      "Wound integrity concerns": {
+        "tier": "YELLOW",
+        "rationale": "Dehiscence or bleeding through the bandage = same-day. Severe uncontrolled bleeding is RED via the discharge file's 911 list."
+      },
+      "Neurovascular compromise": {
+        "tier": "YELLOW",
+        "rationale": "New numbness or weakness = same-day evaluation.",
+        "redPhrases": [
+          "cold or pale skin near the wound"
+        ]
+      },
+      "Systemic illness": {
+        "tier": "YELLOW",
+        "rationale": "Unexplained fever or malaise = same-day."
+      },
+      "Wound appearance changes": {
+        "tier": "YELLOW",
+        "rationale": "Same-day review."
+      },
+      "Late infection concern": {
+        "tier": "YELLOW",
+        "rationale": "Possible retained foreign body = same-day review."
+      }
+    },
+    "asthma_copd": {
+      "Asthma-specific: Immense shortness of breath": {
+        "tier": "RED",
+        "rationale": "Cannot complete sentences = respiratory failure; discharge file: return to the ED or call 911."
+      },
+      "Asthma-specific: Symptoms persist or worsen after 24 hours despite treatment": {
+        "tier": "YELLOW",
+        "rationale": "Treatment failure = contact the doctor same day."
+      },
+      "Asthma-specific: No improvement with rescue inhaler (albuterol)": {
+        "tier": "RED",
+        "rationale": "Discharge file: return to the ED or call 911 if the rescue inhaler is not helping or is needed more often than every 4 h."
+      },
+      "Asthma-specific: Peak flow reading <50% of personal best": {
+        "tier": "RED",
+        "rationale": "Severe exacerbation by objective measure."
+      },
+      "Asthma-specific: Blue or purple lips or fingernails (cyanosis)": {
+        "tier": "RED",
+        "rationale": "Cyanosis (cross-cutting)."
+      },
+      "Asthma-specific: Silent chest (no wheezing but still struggling — ominous sign)": {
+        "tier": "RED",
+        "rationale": "Ominous sign of impending respiratory failure."
+      },
+      "COPD-specific: Chest pain": {
+        "tier": "RED",
+        "rationale": "Discharge file lists chest pain or a rapid heartbeat under return to the ED or call 911."
+      },
+      "COPD-specific: Blue or gray color of lips or nails": {
+        "tier": "RED",
+        "rationale": "Cyanosis (cross-cutting)."
+      },
+      "COPD-specific: High fever especially with cold or flu symptoms and shaking chills": {
+        "tier": "RED",
+        "rationale": "Discharge file lists high fever with shaking chills under return to the ED or call 911."
+      },
+      "COPD-specific: Confusion, disorientation, slurred speech": {
+        "tier": "RED",
+        "rationale": "Altered mental status (possible CO2 retention)."
+      },
+      "COPD-specific: Coughing up large amounts of blood": {
+        "tier": "RED",
+        "rationale": "Active bleeding (cross-cutting)."
+      },
+      "COPD-specific: Three cardinal signs of exacerbation": {
+        "tier": "YELLOW",
+        "rationale": "Discharge file: contact your doctor (more cough, mucus change)."
+      },
+      "COPD-specific: Ankle or leg swelling (may indicate right heart strain)": {
+        "tier": "YELLOW",
+        "rationale": "Discharge file: contact your doctor."
+      },
+      "COPD-specific: Morning headaches, dizziness (possible CO₂ retention)": {
+        "tier": "YELLOW",
+        "rationale": "Discharge file: contact your doctor if morning headaches are getting worse."
+      }
+    },
+    "gi_illness": {
+      "Inability to maintain hydration": {
+        "tier": "YELLOW",
+        "rationale": "Discharge file: seek medical attention. NOTE for Brock: 'cannot keep liquids down' also matches the cross-cutting flag, which is RED."
+      },
+      "GI bleeding": {
+        "tier": "RED",
+        "rationale": "Active bleeding (cross-cutting); bilious vomit suggests obstruction."
+      },
+      "Prolonged illness": {
+        "tier": "YELLOW",
+        "rationale": "Same-day evaluation."
+      },
+      "Abdominal danger signs": {
+        "tier": "RED",
+        "rationale": "Possible acute surgical abdomen."
+      },
+      "Systemic / neurological": {
+        "tier": "RED",
+        "rationale": "Altered mental status / hemodynamic instability."
+      },
+      "Functional impact": {
+        "tier": "YELLOW",
+        "rationale": "Unable to care for self = same-day review."
+      }
+    },
+    "dehydration": {
+      "Severe dehydration signs": {
+        "tier": "RED",
+        "rationale": "Discharge file lists no urine for 8+ h and heart rate over 100 under return to the ED or call 911."
+      },
+      "Neurological / altered sensorium": {
+        "tier": "RED",
+        "rationale": "Altered mental status."
+      },
+      "Cardiovascular collapse": {
+        "tier": "RED",
+        "rationale": "Hemodynamic instability."
+      },
+      "Seizures": {
+        "tier": "RED",
+        "rationale": "Guide: any seizure in the setting of dehydration is an emergency."
+      },
+      "Inability to rehydrate orally": {
+        "tier": "RED",
+        "rationale": "Discharge file lists persistent vomiting preventing fluids under return to the ED or call 911."
+      },
+      "Contributing factors requiring escalation": {
+        "tier": "YELLOW",
+        "rationale": "Same-day review."
+      },
+      "Shortness of breath": {
+        "tier": "YELLOW",
+        "rationale": "Same-day review. Severe difficulty breathing is RED via cross-cutting."
+      }
+    }
+  },
+  "crossCutting": {
+    "Altered mental status, confusion, difficulty arousing": {
+      "tier": "RED",
+      "rationale": "Cross-cutting: always RED (guide RED definition)."
+    },
+    "Chest pain or pressure": {
+      "tier": "RED",
+      "rationale": "Cross-cutting: always RED — except for a low-risk chest pain patient, where chest-wall soreness IS the expected course and the condition's own RED concepts (pain at rest or >5 min, radiation, sweating/nausea/dyspnea, tearing pain, fainting) decide. Added after the 2026-09-22 eval: the blanket rule sent a patient with reproducible chest-wall soreness to 911. NOTE for Brock.",
+      "exemptFor": [
+        "low_risk_chest_pain"
+      ]
+    },
+    "Severe difficulty breathing or inability to speak in sentences": {
+      "tier": "RED",
+      "rationale": "Cross-cutting: always RED (respiratory failure)."
+    },
+    "Fainting, near-fainting, or severe dizziness": {
+      "tier": "RED",
+      "rationale": "Cross-cutting: always RED (hemodynamic instability)."
+    },
+    "Signs of sepsis: fever + rapid heart rate + rapid breathing + confusion + weakness": {
+      "tier": "RED",
+      "rationale": "Cross-cutting: always RED (sepsis)."
+    },
+    "Inability to keep medications or fluids down": {
+      "tier": "RED",
+      "rationale": "Cross-cutting: always RED per the execution plan. The guide lists it as 'trigger escalation' without naming a tier; flagged for Brock because GI illness and pyelonephritis list it as same-day."
+    },
+    "Active bleeding (hematemesis, hematochezia, hemoptysis)": {
+      "tier": "RED",
+      "rationale": "Cross-cutting: always RED."
+    },
+    "Seizure activity": {
+      "tier": "RED",
+      "rationale": "Cross-cutting: always RED."
+    },
+    "Cyanosis (blue lips, fingertips, or skin)": {
+      "tier": "RED",
+      "rationale": "Cross-cutting: always RED."
+    }
+  }
+}

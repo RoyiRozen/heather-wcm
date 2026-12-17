@@ -1,0 +1,37 @@
+{
+  "note": "Which ED knowledge-bank conditions each organization's patients may be answered from. Keyed by organizations.slug. An org not listed gets `default`. All 11 conditions are always loaded and validated; only enabled ones reach a prompt or an answer. WCM ED = the 5 conditions Dele's discharge instructions cover. `virtualUrgentCare` per org: the booking link/phone Heather may offer for GREEN/YELLOW situations only (never RED); null = not offered. [ROYI] WCM's link is owed. `clinical-studio` = the synthetic test org Clinical Studio and /try calls run in (WCM's 5 plus `gi_illness`, added Dec 2, 2026 for the /try diarrhea and nausea/vomiting cases; `demo` too). WCM is unchanged.",
+  "default": [],
+  "sites": {
+    "wcm": [
+      "low_risk_chest_pain",
+      "abdominal_pain",
+      "uti",
+      "cellulitis",
+      "pneumonia"
+    ],
+    "demo": [
+      "low_risk_chest_pain",
+      "abdominal_pain",
+      "uti",
+      "cellulitis",
+      "pneumonia",
+      "gi_illness"
+    ],
+    "clinical-studio": [
+      "low_risk_chest_pain",
+      "abdominal_pain",
+      "uti",
+      "cellulitis",
+      "pneumonia",
+      "gi_illness"
+    ]
+  },
+  "virtualUrgentCare": {
+    "wcm": null,
+    "demo": {
+      "label": "Virtual urgent care (demo)",
+      "url": "https://example.org/virtual-urgent-care",
+      "phone": null
+    }
+  }
+}

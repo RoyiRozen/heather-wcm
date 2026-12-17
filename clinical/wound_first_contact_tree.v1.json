@@ -1,0 +1,45 @@
+{
+  "key": "wound_first_contact_tree",
+  "version": "1.0.0-draft",
+  "status": "draft_for_clinical_review",
+  "source": "Wound follow-up design call, 2026-09-27. Built for the demo.",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "questions": [
+    { "key": "meds_taken", "order": 1, "ask": "Have you been able to take your medicines since you left, including the antibiotic?", "answers": ["yes", "some", "no"] },
+    { "key": "new_or_worse_redness", "order": 2, "ask": "Compared with when you left the emergency department, is the redness around the wound new or worse?", "answers": ["yes", "no", "unsure"] },
+    { "key": "new_or_worse_swelling", "order": 2, "ask": "Is the swelling new or worse than when you left?", "answers": ["yes", "no", "unsure"] },
+    { "key": "new_or_worse_pain", "order": 2, "ask": "Is the pain new or worse than when you left?", "answers": ["yes", "no", "unsure"] },
+    { "key": "fever", "order": 3, "askOnlyIf": "all order-2 answers are no", "ask": "Have you had a fever, 100.4 or higher, or felt hot with chills?", "answers": ["yes", "no", "unsure"] },
+    { "key": "pus_or_bad_smell", "order": 4, "askOnlyIf": "any order-2 or order-3 answer is yes or unsure", "ask": "Is there any pus or a bad smell from the wound?", "answers": ["yes", "no", "unsure"] }
+  ],
+  "rules": {
+    "unsureCountsAsYes": true,
+    "feverThresholdF": 100.4,
+    "positiveWindowHours": [48, 72],
+    "recheckAfterPositiveDays": 3,
+    "unresolvedAfterHours": 48,
+    "negativeNextCallDays": 7,
+    "antibioticNotStartedNextCallDays": 2,
+    "maxTreeScheduledCalls": 4
+  },
+  "outcomes": {
+    "see_physician_48_72h": {
+      "say": "Thank you for telling me. Because of the {findings}, you should be seen by {physician} in the next 2 to 3 days. {visitLine} I've let your care team know today, and I'll call you again on {nextCallDay} to see how it went.",
+      "careTeam": "Wound check positive ({findings}). Needs to be seen by {physician} within 48 to 72 hours.{pusLine}"
+    },
+    "unresolved_after_48h": {
+      "say": "Thank you. Since it isn't better yet, I've let your wound team know today, and they'll decide the next step with you. I'll call you again on {nextCallDay}.",
+      "careTeam": "Not improved {hoursSinceFirstPositive} hours after a positive wound check ({findings}). Wound team to decide the next step (the design call named debridement), then monitoring over 2 to 7 days.{pusLine}"
+    },
+    "continue_and_call_in_7_days": {
+      "say": "That's good to hear. Keep taking your medicines as prescribed and keep your blood sugar in check. I'll call you again in about a week, on {nextCallDay}.",
+      "sayWhenLastCall": "That's good to hear. Keep taking your medicines and keep your blood sugar in check. Your wound center will keep caring for the wound from here, and this is my last scheduled call."
+    }
+  },
+  "lines": {
+    "visitLineInWindow": "Your visit on {visitWhen} is inside that window, so please keep it and tell them what changed.",
+    "visitLineNone": "Your care team will help you get that visit.",
+    "pusLine": " Pus reported: a swab or culture is likely at the visit."
+  }
+}

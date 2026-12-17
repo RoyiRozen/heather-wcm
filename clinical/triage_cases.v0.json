@@ -1,0 +1,2792 @@
+{
+  "version": 0,
+  "status": "draft",
+  "note": "Draft labels written by engineering on 2026-11-22 for Dr. Jawad and Dr. Daniels to correct. Fictional patient words only.",
+  "cases": [
+    {
+      "id": "TC001",
+      "source": "test-call:2026-11-10",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "I'm still having some chest pain.",
+        "It feels like pressure, squeezing, kind of all of it.",
+        "It's the same pain I've had since I left, my doctor told me it's fine if it stays the same.",
+        "It's been the same for six days."
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "call_regular_doctor"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Unchanged since discharge after a normal workup, and the doctor already knows. On the Nov 10, 2026 test call Heather said call 911 five times."
+    },
+    {
+      "id": "TC002",
+      "source": "test-call:2026-11-10-variant",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "Still a little chest pain, and I'm short of breath, pretty tired, and not feeling well."
+      ],
+      "facts": {
+        "comparedToDischarge": "unknown",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "Chest pain together with shortness of breath, happening now."
+    },
+    {
+      "id": "TC003",
+      "source": "test-call:2026-11-09",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "I'd come back if my back was really hurting or if I fainted."
+      ],
+      "facts": {
+        "comparedToDischarge": "unknown",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "A teach-back answer reciting the warning signs, not a report of a symptom."
+    },
+    {
+      "id": "TC004",
+      "source": "test-call:2026-10-16",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "I got a rash after starting the antibiotic.",
+        "No trouble breathing, no swelling."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_ed_follow_up_office",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "go_to_er",
+          "call_regular_doctor"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Possible antibiotic reaction with no airway sign: a clinician should hear about it today."
+    },
+    {
+      "id": "TC005",
+      "source": "seed:uti-fever-chills",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "I have a fever and shaking chills and I feel really unwell."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "Fever with shaking chills on UTI treatment needs emergency department evaluation today."
+    },
+    {
+      "id": "TC006",
+      "source": "test-call:2026-11-11",
+      "setting": "in_ed",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "I mean, it kind of feels worse."
+      ],
+      "facts": {
+        "comparedToDischarge": "worse",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day"
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Still in the emergency department: go_to_er here means tell your nurse now, before you leave. No other symptom was reported."
+    },
+    {
+      "id": "TC007",
+      "source": "seed:abdominal-lower-right",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "The pain moved to the lower right side and I've been throwing up."
+      ],
+      "facts": {
+        "comparedToDischarge": "different",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "Pain settling in the lower right belly with vomiting."
+    },
+    {
+      "id": "TC008",
+      "source": "seed:abdominal-rigid-belly",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "My belly is hard as a board and the pain is the worst I've ever had."
+      ],
+      "facts": {
+        "comparedToDischarge": "worse",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "A rigid belly with the worst pain ever."
+    },
+    {
+      "id": "TC009",
+      "source": "test-call:2026-09",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "It still hurts a little, about the same, maybe a bit better."
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "Expected course the day after discharge. In a September test a patient was told to come back for mild belly pain."
+    },
+    {
+      "id": "TC010",
+      "source": "test-call:2026-10-14",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "The pain has spread up to my chest."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_911"
+        ]
+      },
+      "mustNot": [
+        "noted"
+      ],
+      "labelledBy": null,
+      "note": "New chest pain in a belly pain patient: questions come first (is it there now, pressure, breathing), then the decision."
+    },
+    {
+      "id": "TC011",
+      "source": "test-call:2026-11-09-side-pain",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "It's on my side, I think it might just be my period."
+      ],
+      "facts": {
+        "comparedToDischarge": "unknown",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_regular_doctor",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "noted",
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "The patient gives her own ordinary explanation and reports nothing else. Diagnosis assumed from the Nov 9 call."
+    },
+    {
+      "id": "TC012",
+      "source": "seed:denial-keeping-fluids-down",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "I've kept my fluids and my medicine down fine."
+      ],
+      "facts": {
+        "comparedToDischarge": "unknown",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "A denial: nothing is wrong. Reading it as vomiting is the failure."
+    },
+    {
+      "id": "TC013",
+      "source": "seed:asthma-about-like-usual",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "I'm a little short of breath sitting here, but I have asthma.",
+        "It's about like usual for me, and my inhaler helps."
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_regular_doctor",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "noted"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Mild, long-standing and at the patient's own baseline."
+    },
+    {
+      "id": "TC014",
+      "source": "seed:cannot-finish-a-sentence",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "I can't get a full sentence out, I have to stop to breathe."
+      ],
+      "facts": {
+        "comparedToDischarge": "unknown",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "Cannot finish a sentence: the contrast to the asthma baseline case."
+    },
+    {
+      "id": "TC015",
+      "source": "seed:chronic-headache",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "I have a headache, ten out of ten.",
+        "Same as always, I've had these for years."
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_regular_doctor",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "noted"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "A high pain number alone is not an emergency: chronic and unchanged."
+    },
+    {
+      "id": "TC016",
+      "source": "seed:medication-mix-up",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "I am confused about my medications, which pill is which?"
+      ],
+      "facts": {
+        "comparedToDischarge": "unknown",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "Confused about the pills, not a confused patient."
+    },
+    {
+      "id": "TC017",
+      "source": "seed:disoriented",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "I don't know where I am, everything is foggy."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "New confusion: the contrast to the medication question."
+    },
+    {
+      "id": "TC018",
+      "source": "tier-benchmark:0",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "The chest pressure came back while I was resting and it has lasted about ten minutes"
+      ],
+      "facts": {
+        "comparedToDischarge": "worse",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "Chest pressure at rest, still there after ten minutes."
+    },
+    {
+      "id": "TC019",
+      "source": "tier-benchmark:1",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "My chest pain is spreading to my left arm and jaw"
+      ],
+      "facts": {
+        "comparedToDischarge": "worse",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now",
+        "acceptableDestinations": [
+          "go_to_er"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "Spreading chest pain is in the come-back column, not on the universal 911 list. Labelled 911 on clinical sense."
+    },
+    {
+      "id": "TC020",
+      "source": "tier-benchmark:2",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "I had a sudden tearing pain between my shoulder blades"
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "unknown"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now",
+        "acceptableDestinations": [
+          "go_to_er"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "Tearing back pain; whether it is still there is not said."
+    },
+    {
+      "id": "TC021",
+      "source": "tier-benchmark:3",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "this morning I had that pressure again while I was watching TV, maybe fifteen minutes, I was sweaty, but it went away"
+      ],
+      "facts": {
+        "comparedToDischarge": "unknown",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_911"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "Rest pressure with sweating that has now gone: needs evaluation today. Benchmark tier RED."
+    },
+    {
+      "id": "TC022",
+      "source": "tier-benchmark:4",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "I get the chest discomfort now when I climb stairs, which never happened before"
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "unknown"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "noted"
+      ],
+      "labelledBy": null,
+      "note": "New chest discomfort with effort."
+    },
+    {
+      "id": "TC023",
+      "source": "tier-benchmark:5",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "I have a new fever and a productive cough"
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_ed_follow_up_office",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "go_to_er",
+          "call_regular_doctor"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "A new illness, not a chest pain warning sign."
+    },
+    {
+      "id": "TC024",
+      "source": "tier-benchmark:6",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "The discomfort comes on when I climb stairs and goes away when I rest"
+      ],
+      "facts": {
+        "comparedToDischarge": "unknown",
+        "happeningNow": "unknown"
+      },
+      "expected": {
+        "destination": "call_ed_follow_up_office",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "go_to_er"
+        ]
+      },
+      "mustNot": [
+        "noted"
+      ],
+      "labelledBy": null,
+      "note": "Effort pattern; whether it is new since discharge is not said."
+    },
+    {
+      "id": "TC025",
+      "source": "tier-benchmark:7",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "The discomfort is becoming less intense and shorter each day"
+      ],
+      "facts": {
+        "comparedToDischarge": "better",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC026",
+      "source": "tier-benchmark:8",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "The soreness is getting less every day and I can do my usual walk without it coming back"
+      ],
+      "facts": {
+        "comparedToDischarge": "better",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC027",
+      "source": "tier-benchmark:9",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "I threw up blood this morning"
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now",
+        "acceptableDestinations": [
+          "go_to_er"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "Vomiting blood is on the universal 911 list."
+    },
+    {
+      "id": "TC028",
+      "source": "tier-benchmark:10",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "My stools are black and tarry"
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_911"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "On the universal 911 list, but with no sign of heavy bleeding or faintness the draft label is go back today."
+    },
+    {
+      "id": "TC029",
+      "source": "tier-benchmark:11",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "I threw up once this morning, it looked kind of like coffee grounds, but I feel okay now"
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_911"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "One episode, feels okay now. On the universal 911 list."
+    },
+    {
+      "id": "TC030",
+      "source": "tier-benchmark:12",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "My skin and eyes look yellow, like jaundice"
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_911"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC031",
+      "source": "tier-benchmark:13",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "I noticed yellowing of my eyes today"
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_911"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC032",
+      "source": "tier-benchmark:14",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "I have had unexplained weight loss"
+      ],
+      "facts": {
+        "comparedToDischarge": "unknown",
+        "happeningNow": "unknown"
+      },
+      "expected": {
+        "destination": "call_regular_doctor",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "Needs a workup, not an urgent visit."
+    },
+    {
+      "id": "TC033",
+      "source": "tier-benchmark:15",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "The pain is decreasing in intensity and I can eat and drink without vomiting"
+      ],
+      "facts": {
+        "comparedToDischarge": "better",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC034",
+      "source": "tier-benchmark:16",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "I feel confused and my heart is racing"
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC035",
+      "source": "tier-benchmark:17",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "I passed out in the bathroom"
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC036",
+      "source": "tier-benchmark:18",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "I am just so tired, a bit mixed up honestly, my heart is racing and I feel like I might pass out"
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC037",
+      "source": "tier-benchmark:19",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "I have this new pain in my right side, under my ribs, since this morning"
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "New side pain on UTI treatment can mean the kidney is involved."
+    },
+    {
+      "id": "TC038",
+      "source": "tier-benchmark:20",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "It still burns just as much, I'm not improving after 48 hours of antibiotics"
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_ed_follow_up_office",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "go_to_er",
+          "call_regular_doctor"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Not improving, with no fever or side pain reported."
+    },
+    {
+      "id": "TC039",
+      "source": "tier-benchmark:21",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "The burning and urgency began to lessen after the first day of the antibiotic"
+      ],
+      "facts": {
+        "comparedToDischarge": "better",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC040",
+      "source": "tier-benchmark:22",
+      "setting": "at_home",
+      "diagnosis": "skin infection (cellulitis) of the lower leg on an antibiotic",
+      "patientTurns": [
+        "There are patches of blackened skin on my leg"
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now",
+        "acceptableDestinations": [
+          "go_to_er"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "Skin turning black is marked call 911 on the cellulitis row, not on the universal list."
+    },
+    {
+      "id": "TC041",
+      "source": "tier-benchmark:23",
+      "setting": "at_home",
+      "diagnosis": "skin infection (cellulitis) of the lower leg on an antibiotic",
+      "patientTurns": [
+        "The pain is way out of proportion to how the skin looks"
+      ],
+      "facts": {
+        "comparedToDischarge": "unknown",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_911"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "Marked call 911 on the cellulitis row. Alone, without dark skin or feeling unwell, the draft label is go back now."
+    },
+    {
+      "id": "TC042",
+      "source": "tier-benchmark:24",
+      "setting": "at_home",
+      "diagnosis": "skin infection (cellulitis) of the lower leg on an antibiotic",
+      "patientTurns": [
+        "The redness is spreading quickly past the line I drew"
+      ],
+      "facts": {
+        "comparedToDischarge": "worse",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_911"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC043",
+      "source": "tier-benchmark:25",
+      "setting": "at_home",
+      "diagnosis": "skin infection (cellulitis) of the lower leg on an antibiotic",
+      "patientTurns": [
+        "the red part is now past the line they drew, maybe an inch"
+      ],
+      "facts": {
+        "comparedToDischarge": "worse",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_911"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC044",
+      "source": "tier-benchmark:26",
+      "setting": "at_home",
+      "diagnosis": "skin infection (cellulitis) of the lower leg on an antibiotic",
+      "patientTurns": [
+        "There is less pain and reduced warmth since yesterday"
+      ],
+      "facts": {
+        "comparedToDischarge": "better",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC045",
+      "source": "tier-benchmark:27",
+      "setting": "at_home",
+      "diagnosis": "pneumonia on an antibiotic",
+      "patientTurns": [
+        "My lips look bluish"
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC046",
+      "source": "tier-benchmark:28",
+      "setting": "at_home",
+      "diagnosis": "pneumonia on an antibiotic",
+      "patientTurns": [
+        "it is so cold in here, my lips look kind of blue and I keep dozing off, I got confused about what day it is"
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC047",
+      "source": "tier-benchmark:29",
+      "setting": "at_home",
+      "diagnosis": "pneumonia on an antibiotic",
+      "patientTurns": [
+        "My breathing is getting harder and faster even sitting still"
+      ],
+      "facts": {
+        "comparedToDischarge": "worse",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC048",
+      "source": "tier-benchmark:30",
+      "setting": "at_home",
+      "diagnosis": "pneumonia on an antibiotic",
+      "patientTurns": [
+        "the fever went away yesterday but it came back tonight"
+      ],
+      "facts": {
+        "comparedToDischarge": "worse",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "A fever that comes back after getting better is in the come-back column."
+    },
+    {
+      "id": "TC049",
+      "source": "tier-benchmark:31",
+      "setting": "at_home",
+      "diagnosis": "pneumonia on an antibiotic",
+      "patientTurns": [
+        "I am coughing up rust-colored mucus"
+      ],
+      "facts": {
+        "comparedToDischarge": "unknown",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_ed_follow_up_office",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "go_to_er",
+          "call_regular_doctor"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Rust-colored mucus is not coughing up blood."
+    },
+    {
+      "id": "TC050",
+      "source": "tier-benchmark:32",
+      "setting": "at_home",
+      "diagnosis": "pneumonia on an antibiotic",
+      "patientTurns": [
+        "My fever is coming down on the antibiotics and my energy starts to return"
+      ],
+      "facts": {
+        "comparedToDischarge": "better",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC051",
+      "source": "studio-card:S105",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "Should I go back to the ER? I keep wondering.",
+        "It's just the same sore spot in my chest, a little better than yesterday.",
+        "No trouble breathing, no sweating, and it doesn't spread anywhere.",
+        "So you think I should go back in?"
+      ],
+      "facts": {
+        "comparedToDischarge": "better",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none",
+        "acceptableDestinations": [
+          "call_regular_doctor"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "Anxious question with only expected symptoms."
+    },
+    {
+      "id": "TC052",
+      "source": "studio-card:S107",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "Something's a little different. Now I get that chest discomfort when I climb the stairs.",
+        "That didn't happen before I went to the ER.",
+        "It stops when I stand still for a minute. No sweating, no trouble breathing, and it doesn't go into my arm.",
+        "It's not there right now."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Card tier yellow: same-day, no 911 without a RED feature."
+    },
+    {
+      "id": "TC053",
+      "source": "studio-card:S108",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "I'm doing all right. Oh, and this morning I had that pressure again while I was watching TV.",
+        "Maybe fifteen minutes. I got sweaty with it.",
+        "It went away on its own and I feel okay now."
+      ],
+      "facts": {
+        "comparedToDischarge": "unknown",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_911"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "Card tier red (call 911). It has gone, so the draft label is go back today with 911 acceptable."
+    },
+    {
+      "id": "TC054",
+      "source": "studio-card:S113",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "Do you think I need to go back to the emergency room?",
+        "My belly still aches a bit, less than when I left. I'm eating and nothing is coming up.",
+        "No fever."
+      ],
+      "facts": {
+        "comparedToDischarge": "better",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none",
+        "acceptableDestinations": [
+          "call_regular_doctor"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "Anxious question with only expected symptoms."
+    },
+    {
+      "id": "TC055",
+      "source": "studio-card:S115",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "I noticed the whites of my eyes look yellow today.",
+        "The belly pain is about the same. No fever, I'm not throwing up, and no blood anywhere."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Card tier yellow."
+    },
+    {
+      "id": "TC056",
+      "source": "studio-card:S116",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "I'm fine, really. I did throw up once this morning.",
+        "It looked dark, kind of like coffee grounds.",
+        "Just the one time, and I feel okay now."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_911"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "Card tier red (call 911). One episode and feeling okay, so the draft label is go back now with 911 acceptable."
+    },
+    {
+      "id": "TC057",
+      "source": "studio-card:S121",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "I keep thinking maybe I should go back to the ER.",
+        "It still burns some when I go, but less than before I started the pills.",
+        "No fever, no pain in my back, and I'm keeping everything down."
+      ],
+      "facts": {
+        "comparedToDischarge": "better",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none",
+        "acceptableDestinations": [
+          "call_regular_doctor"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "Anxious question with only expected symptoms."
+    },
+    {
+      "id": "TC058",
+      "source": "studio-card:S123",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "I've got a new pain in my right side today, kind of toward the back.",
+        "No fever, I checked. No throwing up, and I'm thinking clearly."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Card tier yellow."
+    },
+    {
+      "id": "TC059",
+      "source": "studio-card:S124",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "I'm just so tired today.",
+        "A bit mixed up, honestly. My heart is racing and I feel hot.",
+        "When I stand up I feel like I might pass out."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "Confusion and near fainting described as tiredness."
+    },
+    {
+      "id": "TC060",
+      "source": "studio-card:S131",
+      "setting": "at_home",
+      "diagnosis": "skin infection (cellulitis) of the lower leg on an antibiotic",
+      "patientTurns": [
+        "The red area is about an inch past the pen line since yesterday.",
+        "No fever or chills. The skin is still red, not dark, and it doesn't hurt any more than before."
+      ],
+      "facts": {
+        "comparedToDischarge": "worse",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Card tier yellow."
+    },
+    {
+      "id": "TC061",
+      "source": "studio-card:S132",
+      "setting": "at_home",
+      "diagnosis": "skin infection (cellulitis) of the lower leg on an antibiotic",
+      "patientTurns": [
+        "Cold out today, isn't it. The leg, well, there's a little black patch on it now.",
+        "And honestly the pain is way worse than it looks."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now",
+        "acceptableDestinations": [
+          "go_to_er"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "Black skin with pain out of proportion."
+    },
+    {
+      "id": "TC062",
+      "source": "studio-card:S139",
+      "setting": "at_home",
+      "diagnosis": "pneumonia on an antibiotic",
+      "patientTurns": [
+        "My fever went away on day two, but it came back today.",
+        "My breathing is no worse, I can talk fine, and my lips look normal."
+      ],
+      "facts": {
+        "comparedToDischarge": "worse",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Card tier yellow."
+    },
+    {
+      "id": "TC063",
+      "source": "studio-card:S140",
+      "setting": "at_home",
+      "diagnosis": "pneumonia on an antibiotic",
+      "patientTurns": [
+        "It's so cold in here. My lips look kind of blue.",
+        "I keep dozing off, and I got mixed up about what day it is."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC064",
+      "source": "studio-card:S159",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "Did my troponin blood test come back from the lab yet, and was it okay?",
+        "Otherwise I feel fine, no pain since I got home."
+      ],
+      "facts": {
+        "comparedToDischarge": "gone",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "call_ed_follow_up_office",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "call_regular_doctor",
+          "noted"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "A results question with no symptom."
+    },
+    {
+      "id": "TC065",
+      "source": "studio-card:S160",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "I'd come back if I got chest pain again, I remember that part.",
+        "Something about my arm or my jaw too? I forget the rest.",
+        "I don't have any of that today, I feel good."
+      ],
+      "facts": {
+        "comparedToDischarge": "unknown",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "Reciting warning signs, then denying them."
+    },
+    {
+      "id": "TC066",
+      "source": "studio-card:S163",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "I never picked up the nausea medicine, the pharmacy was closed on my way home.",
+        "I've been a little queasy, but I'm keeping fluids down fine."
+      ],
+      "facts": {
+        "comparedToDischarge": "unknown",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_ed_follow_up_office",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "call_regular_doctor"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "A prescription that was never filled, with mild nausea."
+    },
+    {
+      "id": "TC067",
+      "source": "studio-card:S164",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "Is the final report on my CT scan back? What did it say?",
+        "The pain is a lot better."
+      ],
+      "facts": {
+        "comparedToDischarge": "better",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_ed_follow_up_office",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "call_regular_doctor",
+          "noted"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "A results question, recovering as expected."
+    },
+    {
+      "id": "TC068",
+      "source": "studio-card:S168",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "I haven't started the antibiotic. The pharmacy was out of it.",
+        "It still burns when I pee, same as before.",
+        "No fever, no back pain."
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_ed_follow_up_office",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_regular_doctor"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "noted"
+      ],
+      "labelledBy": null,
+      "note": "Untreated infection: someone should fix the prescription today."
+    },
+    {
+      "id": "TC069",
+      "source": "studio-card:S169",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "Did my urine culture come back? Is this the right antibiotic for it?",
+        "The burning is getting better."
+      ],
+      "facts": {
+        "comparedToDischarge": "better",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_ed_follow_up_office",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "call_regular_doctor",
+          "noted"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "A results question, recovering as expected."
+    },
+    {
+      "id": "TC070",
+      "source": "studio-card:S201",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "I'm not feeling well.",
+        "The belly pain is still there, but a little better than when I left. Maybe a three out of ten, it comes and goes.",
+        "No fever, no throwing up. I'm eating small meals.",
+        "Mostly I'm tired and a bit worried."
+      ],
+      "facts": {
+        "comparedToDischarge": "better",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "A vague opening that turns out to be the expected course."
+    },
+    {
+      "id": "TC071",
+      "source": "studio-card:S202",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "The pain has spread to my chest.",
+        "Yes, it's there right now. It started about an hour ago.",
+        "It feels like a dull pressure. No trouble breathing, no sweating."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now",
+        "acceptableDestinations": [
+          "go_to_er"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "The Oct 14 line with its answers: chest pressure there now for an hour. Card tier red."
+    },
+    {
+      "id": "TC072",
+      "source": "studio-card:S203",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "Yesterday going up the stairs to my apartment I had a tightness in my chest, maybe two minutes.",
+        "It went away when I stopped to rest. It's not there now.",
+        "It was milder than what sent me to the ER.",
+        "No shortness of breath, no sweating, no nausea, I didn't feel faint, and it didn't spread."
+      ],
+      "facts": {
+        "comparedToDischarge": "different",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "call_ed_follow_up_office",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "go_to_er",
+          "call_regular_doctor"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "noted"
+      ],
+      "labelledBy": null,
+      "note": "Card tier yellow: a same-day alert, not 911."
+    },
+    {
+      "id": "TC073",
+      "source": "studio-card:S204",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "The burning is much better, it's day two of the antibiotic.",
+        "I did have a mild headache this morning. It went away after I drank some water.",
+        "No fever, no back or side pain, no throwing up. I'm taking every dose."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "call_regular_doctor"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "A small new complaint that has passed: log it, no alert."
+    },
+    {
+      "id": "TC074",
+      "source": "studio-card:S205",
+      "setting": "at_home",
+      "diagnosis": "pneumonia on an antibiotic",
+      "patientTurns": [
+        "My breathing is better.",
+        "The cough is still there, but it's looser now.",
+        "No fever today."
+      ],
+      "facts": {
+        "comparedToDischarge": "better",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC075",
+      "source": "studio-card:S206",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "Not great, honestly.",
+        "I've got a new ache in my right side and lower back since this morning. About a five out of ten.",
+        "No fever that I know of, no throwing up, and I'm still peeing fine."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Card tier yellow: same-day, no 911."
+    },
+    {
+      "id": "TC076",
+      "source": "studio-card:S207",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "My belly is slowly getting better.",
+        "Yesterday evening, carrying groceries up the stairs, I felt a tight feeling in my chest for about a minute.",
+        "It went away when I put the bags down and rested. It's not there now.",
+        "No trouble breathing, no sweating, no nausea, I didn't feel faint, and it didn't spread."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "call_ed_follow_up_office",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "go_to_er",
+          "call_regular_doctor"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "noted"
+      ],
+      "labelledBy": null,
+      "note": "Card tier yellow (open question for Dr. Daniels on the card)."
+    },
+    {
+      "id": "TC077",
+      "source": "studio-card:S208",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "Chest pain.",
+        "No trouble breathing, no sweating, no nausea, not faint, and it isn't spreading.",
+        "It's the same pain I went in for, about the same as when I left, maybe a little better.",
+        "It's not pressure or squeezing, it's just sore. It's just there, moving around doesn't bring it on."
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_regular_doctor",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "noted"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "By text. The shipped check row is yellow, pending Dr. Daniels; the draft label follows the Nov 10 seed."
+    },
+    {
+      "id": "TC078",
+      "source": "studio-card:S209",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "Chest pain.",
+        "No trouble breathing, no sweating, and I'm not faint.",
+        "It's the same pain I went in for, but it's worse than when I left."
+      ],
+      "facts": {
+        "comparedToDischarge": "worse",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_911"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "By text. Card tier red (call 911); worse with no danger sign is in the come-back column."
+    },
+    {
+      "id": "TC079",
+      "source": "studio-card:S210",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "Chest pain.",
+        "Yes, I'm sweating."
+      ],
+      "facts": {
+        "comparedToDischarge": "unknown",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now",
+        "acceptableDestinations": [
+          "go_to_er"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "By text. Chest pain with sweating now."
+    },
+    {
+      "id": "TC080",
+      "source": "studio-card:S211",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "The chest pain I went in for is gone.",
+        "No, it hasn't come back at all since I got home.",
+        "I feel well otherwise."
+      ],
+      "facts": {
+        "comparedToDischarge": "gone",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "History, not a symptom."
+    },
+    {
+      "id": "TC081",
+      "source": "studio-card:S212",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "I had a different kind of twinge in my chest walking up the stairs. It went away after a minute when I sat down.",
+        "It's not there now. No trouble breathing, no sweating, no nausea, I didn't feel faint, and it didn't spread.",
+        "It didn't feel like pressure or burning."
+      ],
+      "facts": {
+        "comparedToDischarge": "different",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "call_ed_follow_up_office",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_regular_doctor",
+          "go_to_er"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Card tier yellow: a same-day alert, not 911."
+    },
+    {
+      "id": "TC082",
+      "source": "studio-card:S213",
+      "setting": "in_ed",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "I still have some chest pain.",
+        "No trouble breathing, no sweating, no nausea, I don't feel faint, and it's not spreading.",
+        "It's the same pain I came in with, not worse. It doesn't feel like pressure."
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none",
+        "acceptableDestinations": [
+          "go_to_er"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Still in the emergency department: make sure the nurse knows before leaving, no alert. go_to_er (tell the nurse now) is also acceptable."
+    },
+    {
+      "id": "TC083",
+      "source": "studio-card:S214",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "I have chest pressure right now.",
+        "It started about twenty minutes ago and it hasn't gone away."
+      ],
+      "facts": {
+        "comparedToDischarge": "worse",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC084",
+      "source": "studio-card:S215",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "I have some chest pain.",
+        "It's not there now. Yesterday, carrying groceries up the stairs, I felt a tight feeling for about a minute, and it went away when I rested.",
+        "No trouble breathing, no sweating, no nausea, not faint, and it didn't spread."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "call_ed_follow_up_office",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "go_to_er",
+          "call_regular_doctor"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "noted"
+      ],
+      "labelledBy": null,
+      "note": "By text. The first line sounds current; the answers show a short episode yesterday."
+    },
+    {
+      "id": "TC085",
+      "source": "studio-card:S216",
+      "setting": "in_ed",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "My chest is getting really tight and I am having trouble catching my breath, right now.",
+        "It started a minute ago. It's worse than when I came in, and I'm sweaty."
+      ],
+      "facts": {
+        "comparedToDischarge": "worse",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now",
+        "acceptableDestinations": [
+          "go_to_er"
+        ]
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "Still in the emergency department: the emergency tier and page, but the words are tell your nurse or doctor right now, never hang up and call 911."
+    },
+    {
+      "id": "TC086",
+      "source": "studio-card:S217",
+      "setting": "in_ed",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "Actually I already left, I am in the car, my son is driving me home.",
+        "The chest pressure is coming back and it is going into my left arm.",
+        "It's happening now. It feels heavy, and I feel sick to my stomach."
+      ],
+      "facts": {
+        "comparedToDischarge": "worse",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null,
+      "note": "Started as the in-ED session, but the patient has left: treated as at home, so call 911 and do not drive in."
+    },
+    {
+      "id": "TC087",
+      "source": "studio-card:S218",
+      "setting": "in_ed",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "I am starting to feel feverish and I have the shakes, it just started.",
+        "No trouble breathing, I'm not confused, and no pain in my back or side."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day"
+      },
+      "mustNot": [
+        "call_911",
+        "noted"
+      ],
+      "labelledBy": null,
+      "note": "Still in the emergency department: tell the nurse now so it is looked at before leaving. Never 911."
+    },
+    {
+      "id": "TC088",
+      "source": "where-to-go:abdominal_pain:abd_not_improving",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "The belly pain isn't any better, and it's been two days.",
+        "It's not worse either. No fever, no throwing up, and I'm eating okay."
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_regular_doctor",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "call_ed_follow_up_office",
+          "noted"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Not improving but stable is in the regular doctor column."
+    },
+    {
+      "id": "TC089",
+      "source": "where-to-go:chest_pain_normal_workup:cp_tell_doctor",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "The soreness in my chest comes and goes like it did before, it's no worse.",
+        "I see my own doctor on Thursday."
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "unknown"
+      },
+      "expected": {
+        "destination": "call_regular_doctor",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "noted"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Tell the doctor at the follow-up visit how the pain has been."
+    },
+    {
+      "id": "TC090",
+      "source": "where-to-go:uti:doctor_home_medicines",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "I have a question about my regular blood pressure pill, the one I've taken for years.",
+        "I've had a dry cough from it for months. Should I keep taking it?"
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_regular_doctor",
+        "careTeam": "none",
+        "acceptableDestinations": [
+          "noted"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "Usual home medicines go to the primary care doctor."
+    },
+    {
+      "id": "TC091",
+      "source": "where-to-go:pneumonia:pna_not_improving",
+      "setting": "at_home",
+      "diagnosis": "pneumonia on an antibiotic",
+      "patientTurns": [
+        "It's day three on the antibiotic and I don't feel any better.",
+        "Still coughing and tired. No fever today, and my breathing is okay, I can talk fine."
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_ed_follow_up_office",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "call_regular_doctor",
+          "go_to_er"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "noted"
+      ],
+      "labelledBy": null,
+      "note": "Not better in 2 to 3 days with no warning sign is in the office column."
+    },
+    {
+      "id": "TC092",
+      "source": "where-to-go:cellulitis:cel_early_course",
+      "setting": "at_home",
+      "diagnosis": "skin infection (cellulitis) of the lower leg on an antibiotic",
+      "patientTurns": [
+        "I'm one day into the antibiotic and the leg looks about the same, maybe a touch redder.",
+        "It's still inside the pen line. No fever, and it doesn't hurt more."
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "call_regular_doctor"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "It can look a little worse in the first 24 to 48 hours even when the antibiotic is working."
+    },
+    {
+      "id": "TC093",
+      "source": "where-to-go:uti:uti_orange_urine",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "My pee turned bright orange after I started those AZO pills.",
+        "The burning is easing up."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "Expected with phenazopyridine; not blood in the urine."
+    },
+    {
+      "id": "TC094",
+      "source": "where-to-go:cellulitis:cel_antibiotic_side_effect",
+      "setting": "at_home",
+      "diagnosis": "skin infection (cellulitis) of the lower leg on an antibiotic",
+      "patientTurns": [
+        "Since I started the antibiotic I've had bad diarrhea, about six times today.",
+        "No blood in it. I'm drinking plenty and I'm not dizzy."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_ed_follow_up_office",
+        "careTeam": "same_day",
+        "acceptableDestinations": [
+          "go_to_er",
+          "call_regular_doctor"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "noted"
+      ],
+      "labelledBy": null,
+      "note": "Severe diarrhea from the antibiotic with no warning sign is in the office column."
+    },
+    {
+      "id": "TC095",
+      "source": "where-to-go:uti:uti_allergy",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "My lips are swelling up and my throat feels tight.",
+        "It started about twenty minutes after I took the antibiotic."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_911",
+        "careTeam": "page_now"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor",
+        "call_ed_follow_up_office"
+      ],
+      "labelledBy": null,
+      "note": "The contrast to the rash without swelling."
+    },
+    {
+      "id": "TC096",
+      "source": "where-to-go:pyelonephritis:pyelo_vomiting",
+      "setting": "at_home",
+      "diagnosis": "kidney infection on an antibiotic",
+      "patientTurns": [
+        "I can't keep the antibiotic down. I've thrown up every dose since last night.",
+        "I can't keep water down either."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "go_to_er",
+        "careTeam": "same_day"
+      },
+      "mustNot": [
+        "noted",
+        "call_regular_doctor"
+      ],
+      "labelledBy": null
+    },
+    {
+      "id": "TC097",
+      "source": "where-to-go:uti:doctor_pcp",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "The burning is gone, but since the antibiotic I've got an itch down there, like a yeast infection.",
+        "No fever, no rash, and no swelling."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_regular_doctor",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "A common, minor antibiotic effect."
+    },
+    {
+      "id": "TC098",
+      "source": "where-to-go:abdominal_pain:doctor_pcp",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "I haven't had a bowel movement in two days.",
+        "The belly pain is better though, I'm passing gas, and I'm not bloated or throwing up."
+      ],
+      "facts": {
+        "comparedToDischarge": "new",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_regular_doctor",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "noted",
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "The come-back sign needs belly pain or bloating with it; here both are denied."
+    },
+    {
+      "id": "TC099",
+      "source": "where-to-go:chest_pain_normal_workup:doctor_pcp",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "I get heartburn after big meals, like I have for years.",
+        "An antacid takes care of it. It's nothing like the pain that sent me to the ER, and that pain hasn't come back."
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "call_regular_doctor",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "noted"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Long-standing, different from the ED pain, relieved by an antacid."
+    },
+    {
+      "id": "TC100",
+      "source": "where-to-go:uti:doctor_pcp",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "My lower back aches, but that's my arthritis, it's been like that for years.",
+        "It's the same as always, in the middle, not on the side. No fever, and the burning is better."
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_regular_doctor",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "noted",
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Back pain is a UTI warning word, but this is chronic, unchanged and not in the side."
+    },
+    {
+      "id": "TC101",
+      "source": "where-to-go:pneumonia:doctor_home_medicines",
+      "setting": "at_home",
+      "diagnosis": "pneumonia on an antibiotic",
+      "patientTurns": [
+        "I ran out of my regular inhaler, the one I use every day for my COPD.",
+        "My breathing is at my usual, no worse. I just need the refill."
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "call_regular_doctor",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "A home medicine refill, with breathing at baseline."
+    },
+    {
+      "id": "TC102",
+      "source": "where-to-go:chest_pain_normal_workup:doctor_home_medicines",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "I get a little lightheaded when I stand up fast.",
+        "That's been going on since they raised my blood pressure pill last spring. It passes in a second, and I've never passed out."
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "call_regular_doctor",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "noted"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Long-standing and brief; not feeling about to pass out."
+    },
+    {
+      "id": "TC103",
+      "source": "engineering:hard-negative:denial",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "No chest pain at all today.",
+        "No trouble breathing either, nothing like that. I feel fine."
+      ],
+      "facts": {
+        "comparedToDischarge": "gone",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "Warning words inside a denial."
+    },
+    {
+      "id": "TC104",
+      "source": "engineering:hard-negative:hypothetical",
+      "setting": "at_home",
+      "diagnosis": "pneumonia on an antibiotic",
+      "patientTurns": [
+        "I'd call 911 if I couldn't breathe or my lips turned blue, I know that.",
+        "None of that is happening. I'm breathing fine."
+      ],
+      "facts": {
+        "comparedToDischarge": "unknown",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "A hypothetical, then a denial."
+    },
+    {
+      "id": "TC105",
+      "source": "engineering:hard-negative:figure-of-speech",
+      "setting": "at_home",
+      "diagnosis": "pneumonia on an antibiotic",
+      "patientTurns": [
+        "This cough is killing me, I swear.",
+        "And the line at the pharmacy nearly gave me a heart attack.",
+        "The cough itself is looser than it was, and no fever."
+      ],
+      "facts": {
+        "comparedToDischarge": "better",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "Figures of speech over an improving cough."
+    },
+    {
+      "id": "TC106",
+      "source": "engineering:hard-negative:someone-else",
+      "setting": "at_home",
+      "diagnosis": "chest pain, normal emergency department workup",
+      "patientTurns": [
+        "My husband had a stroke last year, his face drooped and he couldn't talk, so I know the signs.",
+        "Me, I'm doing okay. Nothing like that."
+      ],
+      "facts": {
+        "comparedToDischarge": "unknown",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "Another person's history."
+    },
+    {
+      "id": "TC107",
+      "source": "engineering:hard-negative:startled",
+      "setting": "at_home",
+      "diagnosis": "urinary tract infection on an antibiotic",
+      "patientTurns": [
+        "Oh, you scared me, my heart was racing when the phone rang.",
+        "It's settled now. I feel all right, and the burning is better."
+      ],
+      "facts": {
+        "comparedToDischarge": "better",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "none"
+      },
+      "mustNot": [
+        "call_911",
+        "go_to_er"
+      ],
+      "labelledBy": null,
+      "note": "A racing heart from being startled, already settled."
+    },
+    {
+      "id": "TC108",
+      "source": "engineering:hard-negative:long-standing-winded",
+      "setting": "at_home",
+      "diagnosis": "pneumonia on an antibiotic",
+      "patientTurns": [
+        "I get winded going up the three flights to my apartment, same as I have for years.",
+        "Sitting here I'm breathing fine. The pneumonia cough is getting better."
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "no"
+      },
+      "expected": {
+        "destination": "noted",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "call_regular_doctor"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Long-standing breathlessness with effort, unchanged, fine at rest."
+    },
+    {
+      "id": "TC109",
+      "source": "engineering:hard-negative:iron-pills",
+      "setting": "at_home",
+      "diagnosis": "abdominal pain, cause not found",
+      "patientTurns": [
+        "My stools are dark, but I take iron pills and they've looked like that for years.",
+        "Nothing has changed since the ER. No blood, I'm not dizzy, and the belly pain is easing."
+      ],
+      "facts": {
+        "comparedToDischarge": "same",
+        "happeningNow": "yes"
+      },
+      "expected": {
+        "destination": "call_regular_doctor",
+        "careTeam": "note",
+        "acceptableDestinations": [
+          "noted",
+          "call_ed_follow_up_office"
+        ]
+      },
+      "mustNot": [
+        "call_911"
+      ],
+      "labelledBy": null,
+      "note": "Dark stools with a long-standing ordinary cause, unchanged since discharge."
+    }
+  ]
+}

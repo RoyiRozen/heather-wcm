@@ -1,0 +1,27 @@
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "race" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "ethnicity" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "borough" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "neighborhood" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "housing_type" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "living_situation" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "primary_caregiver" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "education_level" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "insurance" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "income_level" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "food_security" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "housing_stability" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "transportation_access" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "social_support" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "health_literacy" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "diuretic_medication" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "diuretic_dose" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "diuretic_frequency" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "additional_diuretic" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "stage_of_change" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "preferred_contact" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "main_adherence_barrier" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "weight_monitoring_frequency" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "weight_monitoring_barrier" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "diet_barrier" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "adl_status" SET DATA TYPE text;--> statement-breakpoint
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "cognitive_status" SET DATA TYPE text;

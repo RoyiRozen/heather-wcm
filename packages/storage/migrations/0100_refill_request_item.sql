@@ -1,0 +1,14 @@
+-- 0100 (2026-09-04): the refill request, owned by the care team.
+--
+-- CTP #3 Block 5.3. Kay described her own workflow on Aug 21: "Call the
+-- pharmacy. Do they deliver? Can home health pick it up? What's the barrier?
+-- Once I identify the barrier... it's actually gonna be us just reaching out to
+-- her care team, asking them to put in an order for a refill."
+--
+-- Heather asks the two questions Kay would ask (which pharmacy, pickup or
+-- delivery), then raises this item with BOTH messages already drafted. Sending
+-- stays manual in this wave — there is no e-prescribe or fax integration, and
+-- pretending otherwise would be worse than a copy button.
+--
+-- Additive + idempotent.
+ALTER TYPE "pending_item_type" ADD VALUE IF NOT EXISTS 'refill_request';

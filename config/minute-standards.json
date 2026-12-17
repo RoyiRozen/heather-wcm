@@ -1,0 +1,9 @@
+[
+  { "kind": "texted", "minutes": 3, "reviewedBy": null, "reviewedAt": null },
+  { "kind": "routed", "minutes": 5, "reviewedBy": null, "reviewedAt": null },
+  { "kind": "booked", "minutes": 12, "reviewedBy": null, "reviewedAt": null },
+  { "kind": "pharmacy_call", "minutes": 10, "reviewedBy": null, "reviewedAt": null },
+  { "kind": "transport_call", "minutes": 8, "reviewedBy": null, "reviewedAt": null },
+  { "kind": "explained", "minutes": 6, "reviewedBy": null, "reviewedAt": null },
+  { "kind": "confirmed_coverage", "minutes": 4, "reviewedBy": null, "reviewedAt": null }
+]

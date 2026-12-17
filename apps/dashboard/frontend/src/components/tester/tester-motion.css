@@ -1,0 +1,58 @@
+/*
+ * Tester workflow (/try): the looping animations, in CSS on purpose.
+ *
+ * They used to be framer-motion keyframe animations. While a call rings the
+ * page asks the server how it is going every few seconds, React re-renders,
+ * and framer restarted the loops from the start on every re-render: the
+ * rings and the pulse jumped back mid-expansion (a visible flicker). A CSS
+ * animation is untouched by re-renders.
+ */
+
+@keyframes tester-pulse {
+  0% { transform: scale(1); opacity: 0.35; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+@keyframes tester-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+/* One wiggle, then a rest, in one 2.4 s cycle. */
+@keyframes tester-wiggle {
+  0% { transform: rotate(0deg); }
+  8% { transform: rotate(-9deg); }
+  16% { transform: rotate(9deg); }
+  24% { transform: rotate(-6deg); }
+  32% { transform: rotate(6deg); }
+  42%, 100% { transform: rotate(0deg); }
+}
+
+.tester-pulse {
+  animation: tester-pulse 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.tester-ring {
+  animation: tester-ring 2.2s cubic-bezier(0, 0, 0.2, 1) infinite both;
+  will-change: transform, opacity;
+}
+.tester-ring--2 { animation-delay: 0.73s; }
+.tester-ring--3 { animation-delay: 1.46s; }
+
+.tester-wiggle {
+  animation: tester-wiggle 2.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tester-pulse,
+  .tester-ring,
+  .tester-wiggle {
+    animation: none;
+  }
+  .tester-pulse,
+  .tester-ring {
+    opacity: 0;
+  }
+}

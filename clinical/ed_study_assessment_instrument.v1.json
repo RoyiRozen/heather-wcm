@@ -1,0 +1,32 @@
+{
+  "schema": "ed_study_assessment_instrument",
+  "version": 1,
+  "source": "HEATHER.AI ED Discharge Study, Survey Instruments Appendix v4 (instruments v4.0, Sept 16, 2026), Appendix C; protocol v5; PI Brock Daniels. Copied from the program plan's Appendix B (docs/ed-pilot-2026-10-16/PLAN.md). The instrument's dashes are rendered as commas (house rule); the words are unchanged.",
+  "instrumentVersion": "4.0",
+  "language": "en",
+  "instructions": "I'm going to ask you a few questions about the visit you just had and the instructions you were given. There are no wrong answers, I just want to understand things from your point of view. First, a few questions about how confident you feel, then a few questions in your own words.",
+  "confidencePreface": "Thinking about the instructions you received today, please tell me how confident you are that you could explain each of the following without help from a healthcare professional.",
+  "scale": [
+    { "value": 1, "label": "Not at all confident" },
+    { "value": 2, "label": "Slightly confident" },
+    { "value": 3, "label": "Moderately confident" },
+    { "value": 4, "label": "Very confident" },
+    { "value": 5, "label": "Completely confident" },
+    { "value": "na", "label": "Not applicable or not discussed (not scored)" }
+  ],
+  "confidenceItems": [
+    { "domain": 1, "label": "Diagnosis", "text": "I can explain what the emergency department clinicians think caused my symptoms, including anything that remains uncertain." },
+    { "domain": 2, "label": "ED evaluation", "text": "I can explain the important tests and treatments I received, what the results showed, and whether any results are still pending." },
+    { "domain": 3, "label": "Home-care plan", "text": "I can explain what I need to do at home, including how and when to take my medications and any other care instructions." },
+    { "domain": 4, "label": "Follow-up plan", "text": "I can explain whom I need to follow up with, when that follow-up should occur, and how I will arrange it." },
+    { "domain": 5, "label": "Warning signs", "text": "I can explain which symptoms or changes mean I should seek additional care and whether I should call 911, return to the ED, or contact another clinician." }
+  ],
+  "openPreface": "Now, in your own words, without looking at your papers, tell me...",
+  "openItems": [
+    { "domain": 1, "label": "Diagnosis", "text": "...what do you understand happened today, what do we think is causing your symptoms?" },
+    { "domain": 2, "label": "ED evaluation", "text": "...what did we do and find today, and is there anything we did not rule out or any result still pending?" },
+    { "domain": 3, "label": "Home-care plan", "text": "...when you get home, what exactly will you do, including which medicines you will start, stop, or change and when you will take the next dose?" },
+    { "domain": 4, "label": "Follow-up plan", "text": "...who do you need to see next, by when, and what will you do to make that happen?" },
+    { "domain": 5, "label": "Warning signs", "text": "...what specific symptoms or changes would make you seek help right away, and for each one, would you call 911, return to the ED, or contact another clinician?" }
+  ]
+}

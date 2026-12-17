@@ -1,0 +1,709 @@
+{
+  "partA": {
+    "open_ended_question": {
+      "Symptoms": [
+        "How has your breathing been over the past few days?",
+        "What changes, if any, have you noticed in how you feel compared to last week?",
+        "Tell me about any new or different feelings you've had in your body recently.",
+        "How would you describe your energy level this week compared to what's normal for you?",
+        "What does a typical day look like for you when your heart failure symptoms are at their worst?"
+      ],
+      "Weight": [
+        "Walk me through your morning routine—where does weighing yourself fit in?",
+        "What has your experience been like with tracking your weight every day?",
+        "How do you feel about the weight numbers you've been seeing this week?",
+        "What gets in the way of stepping on the scale some mornings?",
+        "What would make the daily weigh-in feel easier or more natural for you?"
+      ],
+      "Medications": [
+        "Tell me about how you've been managing your medications this past week.",
+        "What has been the most challenging part of your medication routine?",
+        "How do you feel about the number of medications you're currently taking?",
+        "What concerns, if any, do you have about any of your heart failure medications?",
+        "How do you keep track of which medications to take and when?"
+      ],
+      "Diet": [
+        "What does a typical meal look like for you these days?",
+        "How have you been managing the low-sodium recommendations since we last spoke?",
+        "What foods have been the hardest for you to cut back on or give up?",
+        "Tell me about a time this week when you felt good about a food choice you made.",
+        "What would make eating heart-healthy feel less like a sacrifice?"
+      ],
+      "Escalation": [
+        "What would make you decide to call your doctor or nurse about a symptom?",
+        "How confident do you feel about knowing when something is serious enough to get help?",
+        "Walk me through what you would do if you woke up and couldn't catch your breath.",
+        "What has your experience been in the past when you've called your care team about symptoms?",
+        "What concerns you most about reaching out to your doctor when something feels wrong?"
+      ]
+    },
+    "affirmation": {
+      "Symptoms": [
+        "You noticed that your ankles were more swollen than usual—that's exactly the kind of awareness that helps you catch problems early.",
+        "The fact that you paid attention to your breathing getting worse shows real self-awareness.",
+        "You're doing a great job of listening to your body and not ignoring what it's telling you.",
+        "It takes courage to be honest about how you're feeling, and I appreciate you sharing that with me.",
+        "You've been really thoughtful about tracking your symptoms—that kind of attention makes a real difference."
+      ],
+      "Weight": [
+        "You've weighed yourself every single day this week—that's a remarkable commitment.",
+        "Even on the mornings when it was hard, you still stepped on that scale. That shows real dedication.",
+        "You remembered to weigh yourself before breakfast and in similar clothes—that attention to detail really matters.",
+        "The fact that you noticed a two-pound change right away shows you're really engaged in your own care.",
+        "You set up a system that works for you with the scale by the bed—that's smart problem-solving."
+      ],
+      "Medications": [
+        "You haven't missed a dose in two weeks—that's something to feel proud of.",
+        "Setting that phone alarm for your medications was a really creative solution.",
+        "It says a lot about your commitment to your health that you take all those medications every day without fail.",
+        "You asked your pharmacist about that side effect rather than just stopping the medication—that was a really wise decision.",
+        "Even though you don't love taking pills, you do it anyway because your health matters to you. That's real strength."
+      ],
+      "Diet": [
+        "You chose the low-sodium option at the restaurant—that couldn't have been easy, and you did it.",
+        "Reading nutrition labels at the grocery store is a skill that a lot of people never develop, and you're already doing it.",
+        "You found a way to season your food with herbs instead of salt—that's creative and healthy.",
+        "Cooking more meals at home is a big change, and the fact that you're doing it shows real determination.",
+        "You told your family about your dietary needs—advocating for yourself like that takes courage."
+      ],
+      "Escalation": [
+        "You called your nurse right away when your weight jumped—that's exactly what you should do, and it shows you know your body.",
+        "The fact that you didn't wait to see if the swelling would go away on its own shows excellent judgment.",
+        "You kept your doctor's number right by the phone—that kind of preparation really matters.",
+        "You recognized that your symptoms were in the yellow zone and took action. That's self-care at its best.",
+        "It's not always easy to decide to call for help, and you made the right call. Trust that instinct."
+      ]
+    },
+    "simple_reflection": {
+      "Symptoms": [
+        "So you've been more short of breath going up the stairs this week.",
+        "It sounds like you've been feeling more tired than usual.",
+        "You're saying the swelling in your feet has been worse in the evenings.",
+        "You've noticed that you need an extra pillow to sleep comfortably now.",
+        "So the fatigue has been hitting you hardest in the afternoons."
+      ],
+      "Weight": [
+        "You're saying your weight went up two pounds since yesterday.",
+        "So you've been weighing yourself most mornings but missed a couple of days.",
+        "It sounds like the number on the scale surprised you this morning.",
+        "You forgot to weigh yourself before eating breakfast a few times.",
+        "So the scale has been showing a steady increase over the past three days."
+      ],
+      "Medications": [
+        "So you've been skipping the water pill on days you need to leave the house.",
+        "It sounds like the dizziness from the beta-blocker is bothering you.",
+        "You're saying that the cost of one of your medications has been a problem.",
+        "So you ran out of your medication and haven't been able to get a refill yet.",
+        "You took your morning medications but sometimes forget the evening ones."
+      ],
+      "Diet": [
+        "So eating out has been the hardest part of sticking to the low-sodium plan.",
+        "It sounds like you miss being able to add salt to your food.",
+        "You're saying that the meals your family cooks tend to be on the saltier side.",
+        "So you've been doing well with breakfast and lunch but dinner is tougher.",
+        "It sounds like reading labels has been confusing for some products."
+      ],
+      "Escalation": [
+        "So you weren't sure whether that level of swelling was serious enough to call about.",
+        "It sounds like you didn't want to bother your doctor on a weekend.",
+        "You're saying you weren't sure who to call—your heart doctor or your primary care doctor.",
+        "So the last time you called, you felt like your concerns were dismissed, and that made you hesitant.",
+        "It sounds like you waited a few days because you hoped the symptoms would go away on their own."
+      ]
+    },
+    "complex_reflection": {
+      "Symptoms": [
+        "It sounds like the shortness of breath isn't just uncomfortable—it's making you feel like you're losing your independence.",
+        "You're noticing these symptoms getting worse, and it seems like that's bringing up some real worry about what comes next.",
+        "When you say you're 'just tired,' it sounds like there's more to it—maybe frustration that your body isn't cooperating the way you want.",
+        "It seems like the fatigue is affecting not just what you can do, but how you see yourself.",
+        "You're describing symptoms that sound scary, and underneath that I hear someone who really wants to stay in control of their health."
+      ],
+      "Weight": [
+        "So the number on the scale isn't just a number to you—it feels like a report card on how well you're managing.",
+        "It sounds like seeing the weight go up is discouraging because you feel like you're doing everything right.",
+        "You want to check your weight, but part of you is afraid of what the scale might say.",
+        "When you skip the weigh-in, it seems like it's not about forgetting—it's about not wanting to face a number that might worry you.",
+        "It sounds like the daily weigh-in feels like one more thing on an already overwhelming list."
+      ],
+      "Medications": [
+        "So it's not that you don't want to take the medications—it's that the side effects make you feel worse in a different way.",
+        "It sounds like taking all these pills every day is a constant reminder that you're living with a serious condition, and that's hard to accept.",
+        "You want to do the right thing with your medications, but the cost is forcing you to make impossible choices.",
+        "When you skip the water pill before going out, it seems like you're trying to preserve some sense of normalcy in your daily life.",
+        "It sounds like you're caught between trusting your doctor's recommendations and trusting how your own body feels."
+      ],
+      "Diet": [
+        "Food has always been connected to family and comfort for you, and now it feels like heart failure has taken that away.",
+        "It's not just about the salt—it sounds like the diet restrictions make you feel isolated at family meals.",
+        "You want to eat healthier, but it feels like an uphill battle when everything convenient is high in sodium.",
+        "It sounds like the hardest part isn't knowing what to eat—it's feeling deprived of the foods that bring you joy.",
+        "When you say the diet is 'impossible,' I hear someone who wants to do it but hasn't found a way that fits their life yet."
+      ],
+      "Escalation": [
+        "It sounds like the hesitation to call isn't about not caring—it's about not wanting to feel like a burden to your care team.",
+        "You're worried that if you call too often, they won't take you seriously when something is really wrong.",
+        "It seems like the uncertainty about when to call is almost as stressful as the symptoms themselves.",
+        "You want to handle things on your own because that's who you've always been—but part of you knows this is different.",
+        "It sounds like a past experience where you felt dismissed has made you second-guess your own judgment about when to seek help."
+      ]
+    },
+    "amplified_reflection": {
+      "Symptoms": [
+        "So there's absolutely nothing different about how you've been feeling—everything is exactly the same as always.",
+        "It sounds like you've completely given up on the idea that these symptoms could ever get better.",
+        "So you're saying the symptoms don't bother you at all and there's no point in even talking about them.",
+        "It seems like you feel there's nothing anyone could do that would make any difference for your breathing.",
+        "So checking in on your symptoms is a total waste of time since nothing ever changes."
+      ],
+      "Weight": [
+        "So weighing yourself every day is completely pointless because the number never means anything.",
+        "It sounds like there is absolutely no scenario where daily weigh-ins could be helpful for you.",
+        "So you feel like the scale is just there to make you feel bad and serves no useful purpose at all.",
+        "It seems like you believe there's zero connection between what the scale says and how your heart failure is doing.",
+        "So no matter what the scale shows, you wouldn't change a single thing about what you're doing."
+      ],
+      "Medications": [
+        "So you feel like none of these medications are doing anything for you whatsoever.",
+        "It sounds like you believe the medications are causing more harm than good and there's no benefit at all.",
+        "So there's absolutely no way to fit all these medications into your day—it's completely impossible.",
+        "It seems like you'd rather deal with any consequence than keep taking these pills.",
+        "So the side effects are so unbearable that there's nothing that could make the medications worth taking."
+      ],
+      "Diet": [
+        "So low-sodium food is completely inedible—there's nothing out there that's both healthy and tastes good.",
+        "It sounds like you'd rather eat whatever you want and not worry about it at all, no matter what happens.",
+        "So the diet is so restrictive that it's completely ruined every meal you eat.",
+        "It seems like there's absolutely no food you enjoy that also happens to be low in sodium.",
+        "So you feel like cutting back on salt would make zero difference for your heart failure."
+      ],
+      "Escalation": [
+        "So you'd never call your doctor, even if you couldn't breathe, because it wouldn't make any difference.",
+        "It sounds like you believe your care team doesn't want to hear from you under any circumstances.",
+        "So there's no symptom severe enough that would make you pick up the phone.",
+        "It seems like you think calling for help is always an overreaction, no matter what's happening.",
+        "So you'd rather handle everything completely on your own, even in an emergency, no matter the risk."
+      ]
+    },
+    "double_sided_reflection": {
+      "Symptoms": [
+        "On one hand, you're worried about the shortness of breath getting worse, and on the other hand, you don't want to make a big deal out of it.",
+        "You're saying the fatigue is frustrating, and at the same time, you feel like complaining about it won't change anything.",
+        "Part of you wants to pay close attention to every symptom, and another part of you is tired of always thinking about your health.",
+        "You know that tracking your symptoms is important, and you also feel like it makes you more anxious.",
+        "You want to feel better, and at the same time, you're not sure that anything you do will actually make a difference."
+      ],
+      "Weight": [
+        "You understand why daily weigh-ins are important, and at the same time, stepping on the scale every morning feels like a chore.",
+        "Part of you wants to know the number, and another part of you would rather not face it.",
+        "You've been good about weighing yourself, and there are also days when it feels pointless.",
+        "You know the weight trend matters for your heart, and you also feel like the daily ups and downs are stressful.",
+        "You want to stay on top of your weight, and the routine of doing it every single day feels exhausting."
+      ],
+      "Medications": [
+        "You want to take your medications because you know they help your heart, and the side effects make you dread taking them.",
+        "Part of you trusts your doctor's recommendations completely, and another part of you wonders if you really need all these pills.",
+        "You know that skipping doses is risky, and sometimes the relief from side effects when you skip feels too good to pass up.",
+        "You want to be responsible about your medications, and the cost is making that incredibly difficult.",
+        "You've seen the medications help you feel better, and at the same time, you resent that your life revolves around a pill schedule."
+      ],
+      "Diet": [
+        "You want to eat low-sodium because you know it matters for your heart, and the food just doesn't taste the same.",
+        "Part of you is committed to the diet changes, and another part of you misses the foods you grew up eating.",
+        "You know that salt contributes to fluid retention, and at the same time, meals without it feel like punishment.",
+        "You want to set a good example for your family by eating healthier, and you also don't want to feel like the odd one out at dinner.",
+        "You've made real progress with your diet, and there are moments when you feel like it's just not sustainable."
+      ],
+      "Escalation": [
+        "You know you should call when symptoms change, and you also don't want to feel like you're overreacting.",
+        "Part of you wants to reach out for help right away, and another part of you wants to wait and see if things get better on their own.",
+        "You trust your care team, and at the same time, past experiences have made you hesitant to call.",
+        "You understand that early intervention can prevent a hospital visit, and you also worry about being seen as a 'difficult' patient.",
+        "You want to be independent and handle things yourself, and you also recognize that heart failure sometimes requires backup."
+      ]
+    },
+    "summary": {
+      "Symptoms": [
+        "Let me make sure I've captured everything. You've been feeling more short of breath this week, especially when climbing stairs, and you've also noticed some new swelling in your ankles in the evening. You're not sure if it's getting worse or if you're just paying more attention. Does that sound right?",
+        "So to pull this together: your energy has been lower than usual, you're sleeping with two pillows now instead of one, and you've had a nagging cough at night. Those are all important things to keep an eye on.",
+        "Here's what I'm hearing. You've been managing your symptoms pretty well overall, but the fatigue in the afternoons is new and it's starting to limit what you can do. You're concerned but not panicked. Did I get that right?",
+        "Let me summarize what you've shared. Your breathing is about the same as last week, which is good news. The swelling has gone down since you elevated your legs more, and you're sleeping a bit better. It sounds like some of the things you're doing are working.",
+        "So overall, you're noticing more symptoms this week than last—more breathlessness, some dizziness when you stand up, and your rings feel tighter. You're wondering whether this is something to be worried about."
+      ],
+      "Weight": [
+        "Let me recap. You weighed yourself five out of seven days this week, which is an improvement from last week. Your weight has been pretty stable except for a two-pound jump on Wednesday. You're not sure what caused it but you're keeping an eye on it. Does that sound about right?",
+        "So here's what I'm hearing. You've been consistent with your morning weigh-ins, the numbers have stayed within a pound of each other, and you feel good about that. You also mentioned you'd like to start writing the numbers down. Great plan.",
+        "To pull this together: you missed weighing yourself over the weekend because your routine was different, and you noticed your weight was up three pounds by Monday. That concerned you, and you're thinking about how to stay consistent even on off-days.",
+        "So your weight went up two pounds since yesterday, you've been sticking to your diet, and you're not sure why it jumped. You're wondering if it's the fluid and whether you should be worried.",
+        "Let me make sure I understand. You weighed yourself every day, noticed a gradual upward trend over the week, and you've been feeling more bloated. You're thinking about calling your nurse about it."
+      ],
+      "Medications": [
+        "So to summarize: you're taking your morning medications consistently, but the evening dose gets missed a couple times a week because you fall asleep before remembering. The alarm idea didn't work because your phone is often on silent. You're open to trying a different reminder strategy.",
+        "Here's what I've heard. Your medications are mostly on track, but you stopped the water pill on your own because of the frequent bathroom trips. You know that might not be the best decision, and you're willing to discuss it with your doctor.",
+        "Let me pull this together. You've been great about taking your medications, you had one refill issue this week that caused a two-day gap, and you've already called the pharmacy to sort it out. Sounds like you handled that really well.",
+        "So to recap: you're taking all four of your heart medications daily, but the beta-blocker is making you feel sluggish. You don't want to stop it without talking to your doctor, and you'd like to know if there are alternatives.",
+        "Here's what I'm hearing. Medications are going well overall. You've found a routine that works—morning pills with breakfast, evening pills with dinner. The one challenge is remembering the pill you take three times a day."
+      ],
+      "Diet": [
+        "Let me summarize. You've been cooking more at home this week, which has helped with sodium control. Eating out on Saturday was tough because the menu didn't have clear low-sodium options. You're thinking about looking up menus ahead of time next time.",
+        "So to pull things together: breakfast and lunch have been going well with the low-sodium plan, but dinner has been harder because your spouse cooks with more salt. You're considering talking to them about trying some new recipes together.",
+        "Here's what I've captured. You've been reading labels more carefully, you were surprised at how much sodium is in canned soup, and you've switched to fresh vegetables for most meals. The biggest challenge is finding snacks that are both satisfying and low in sodium.",
+        "So you've been sticking to the diet about five days out of seven, you had two days where you ate higher-sodium meals at a family gathering, and you're not beating yourself up about it but want to do better next week.",
+        "Let me make sure I have this right. You're finding the low-sodium eating is getting easier with practice, you discovered some seasoning blends you like, and the one area you still struggle with is processed lunch meats."
+      ],
+      "Escalation": [
+        "So to summarize: you know the green, yellow, and red zones, you feel confident about recognizing green zone days, but the yellow zone is tricky because you're not always sure if something is 'bad enough' to call about.",
+        "Here's what I'm hearing. You had a symptom this week—increased swelling—that you thought might be yellow zone, but you decided to wait a day. The swelling went down, so you didn't call. You're wondering if you made the right choice.",
+        "Let me pull this together. You have your doctor's number saved in your phone, you know to call 911 for chest pain or severe breathing problems, and the area you feel less sure about is the in-between symptoms—the ones that are bothersome but not emergencies.",
+        "So to recap: you've called your care team twice in the past month, both times it turned out to be important, and the response you got was reassuring. You're feeling more confident about reaching out when something changes.",
+        "Here's what I'm hearing. You understand the zone system well, you recognized red zone symptoms last month and called 911, which was the right call. The thing you'd like to work on is not second-guessing yourself when symptoms are in the yellow zone."
+      ]
+    },
+    "elicit_provide_elicit": {
+      "Symptoms": [
+        "Would it be okay if I shared some information about why paying attention to shortness of breath is so important in heart failure? ... \\[provides info\\] ... What stands out to you about that?",
+        "I'd like to tell you about some symptoms that can mean your heart failure is changing. Would that be helpful? ... \\[provides info\\] ... How does that match up with what you've been experiencing?",
+        "Can I share what it typically means when you need more pillows to sleep? ... \\[provides info\\] ... What are your thoughts on that?",
+        "Would it be useful if I explained what swelling in the legs usually signals in heart failure? ... \\[provides info\\] ... Does that change how you think about the swelling you've noticed?",
+        "I have some information about how fatigue in heart failure is different from regular tiredness. Would you like to hear about it? ... \\[provides info\\] ... How does that land for you?"
+      ],
+      "Weight": [
+        "Would it be alright if I explained why weight changes happen so quickly in heart failure? ... \\[provides info\\] ... What part of that was new to you?",
+        "Can I share why we focus so much on morning weight rather than any other time of day? ... \\[provides info\\] ... Does that make the timing feel more important to you?",
+        "I'd like to explain what a two-pound gain in one day can mean. Would that be okay? ... \\[provides info\\] ... How do you feel about that information?",
+        "Would it help if I walked you through what happens in your body when fluid builds up and the scale goes up? ... \\[provides info\\] ... What questions does that raise for you?",
+        "Can I share why using the same scale and similar clothing matters for accuracy? ... \\[provides info\\] ... Does that change how you'll approach your weigh-ins?"
+      ],
+      "Medications": [
+        "Would it be okay if I explained how your beta-blocker helps protect your heart? ... \\[provides info\\] ... How does knowing that affect how you feel about taking it?",
+        "I have some information about why the water pill causes frequent urination and why that's actually a good sign. Would you like to hear it? ... \\[provides info\\] ... What are your thoughts?",
+        "Can I share what can happen when heart failure medications are stopped suddenly? ... \\[provides info\\] ... Does that change how you think about missed doses?",
+        "Would it help if I explained what SGLT2 inhibitors do for your heart, even if you don't have diabetes? ... \\[provides info\\] ... What surprised you about that?",
+        "I'd like to tell you about some strategies other patients have found helpful for managing the side effects you're describing. Would that be useful? ... \\[provides info\\] ... Which of those sounds like something you might try?"
+      ],
+      "Diet": [
+        "Would you be open to hearing about how sodium affects fluid in your body? ... \\[provides info\\] ... How does that connect to what you've been noticing with your weight and swelling?",
+        "Can I share some information about hidden sodium in foods that often surprise people? ... \\[provides info\\] ... Were any of those foods part of your regular diet?",
+        "I'd like to explain what the recommended sodium limit means in practical terms—like how many teaspoons of salt. Would that be helpful? ... \\[provides info\\] ... Does putting it that way make the goal feel more concrete?",
+        "Would it be okay if I suggested some seasoning alternatives that other patients have enjoyed? ... \\[provides info\\] ... Which of those sound appealing to you?",
+        "Can I share why restaurant meals tend to be so much higher in sodium than home cooking? ... \\[provides info\\] ... How does that change your thinking about eating out?"
+      ],
+      "Escalation": [
+        "Would it be helpful if I walked you through the green, yellow, and red zone system so you have a clear framework? ... \\[provides info\\] ... Which zone do you think your symptoms fall into today?",
+        "Can I explain what happens when heart failure patients wait too long to report worsening symptoms? ... \\[provides info\\] ... How does that make you think about your own threshold for calling?",
+        "I'd like to share the specific symptoms that mean you should call 911 right away versus calling your nurse during business hours. Would that be useful? ... \\[provides info\\] ... Do you feel clearer about the difference now?",
+        "Would it be alright if I explained why your care team actually wants to hear from you when things change, even small things? ... \\[provides info\\] ... Does that help with the worry about being a burden?",
+        "Can I share what a typical yellow-zone phone call looks like from the nurse's perspective? ... \\[provides info\\] ... How does knowing that change your comfort level with calling?"
+      ]
+    },
+    "confidence_ruler": {
+      "Symptoms": [
+        "On a scale of 0 to 10, how confident are you that you can notice when your symptoms are getting worse?",
+        "How confident are you, 0 to 10, that you could tell the difference between a bad day and a sign that your heart failure is changing?",
+        "If 0 is not at all confident and 10 is completely confident, where would you put yourself on recognizing early warning signs?",
+        "On a scale of 0 to 10, how confident do you feel about checking your own body for swelling each day?",
+        "You said a 5\\. What kept you from saying a 3? And what would it take to move you to a 7?"
+      ],
+      "Weight": [
+        "On a scale of 0 to 10, how confident are you that you can weigh yourself every morning this coming week?",
+        "Where would you put yourself, 0 to 10, on being able to remember to weigh yourself before breakfast?",
+        "How confident are you that you could keep a daily log of your weight numbers?",
+        "You said a 6—that's more than halfway. What gives you that confidence? And what would help you get to an 8?",
+        "On a scale of 0 to 10, how confident are you that you can recognize when a weight change means you need to take action?"
+      ],
+      "Medications": [
+        "On a scale of 0 to 10, how confident are you that you can take all your medications every day this week?",
+        "How confident are you that you can manage the side effects well enough to stay on your medications?",
+        "Where would you put yourself, 0 to 10, on being able to stick to your medication schedule on weekends?",
+        "You said a 4—what makes it a 4 rather than a 1?",
+        "On a scale of 0 to 10, how confident are you that you could talk to your doctor if a medication is causing problems?"
+      ],
+      "Diet": [
+        "On a scale of 0 to 10, how confident are you that you can keep your sodium under your daily target this week?",
+        "How confident do you feel about making low-sodium choices when eating out?",
+        "Where would you put yourself, 0 to 10, on reading nutrition labels before buying something at the store?",
+        "You said a 7—that's great. What's already working for you? And what one thing could move you to an 8 or 9?",
+        "On a scale of 0 to 10, how confident are you that you could prepare a low-sodium dinner that your family would also enjoy?"
+      ],
+      "Escalation": [
+        "On a scale of 0 to 10, how confident are you that you know exactly when to call your care team?",
+        "How confident are you, 0 to 10, that you would call right away if you noticed red zone symptoms?",
+        "Where would you rate yourself on knowing the difference between yellow zone and red zone?",
+        "You said a 5—what keeps you from feeling more confident about that? What information would help?",
+        "On a scale of 0 to 10, how confident are you that you could explain your symptoms clearly to a nurse over the phone?"
+      ]
+    },
+    "exploring_gap": {
+      "Symptoms": [
+        "You mentioned wanting to be active enough to play with your grandchildren. How does ignoring these symptoms fit with that goal?",
+        "You told me that staying out of the hospital is really important to you. How do you see the connection between paying attention to symptoms and staying home?",
+        "You said being independent matters more to you than almost anything. How does keeping track of your symptoms support that independence?",
+        "You've talked about wanting to travel again. How do you think managing your symptoms day to day connects to making that happen?",
+        "You mentioned that your family worries about you. How might staying on top of your symptoms help ease their worry?"
+      ],
+      "Weight": [
+        "You said you never want to go back to the hospital. How does knowing your daily weight help you stay out?",
+        "You mentioned wanting to stay in control of your health. Where does the daily weigh-in fit into that sense of control?",
+        "You talked about how scary your last hospitalization was. How might catching a weight change early have changed that experience?",
+        "You said you want to do everything you can to stay healthy for your daughter's wedding. How does the daily weight check connect to that?",
+        "You told me you value being proactive rather than reactive. How does weighing yourself every morning align with that value?"
+      ],
+      "Medications": [
+        "You mentioned wanting to avoid another emergency room visit. How do you see the connection between taking your medications consistently and staying out of the ER?",
+        "You said feeling strong enough to walk your dog every day matters to you. How do your medications play a role in making that possible?",
+        "You told me that being around for your kids is your biggest motivation. How does skipping medications fit with that goal?",
+        "You value taking care of yourself. How does the medication routine align with that?",
+        "You mentioned not wanting to depend on others. How do the medications help protect your independence?"
+      ],
+      "Diet": [
+        "You said you want to keep your heart failure from getting worse. How does what you eat every day connect to that?",
+        "You told me that energy to enjoy your hobbies is really important. How might the sodium in your diet be affecting that energy?",
+        "You mentioned wanting to be a role model for your family's health. How does your own eating fit with that?",
+        "You talked about how much you hated the hospital food and how you want to avoid going back. How does managing sodium at home relate to that?",
+        "You said feeling good is your top priority. How do you think your current diet is either helping or getting in the way of that?"
+      ],
+      "Escalation": [
+        "You said you never want another overnight hospital stay. How might calling your nurse early, before things get bad, help prevent that?",
+        "You mentioned that you don't want your family to have to call 911 for you. How does knowing when to reach out yourself connect to that?",
+        "You told me independence is everything to you. How does being proactive about calling your care team actually protect that independence?",
+        "You said you want to be an active participant in your care, not a passive patient. How does reaching out when symptoms change reflect that?",
+        "You mentioned wanting to enjoy retirement without fear. How might having a clear action plan for when to call reduce that fear?"
+      ]
+    },
+    "normalizing": {
+      "Symptoms": [
+        "A lot of people with heart failure have trouble telling the difference between just being tired and a symptom getting worse. You're not alone in that.",
+        "It's really common for people to wonder if they're overreacting to symptoms. That uncertainty is something many patients deal with.",
+        "Many of my patients say they feel guilty about slowing down. It's important to know that adjusting your activity level isn't giving up—it's smart self-care.",
+        "Shortness of breath can be scary, and many people with heart failure experience exactly what you're describing.",
+        "It's completely normal to have good days and bad days with your symptoms. Heart failure doesn't follow a straight line."
+      ],
+      "Weight": [
+        "A lot of people find it hard to remember to weigh themselves every single morning. That's a very common challenge.",
+        "Many patients tell me they feel anxious about stepping on the scale. You're not the only one who feels that way.",
+        "It's normal for weight to fluctuate a little day to day. What we're looking for is a trend, not one single number.",
+        "Plenty of people struggle with the routine at first. Most find it gets easier after a few weeks once it becomes a habit.",
+        "Many patients tell me they forgot a day or two when their weekend routine changed. That happens to almost everyone."
+      ],
+      "Medications": [
+        "Taking multiple medications every day is genuinely difficult. Most people with heart failure manage four or more pills, and missing doses sometimes is incredibly common.",
+        "A lot of patients worry about the side effects you're describing. You're not being difficult by bringing it up—it's important information.",
+        "Many people with heart failure feel frustrated by how many pills they take. That feeling is completely understandable.",
+        "It's very common for people to stop a medication on their own when side effects bother them. The important thing is that we can talk about it openly.",
+        "Cost and access to medications is a barrier that many, many patients face. This isn't something to feel embarrassed about."
+      ],
+      "Diet": [
+        "Changing the way you eat is one of the hardest behavior changes anyone can make. The fact that you're working on it at all is impressive.",
+        "Most people are surprised at how much sodium is hidden in everyday foods. You're not alone in finding this overwhelming.",
+        "A lot of patients tell me the low-sodium diet is the single hardest part of managing heart failure. Your feelings about it are completely valid.",
+        "Many people struggle with social situations where the food isn't in their control. That's a really common challenge.",
+        "It's normal to slip up on the diet sometimes. What matters is the overall pattern, not one meal."
+      ],
+      "Escalation": [
+        "Many patients tell me they're not sure when to call and when to wait. That's one of the most common questions in heart failure care.",
+        "Worrying about 'bothering' the doctor is something I hear from almost everyone. Your care team genuinely wants to hear from you.",
+        "It's very common to second-guess yourself about whether a symptom is serious enough. That's a normal response.",
+        "A lot of people wait longer than they should to call because they don't want to seem like they're overreacting. You're not alone in that.",
+        "Many patients have had past experiences where they felt dismissed, and it made them hesitant to reach out again. That's a completely understandable reaction."
+      ]
+    },
+    "reframing": {
+      "Symptoms": [
+        "You said you're 'falling apart.' But the fact that you're noticing these changes means you're paying very close attention to your body—that's a strength.",
+        "You're describing these symptoms as 'complaining,' but what I hear is someone advocating for their own health.",
+        "You said you 'should be tougher.' But acknowledging that you feel unwell isn't weakness—it's the first step toward doing something about it.",
+        "You feel like the symptoms are controlling your life. Another way to look at it: by monitoring them, you're actually taking back control.",
+        "You said your body is 'failing you.' Your body is actually sending you important signals—and you're learning to read them."
+      ],
+      "Weight": [
+        "You said you 'failed' because you missed two days. But you weighed yourself five out of seven days—that's five more data points than you'd have without any effort.",
+        "You're looking at the weight gain as a setback. But catching it this early means you have time to respond before it becomes a problem.",
+        "You said the scale is your 'enemy.' What if you thought of it instead as an early warning system that's on your side?",
+        "You feel bad about the number going up. But knowing the number is what puts you in the driver's seat.",
+        "You said the weigh-in is just 'one more thing to do.' It's also one of the simplest things that gives you the most powerful information about your heart."
+      ],
+      "Medications": [
+        "You said you 'failed' by missing some doses. But recognizing the gap and wanting to fix it is exactly what good self-care looks like.",
+        "You see the medications as a burden. Another way to look at it: each pill is actively protecting your heart from getting weaker.",
+        "You said you're 'dependent on pills.' The medications are actually keeping you independent—free to live your life outside the hospital.",
+        "You feel frustrated that you need so many medications. But the fact that we have this many tools to help your heart is actually good news.",
+        "You said stopping the water pill was a 'mistake.' I'd say it was an experiment—and now you have useful information about what happens when you stop."
+      ],
+      "Diet": [
+        "You said you 'cheated' on the diet this weekend. But one meal doesn't erase a whole week of good choices—the overall pattern is what counts.",
+        "You feel like the diet means you 'can't eat anything.' What if we focused on all the things you can eat and find new favorites?",
+        "You said the low-sodium diet is 'punishment.' Another way to think about it: it's a way of taking care of the heart that takes care of you.",
+        "You see cooking at home as a hassle. But you're also telling me it makes you feel better—so maybe it's an investment in yourself.",
+        "You said you 'gave in' at the party. Enjoying a meal with friends is part of living well. The question is how to do it more often in a way that also supports your heart."
+      ],
+      "Escalation": [
+        "You said you called for 'nothing' because it turned out to be fine. But calling and getting reassurance is exactly how the system is supposed to work.",
+        "You feel like you 'overreacted' by going to the ER. I'd say you took your health seriously, and that's never an overreaction.",
+        "You said you 'wasted the nurse's time.' Nurses will tell you they'd much rather get an early call than deal with a late emergency.",
+        "You feel embarrassed that you called about swelling. But that call may have prevented a hospital admission—that's a win.",
+        "You said you 'should have known' it wasn't serious. Learning which symptoms matter and which don't is a skill that takes time, and you're building it."
+      ]
+    },
+    "rolling_with_resistance": {
+      "Symptoms": [
+        "You're right—nobody knows your body better than you do. If you're telling me the symptoms aren't different, I trust that. Let's just keep an eye on things together.",
+        "I hear you—you don't want to focus on symptoms right now. That's completely your choice. What would you like to talk about instead?",
+        "It sounds like talking about symptoms feels overwhelming today. We don't have to dig into everything at once.",
+        "You've been dealing with these symptoms for a long time, and you know what your baseline feels like. I respect that. Just want to make sure we're both watching for changes.",
+        "I can tell you're frustrated with all the questions about how you're feeling. That makes total sense. What would be most useful for you in this conversation?"
+      ],
+      "Weight": [
+        "It's completely up to you whether you weigh yourself. I'm not here to force you. I am curious—what would make it feel more worthwhile?",
+        "You've made it clear the daily weigh-in doesn't work for you right now. What if we explored what might work better?",
+        "I respect that you don't see the value in daily weighing. Would you be open to trying it as an experiment for just one week and then we'll talk about what you noticed?",
+        "You're right that the number on the scale isn't everything. What other ways do you notice when things are changing with your heart?",
+        "I'm not going to argue with you about the scale. You know yourself. What I can say is that a lot of patients have found it helpful, and the offer stands whenever you're interested."
+      ],
+      "Medications": [
+        "I understand you've decided to stop that medication. It's your body and your decision. Could we talk about what led to that so I can let your doctor know your perspective?",
+        "You feel like the medications aren't doing anything. That's a valid concern. Would it be okay if your doctor walked you through what each one does?",
+        "I'm not going to lecture you about missed doses. What I am curious about is what's getting in the way.",
+        "You're clearly someone who likes to be in charge of your own care. How can we work together so the medication plan feels more like your plan?",
+        "I hear that you're done talking about medications today. That's fine. We can come back to it another time if you'd like."
+      ],
+      "Diet": [
+        "You've told me the diet feels impossible right now, and I believe you. What would feel manageable—even just one small change?",
+        "I'm not here to take away foods you love. What if we looked at this as adding new things rather than only cutting things out?",
+        "You know your own life and what's realistic. If the full low-sodium plan doesn't fit right now, what part of it could?",
+        "I can see this is a sore subject. We don't have to talk about diet today. When you're ready, I'm here.",
+        "You're the expert on what you eat and why. My role is just to share some options—what you do with them is entirely up to you."
+      ],
+      "Escalation": [
+        "You've said you don't want to call the doctor unless you absolutely have to. I respect that. Can we at least make sure you're clear on what 'absolutely have to' looks like?",
+        "I'm not going to push you to call if you don't want to. What I can do is make sure you have all the information to make that decision confidently.",
+        "You've handled things on your own before and it's worked out. I just want to make sure you have a backup plan for the times when it might not.",
+        "I understand you value handling things independently. That's a real strength. Would it feel okay to keep your care team as a safety net, just in case?",
+        "You're right—it's your call when to reach out for help. All I ask is that we review the warning signs together so you can make the most informed decision possible."
+      ]
+    }
+  },
+  "partB": {
+    "pre_contemplation": {
+      "Symptoms": [
+        "Tell me about what a good day looks like for you.",
+        "What matters most to you in your daily life right now?",
+        "What do you enjoy doing that you'd like to keep doing for as long as possible?",
+        "How would you describe your health right now in your own words?",
+        "What comes to mind when you think about heart failure?"
+      ],
+      "Weight": [
+        "What do you already know about why weight matters in heart failure?",
+        "Has anyone talked to you about daily weigh-ins before? What did you think about that?",
+        "What role, if any, has a scale played in your life before this diagnosis?",
+        "If you were going to describe your feelings about tracking your weight to a friend, what would you say?",
+        "What do you think is the connection, if any, between your weight and how you feel day to day?"
+      ],
+      "Medications": [
+        "What are your thoughts about the medications you've been prescribed?",
+        "What have you heard—from doctors, friends, or anyone else—about heart failure medications?",
+        "How do you feel about taking medications in general?",
+        "What role do you think medications play in your health right now?",
+        "If you could ask your doctor anything about your medications without judgment, what would you want to know?"
+      ],
+      "Diet": [
+        "What does food mean to you beyond just nutrition?",
+        "What role do meals play in your family or social life?",
+        "What have you heard about diet and heart failure?",
+        "If you could eat anything in the world tonight, what would it be?",
+        "How would you describe your relationship with food right now?"
+      ],
+      "Escalation": [
+        "What has your experience been with the healthcare system in the past?",
+        "How do you feel about calling a doctor when something doesn't feel right?",
+        "What would need to happen for you to pick up the phone and call for help?",
+        "Who in your life do you trust most when it comes to health advice?",
+        "What's been your experience when you've reached out to a doctor or nurse before?"
+      ]
+    },
+    "contemplation": {
+      "Symptoms": [
+        "What would be the good things about paying closer attention to your symptoms?",
+        "What concerns you most about how your symptoms might change over time?",
+        "What would it mean for you and your family if you could catch a problem early?",
+        "On one hand you're not sure tracking symptoms is worth the effort—what's on the other hand?",
+        "What would change in your life if your symptoms were better controlled?"
+      ],
+      "Weight": [
+        "What would be the advantages of knowing your weight every morning?",
+        "What worries you about starting a daily weigh-in routine?",
+        "What do you think you might learn from tracking your weight for a week?",
+        "Part of you is considering the daily weigh-in. What's drawing you toward it?",
+        "What would it mean to you to have an early warning system for fluid buildup?"
+      ],
+      "Medications": [
+        "What are some reasons you think taking your medications consistently might help?",
+        "What holds you back from taking your medications exactly as prescribed?",
+        "How would your life be different if the medications kept your heart failure from getting worse?",
+        "What's the best thing that could happen if you stuck with the medication plan? What's the worst thing if you didn't?",
+        "You've been thinking about whether these medications are worth it. What tips the scale for you?"
+      ],
+      "Diet": [
+        "What do you think might improve if you reduced sodium in your diet?",
+        "What makes you hesitate about making changes to how you eat?",
+        "If you made just one dietary change, what difference might that make?",
+        "What would it mean for your energy and your breathing if the low-sodium approach actually worked?",
+        "You seem to be weighing the pros and cons of the diet. What's on each side?"
+      ],
+      "Escalation": [
+        "What would be the benefit of having a clear plan for when to call your doctor?",
+        "What concerns you about calling your care team when symptoms change?",
+        "How would it feel to know exactly what to do if your heart failure symptoms got worse?",
+        "What's the downside of waiting too long to report a symptom change?",
+        "You've been thinking about being more proactive about reaching out. What's pulling you in that direction?"
+      ]
+    },
+    "preparation": {
+      "Symptoms": [
+        "It sounds like you're ready to start tracking your symptoms more carefully. What do you think would be a good first step?",
+        "What tools or reminders could help you check in with your body each day?",
+        "Who could support you in keeping an eye on your symptoms?",
+        "What time of day would work best for you to do a quick symptom check?",
+        "You've said you want to be more aware of changes. What specific symptoms will you watch for this week?"
+      ],
+      "Weight": [
+        "You're ready to start weighing yourself daily—great. Where in your house would be the best spot for the scale?",
+        "What time in the morning works best for you to step on the scale?",
+        "Do you have a way to record your weight, or should we figure that out together?",
+        "What might get in the way of your morning weigh-in, and how could we plan around that?",
+        "Would it help to set a phone reminder, or do you have another system in mind?"
+      ],
+      "Medications": [
+        "You've decided to get back on track with your medications. What's your plan for remembering them each day?",
+        "Would a pill organizer help, or do you already have a system you'd prefer?",
+        "Which medication is the hardest to fit into your schedule, and how can we address that?",
+        "Who in your life could help remind you or keep you accountable?",
+        "You mentioned wanting to talk to your doctor about side effects. When would you like to make that call?"
+      ],
+      "Diet": [
+        "You're thinking about cooking more low-sodium meals at home. What recipes or ingredients would you like to start with?",
+        "What's one high-sodium food you'd be willing to swap out this week?",
+        "Would it help to make a shopping list together that focuses on low-sodium options?",
+        "You said you're ready to try reading labels—what's your next grocery trip look like?",
+        "Who in your household could you talk to about supporting these dietary changes?"
+      ],
+      "Escalation": [
+        "You want to feel more prepared for when symptoms change. Let's put together your personal action plan—what should it include?",
+        "Where will you keep your care team's phone number so it's always easy to find?",
+        "What would you say to the nurse when you call? Let's practice that together.",
+        "You said you're ready to stop waiting and start calling sooner. What specific symptoms will trigger that call?",
+        "Would it help to write down the zone tool rules and keep them on your fridge?"
+      ]
+    },
+    "action": {
+      "Symptoms": [
+        "You've been checking your symptoms every day for two weeks now—what's helped you stay consistent?",
+        "What have you learned about your body since you started paying closer attention?",
+        "Have there been any days when it was harder to do your symptom check? What made those days different?",
+        "Now that you're monitoring symptoms regularly, what patterns are you noticing?",
+        "What would you do differently if you noticed your symptoms were slipping into the yellow zone?"
+      ],
+      "Weight": [
+        "You've been on the scale every morning for three weeks—that's amazing. What has that routine been like for you?",
+        "Have you noticed any connection between your weight trends and how you feel?",
+        "What was the most challenging day, and how did you get back on track?",
+        "Now that you have a few weeks of data, what have the numbers taught you?",
+        "Is there anything about the routine you'd like to adjust to make it even easier going forward?"
+      ],
+      "Medications": [
+        "You've been taking your medications every day for a month—how does that feel?",
+        "What system has worked best for you in staying on track?",
+        "Have any new side effects come up, or have the ones you mentioned before gotten better?",
+        "What situations have tempted you to skip a dose, and how did you handle them?",
+        "How has your daily life changed, if at all, since you've been consistent with your medications?"
+      ],
+      "Diet": [
+        "You've been cooking low-sodium meals at home for a couple weeks now. What's been your favorite discovery?",
+        "What's working well about the dietary changes, and what still feels like a struggle?",
+        "How have your family or friends responded to the new meals?",
+        "Have you noticed any difference in how you feel since reducing sodium?",
+        "What situations still trip you up, and what strategies are you using to handle them?"
+      ],
+      "Escalation": [
+        "You called your nurse when your weight went up last week—how did that go?",
+        "Now that you've used the zone tool a few times, how confident do you feel with it?",
+        "What did you learn from the last time you reached out to your care team?",
+        "Have there been situations where you almost called but decided not to? What happened?",
+        "What advice would you give another patient who's nervous about calling their doctor?"
+      ]
+    },
+    "maintenance": {
+      "Symptoms": [
+        "You've been monitoring your symptoms consistently for months now. What strategies have kept you going?",
+        "Are there times or situations when you feel tempted to stop paying attention to your symptoms?",
+        "How has your understanding of your own body changed since you started this routine?",
+        "What would you tell someone newly diagnosed about the importance of symptom awareness?",
+        "Looking ahead, what might make it harder to keep this up, and how can we plan for that?"
+      ],
+      "Weight": [
+        "The daily weigh-in has become second nature for you. What made the difference in turning it into a lasting habit?",
+        "Are there upcoming changes in your life—travel, holidays—that might disrupt the routine?",
+        "What would be your plan if you went through a stretch where you just didn't feel like weighing yourself?",
+        "How do you stay motivated to step on the scale even on days when you feel fine?",
+        "You've been doing this for a long time. Is there anything about the routine you'd like to refine or adjust?"
+      ],
+      "Medications": [
+        "You've been consistent with your medications for a long time now. What role do they play in your daily life at this point?",
+        "Do you ever feel 'medication fatigue'—like you're tired of the routine—even though you're sticking with it?",
+        "What would you do if you went through a period of life stress that made it harder to remember your medications?",
+        "Have any of your medications changed recently, and how did you handle that adjustment?",
+        "What keeps you motivated to take your medications even on days when you feel perfectly fine?"
+      ],
+      "Diet": [
+        "The low-sodium eating has become part of your life. What new foods or recipes have you discovered along the way?",
+        "Are there social situations—holidays, celebrations—that still challenge your dietary routine?",
+        "How do you handle it when someone offers you something you know is high in sodium?",
+        "What's your strategy for maintaining the diet when you travel or eat away from home?",
+        "If you had a week where you went off the plan, how would you get back on track?"
+      ],
+      "Escalation": [
+        "You've built a strong habit of reaching out when symptoms change. What makes you comfortable doing that now compared to before?",
+        "Is there anything about the escalation process that still feels uncertain to you?",
+        "How would you handle a situation where you had symptoms but couldn't reach your usual care team?",
+        "What backup plan do you have for emergencies when you're away from home?",
+        "You've become really confident in managing your heart failure. How do you balance that confidence with knowing when to ask for help?"
+      ]
+    },
+    "relapse": {
+      "Symptoms": [
+        "It sounds like symptom monitoring fell off your radar for a while. That's completely normal. What was going on in your life during that time?",
+        "What did you learn from this stretch about what makes it harder to pay attention to symptoms?",
+        "If you could go back, is there a point where you think things started to slip? What was happening?",
+        "You were doing so well with symptom tracking before. What part of that routine would you most like to bring back first?",
+        "Sometimes life gets in the way, and that's okay. What feels like a realistic restart for you?"
+      ],
+      "Weight": [
+        "You stopped weighing yourself for a few weeks. That happens to a lot of people. What got in the way?",
+        "What did you notice about your health during the time you weren't tracking your weight?",
+        "There's no judgment here. What would it take to get back on the scale tomorrow morning?",
+        "You had a good run with daily weigh-ins before. What was different then compared to now?",
+        "If we were to start fresh, what would a realistic weigh-in routine look like for you this week?"
+      ],
+      "Medications": [
+        "It sounds like the medication routine broke down recently. What happened?",
+        "A lot of people go through periods where medications slip. What matters is that you're here now and we can figure it out together.",
+        "What part of the medication routine felt hardest to maintain?",
+        "You mentioned you stopped one of your medications. What led to that decision?",
+        "What's one small step you could take today to start getting back on track with your medications?"
+      ],
+      "Diet": [
+        "The diet changes didn't stick this time around. That's really common, and it doesn't mean you've failed. What happened?",
+        "What did you miss most about your old eating habits during the time you were following the plan?",
+        "Now that you've tried the low-sodium approach and stepped away from it, what parts were actually doable?",
+        "If you were going to try again, what would you do differently this time?",
+        "What's one small dietary change you could bring back this week without feeling overwhelmed?"
+      ],
+      "Escalation": [
+        "It sounds like you had some symptoms that you didn't call about. What kept you from reaching out?",
+        "Going back to waiting and watching instead of calling is really common. What would need to be different for you to feel comfortable calling again?",
+        "You told me before that calling early was important to you. What changed?",
+        "There's no wrong answer here—I just want to understand what made it harder to reach out this time.",
+        "If a similar situation came up next week, what would you want to do differently? And how can I help you get there?"
+      ]
+    }
+  }
+}

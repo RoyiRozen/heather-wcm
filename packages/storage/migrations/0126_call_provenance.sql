@@ -1,0 +1,14 @@
+-- 0126 - Per-call provenance (Nov 17, 2026, architecture review: "per-call
+-- provenance: store model, prompt hash, release and flag snapshot on every
+-- call; today none of it is recorded").
+--
+-- One JSON document per streaming session: the realtime model and voice, the
+-- code release, the runtime profile, every distinct prompt sent during the
+-- call (sha256 + length + what triggered it; never the text), the tool set's
+-- hash, and a snapshot of the switches that shape prompts. Lets an IRB record
+-- or a complaint review say exactly which version a patient heard.
+--
+-- Additive and idempotent. Deliberately NOT in the drizzle table (like 0117's
+-- discharge_photos_lane), so creating a session never depends on this column:
+-- the writer is raw SQL, fire-and-forget, and a missing column only logs.
+ALTER TABLE streaming_sessions ADD COLUMN IF NOT EXISTS provenance jsonb;

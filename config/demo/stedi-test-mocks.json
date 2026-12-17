@@ -1,0 +1,35 @@
+{
+  "_comment": "Stedi TEST-MODE mock eligibility requests for the close-the-loop demo. These are Stedi's published test values (not PHI), copied from https://www.stedi.com/docs/healthcare/api-reference/mock-requests-eligibility-checks on 2026-09-26. Test mode accepts ONLY these exact subscriber values with service type 30; anything else errors. The demo patient's real (synthetic) subscriber is swapped for these before sending. 'verified' says whether the values were read verbatim from the page (true) or only from a summary of it (false: confirm in the Stedi portal's test-mode form before relying on them).",
+  "provider": {
+    "_comment": "Test mode accepts any organization name and any NPI that passes the check digit. 1999999984 is the NPI used in every Stedi example; it passes the NPI Luhn rule with the 80840 prefix (checked in stedi-eligibility.test.ts). ELIGIBILITY_REQUESTING_NPI / ELIGIBILITY_REQUESTING_ORG_NAME override these.",
+    "organizationName": "Provider Name",
+    "npi": "1999999984"
+  },
+  "mocks": {
+    "demo-a": {
+      "label": "Humana Medicare Advantage PPO (Stedi mock)",
+      "verified": true,
+      "payerId": "61101",
+      "subscriber": {
+        "memberId": "HUMANA123",
+        "firstName": "Jane",
+        "lastName": "Doe",
+        "dateOfBirth": "1975-05-05"
+      },
+      "serviceTypeCode": "30"
+    },
+    "demo-b": {
+      "label": "Medicare via CMS (Stedi mock; this test beneficiary is in a Medicare Advantage plan)",
+      "verified": true,
+      "_comment": "Confirmed by a live test-mode call on 2026-09-27: CMS answers active Part A/B + QMB with 'MA Bill Option Code - A' (a UHC Medicare Advantage HMO as primary payer). Stedi publishes no Original-Medicare-only CMS mock. Only the label changes: patient B's chart (not this answer) decides prior-auth rules and which mock is used.",
+      "payerId": "CMS",
+      "subscriber": {
+        "memberId": "CMS12345678",
+        "firstName": "Jane",
+        "lastName": "Doe",
+        "dateOfBirth": "1955-05-05"
+      },
+      "serviceTypeCode": "30"
+    }
+  }
+}

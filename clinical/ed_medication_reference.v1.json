@@ -1,0 +1,3984 @@
+{
+  "schema": "ed_medication_reference",
+  "version": "ed-kb-2026-09-22",
+  "generatedFrom": [
+    {
+      "file": "brock_rag/medication_reference.csv",
+      "sha256": "76912dfa4e37a45ffcfb8b8f5f00901fa80a1dc63bf87aac7d9d85d1a680458c"
+    }
+  ],
+  "reviewedBy": "Brock Daniels MD (author)",
+  "edClinicianReview": "pending",
+  "medications": [
+    {
+      "id": "edmed:low_risk_chest_pain:acetaminophen",
+      "generics": [
+        "acetaminophen"
+      ],
+      "brands": [
+        "tylenol"
+      ],
+      "displayName": "Acetaminophen (Tylenol)",
+      "drugClass": "Non-opioid analgesic / antipyretic",
+      "conditions": [
+        "low_risk_chest_pain"
+      ],
+      "indication": "Musculoskeletal or chest wall pain after cardiac causes excluded",
+      "mechanism": "Central inhibition of prostaglandin synthesis and modulation of descending pain pathways; weak peripheral COX inhibition",
+      "commonAdultDosage": "325-1000 mg PO q6h PRN; max 3000-4000 mg/day (max 2000 mg/day with liver disease or regular alcohol use)",
+      "commonSideEffects": "Generally well tolerated; nausea, rash (uncommon)",
+      "severeSideEffects": "Hepatotoxicity/acute liver failure in overdose, rare severe skin reactions (SJS/TEN)",
+      "keyDrugInteractionsRaw": "Warfarin (INR may rise with sustained use), isoniazid, carbamazepine, phenytoin (increased hepatotoxicity risk)",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": "INR may rise with sustained use"
+        },
+        {
+          "with": "isoniazid",
+          "note": "increased hepatotoxicity risk"
+        },
+        {
+          "with": "carbamazepine",
+          "note": "increased hepatotoxicity risk"
+        },
+        {
+          "with": "phenytoin",
+          "note": "increased hepatotoxicity risk"
+        }
+      ],
+      "foodOtcInteractions": "Alcohol markedly increases liver injury risk; present in many OTC cold and combination products — risk of duplicate dosing",
+      "howToTake": "Preferred first-line analgesic if NSAIDs are contraindicated; take with or without food; never exceed the daily maximum or combine with other acetaminophen-containing products",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Low-Risk Chest Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:low_risk_chest_pain:ibuprofen",
+      "generics": [
+        "ibuprofen"
+      ],
+      "brands": [
+        "advil",
+        "motrin"
+      ],
+      "displayName": "Ibuprofen (Advil, Motrin)",
+      "drugClass": "NSAID",
+      "conditions": [
+        "low_risk_chest_pain"
+      ],
+      "indication": "Chest wall pain, costochondritis, pericarditis, pleuritic musculoskeletal pain",
+      "mechanism": "Nonselective COX-1/COX-2 inhibition reducing prostaglandin-mediated inflammation and pain",
+      "commonAdultDosage": "400-600 mg PO q6-8h PRN with food; OTC max 1200 mg/day, prescription max 2400-3200 mg/day short-term",
+      "commonSideEffects": "Dyspepsia, heartburn, nausea, dizziness, fluid retention, mild blood pressure elevation",
+      "severeSideEffects": "GI bleeding or perforation, peptic ulcer, acute kidney injury, increased cardiovascular/thrombotic risk, bronchospasm in aspirin-sensitive asthma",
+      "keyDrugInteractionsRaw": "Anticoagulants and antiplatelets (bleeding), ACE inhibitors/ARBs/diuretics (reduced effect, renal injury), lithium, methotrexate, SSRIs (GI bleeding), low-dose aspirin (may blunt cardioprotection)",
+      "interactions": [
+        {
+          "with": "anticoagulants and antiplatelets",
+          "note": "bleeding"
+        },
+        {
+          "with": "ace inhibitors/arbs/diuretics",
+          "note": "reduced effect, renal injury"
+        },
+        {
+          "with": "lithium",
+          "note": "GI bleeding"
+        },
+        {
+          "with": "methotrexate",
+          "note": "GI bleeding"
+        },
+        {
+          "with": "ssris",
+          "note": "GI bleeding"
+        },
+        {
+          "with": "low-dose aspirin",
+          "note": "may blunt cardioprotection"
+        }
+      ],
+      "foodOtcInteractions": "Take with food or milk; alcohol substantially increases GI bleeding risk; avoid combining with other OTC NSAIDs (naproxen, aspirin)",
+      "howToTake": "Use the lowest dose for the shortest time; avoid in significant kidney disease, heart failure, active ulcer disease, or third-trimester pregnancy; stay well hydrated",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Low-Risk Chest Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:low_risk_chest_pain:naproxen",
+      "generics": [
+        "naproxen"
+      ],
+      "brands": [
+        "aleve",
+        "naprosyn"
+      ],
+      "displayName": "Naproxen (Aleve, Naprosyn)",
+      "drugClass": "NSAID (longer-acting)",
+      "conditions": [
+        "low_risk_chest_pain"
+      ],
+      "indication": "Chest wall pain and pericarditis requiring longer dosing intervals",
+      "mechanism": "Nonselective COX inhibition with a longer half-life allowing twice-daily dosing",
+      "commonAdultDosage": "250-500 mg PO BID with food (OTC 220 mg q8-12h; max OTC 660 mg/day)",
+      "commonSideEffects": "Dyspepsia, heartburn, nausea, headache, dizziness, edema",
+      "severeSideEffects": "GI bleeding or perforation, acute kidney injury, hypertension, cardiovascular thrombotic events",
+      "keyDrugInteractionsRaw": "Same NSAID class interactions: anticoagulants, antiplatelets, ACE inhibitors/ARBs, diuretics, lithium, methotrexate, SSRIs",
+      "interactions": [
+        {
+          "with": "same nsaid class interactions: anticoagulants",
+          "note": ""
+        },
+        {
+          "with": "antiplatelets",
+          "note": ""
+        },
+        {
+          "with": "ace inhibitors/arbs",
+          "note": ""
+        },
+        {
+          "with": "diuretics",
+          "note": ""
+        },
+        {
+          "with": "lithium",
+          "note": ""
+        },
+        {
+          "with": "methotrexate",
+          "note": ""
+        },
+        {
+          "with": "ssris",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Take with food; avoid alcohol; do not combine with other NSAIDs",
+      "howToTake": "Convenient twice-daily option; take with a full glass of water and food; report black stools, vomiting blood, or reduced urination immediately",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Low-Risk Chest Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:low_risk_chest_pain:ketorolac",
+      "generics": [
+        "ketorolac"
+      ],
+      "brands": [
+        "toradol"
+      ],
+      "displayName": "Ketorolac (Toradol)",
+      "drugClass": "Parenteral NSAID",
+      "conditions": [
+        "low_risk_chest_pain"
+      ],
+      "indication": "Short-term moderate pain in the ED when oral intake is limited",
+      "mechanism": "Potent nonselective COX inhibition with analgesia comparable to low-dose opioids",
+      "commonAdultDosage": "15-30 mg IV/IM single dose (10-15 mg IV is often analgesic-ceiling); total NSAID therapy not to exceed 5 days",
+      "commonSideEffects": "Injection-site pain, nausea, drowsiness, dizziness, dyspepsia",
+      "severeSideEffects": "GI hemorrhage, peptic ulceration, acute kidney injury, platelet inhibition with increased bleeding, bronchospasm",
+      "keyDrugInteractionsRaw": "Anticoagulants, antiplatelets, other NSAIDs (contraindicated together), ACE inhibitors/ARBs, diuretics, lithium, methotrexate",
+      "interactions": [
+        {
+          "with": "anticoagulants",
+          "note": "contraindicated together"
+        },
+        {
+          "with": "antiplatelets",
+          "note": "contraindicated together"
+        },
+        {
+          "with": "other nsaids",
+          "note": "contraindicated together"
+        },
+        {
+          "with": "ace inhibitors/arbs",
+          "note": ""
+        },
+        {
+          "with": "diuretics",
+          "note": ""
+        },
+        {
+          "with": "lithium",
+          "note": ""
+        },
+        {
+          "with": "methotrexate",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Alcohol increases GI bleed risk; avoid other OTC NSAIDs during and shortly after treatment",
+      "howToTake": "Short-term use only (maximum 5 days of total NSAID therapy); avoid in kidney impairment, bleeding risk, or before procedures with bleeding potential",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Low-Risk Chest Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:low_risk_chest_pain:diclofenac-gel",
+      "generics": [
+        "diclofenac gel"
+      ],
+      "brands": [
+        "voltaren",
+        "voltaren gel"
+      ],
+      "displayName": "Diclofenac 1% gel (Voltaren)",
+      "drugClass": "Topical NSAID",
+      "conditions": [
+        "low_risk_chest_pain"
+      ],
+      "indication": "Localized musculoskeletal chest wall pain or costochondritis",
+      "mechanism": "Local COX inhibition at the site of application with minimal systemic absorption",
+      "commonAdultDosage": "2-4 g applied to the painful area 4 times daily; max 32 g/day across all sites",
+      "commonSideEffects": "Application-site dryness, itching, redness, rash",
+      "severeSideEffects": "Rare systemic NSAID effects with extensive or prolonged use (GI bleeding, kidney injury)",
+      "keyDrugInteractionsRaw": "Minimal systemic interaction; theoretical additive risk with oral NSAIDs or anticoagulants",
+      "interactions": [
+        {
+          "with": "minimal systemic interaction; theoretical additive risk with oral nsaids or anticoagulants",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "No food interactions; avoid combining with oral NSAIDs unless directed",
+      "howToTake": "Rub gently into the tender area, wash hands afterward, do not apply to broken skin, and do not cover with an occlusive dressing or apply heat over the site",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Low-Risk Chest Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:low_risk_chest_pain:pantoprazole-omeprazole",
+      "generics": [
+        "pantoprazole",
+        "omeprazole"
+      ],
+      "brands": [
+        "protonix",
+        "prilosec"
+      ],
+      "displayName": "Pantoprazole (Protonix) / Omeprazole (Prilosec)",
+      "drugClass": "Proton pump inhibitor",
+      "conditions": [
+        "low_risk_chest_pain"
+      ],
+      "indication": "Suspected reflux or esophageal chest pain after a cardiac cause has been carefully excluded",
+      "mechanism": "Irreversible inhibition of gastric H+/K+ ATPase, markedly reducing gastric acid secretion",
+      "commonAdultDosage": "Empiric trial: omeprazole 20-40 mg PO BID or pantoprazole 40 mg PO BID before meals for 4-8 weeks; IV pantoprazole 40 mg in the ED when oral intake is limited",
+      "commonSideEffects": "Headache, diarrhea, abdominal pain, nausea, flatulence",
+      "severeSideEffects": "C. difficile colitis, hypomagnesemia, acute interstitial nephritis, B12 deficiency and fracture risk with prolonged use, rare severe skin reactions",
+      "keyDrugInteractionsRaw": "Clopidogrel (omeprazole/esomeprazole reduce activation — pantoprazole preferred), methotrexate, digoxin, atazanavir, ketoconazole, warfarin, agents needing gastric acid for absorption",
+      "interactions": [
+        {
+          "with": "clopidogrel",
+          "note": "omeprazole/esomeprazole reduce activation — pantoprazole preferred"
+        },
+        {
+          "with": "methotrexate",
+          "note": ""
+        },
+        {
+          "with": "digoxin",
+          "note": ""
+        },
+        {
+          "with": "atazanavir",
+          "note": ""
+        },
+        {
+          "with": "ketoconazole",
+          "note": ""
+        },
+        {
+          "with": "warfarin",
+          "note": ""
+        },
+        {
+          "with": "agents needing gastric acid for absorption",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Take 30-60 minutes before the first meal of the day; alcohol, caffeine, chocolate, peppermint, and fatty or spicy foods worsen reflux symptoms",
+      "howToTake": "AGA strongly recommends an empirical twice-daily PPI trial for suspected reflux chest pain once cardiac causes have been considered; swallow whole, do not crush delayed-release tablets, and combine with elevating the head of the bed and avoiding late meals",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Low-Risk Chest Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:low_risk_chest_pain:famotidine",
+      "generics": [
+        "famotidine"
+      ],
+      "brands": [
+        "pepcid"
+      ],
+      "displayName": "Famotidine (Pepcid)",
+      "drugClass": "Histamine H2 receptor antagonist",
+      "conditions": [
+        "low_risk_chest_pain"
+      ],
+      "indication": "Adjunct or alternative acid suppression for suspected reflux chest pain",
+      "mechanism": "Competitive blockade of histamine H2 receptors on gastric parietal cells, reducing acid secretion",
+      "commonAdultDosage": "20 mg PO BID (OTC 10-20 mg up to twice daily); 20 mg IV q12h; renal dose adjustment required",
+      "commonSideEffects": "Headache, dizziness, constipation, diarrhea",
+      "severeSideEffects": "Confusion or delirium (elderly and renal impairment), thrombocytopenia, rare QT prolongation with IV use in renal failure",
+      "keyDrugInteractionsRaw": "Atazanavir, dasatinib, ketoconazole and other pH-dependent drugs; reduced absorption of some antifungals",
+      "interactions": [
+        {
+          "with": "atazanavir",
+          "note": ""
+        },
+        {
+          "with": "dasatinib",
+          "note": ""
+        },
+        {
+          "with": "ketoconazole and other ph-dependent drugs; reduced absorption of some antifungals",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Can be taken with or without food; take 15-60 minutes before a meal expected to trigger symptoms; avoid alcohol",
+      "howToTake": "Faster onset than PPIs but less potent acid suppression; useful for breakthrough symptoms; reduce dose in kidney disease",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Low-Risk Chest Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:low_risk_chest_pain:aluminum-magnesium-hydroxide-with-simethicone",
+      "generics": [
+        "aluminum-magnesium hydroxide with simethicone"
+      ],
+      "brands": [
+        "maalox",
+        "mylanta",
+        "gi cocktail"
+      ],
+      "displayName": "Aluminum-magnesium hydroxide with simethicone (Maalox, Mylanta) — with or without viscous lidocaine (\"GI cocktail\")",
+      "drugClass": "Antacid (± topical anesthetic)",
+      "conditions": [
+        "low_risk_chest_pain"
+      ],
+      "indication": "Immediate symptomatic relief of suspected esophageal or gastric chest discomfort",
+      "mechanism": "Direct chemical neutralization of gastric acid; viscous lidocaine provides transient mucosal anesthesia",
+      "commonAdultDosage": "30 mL PO PRN; GI cocktail commonly 30 mL antacid ± 10 mL viscous lidocaine 2%",
+      "commonSideEffects": "Chalky taste, diarrhea (magnesium), constipation (aluminum), transient numbness of mouth/throat with lidocaine",
+      "severeSideEffects": "Magnesium or aluminum accumulation in kidney failure, aspiration risk with pharyngeal anesthesia, lidocaine toxicity with repeated dosing",
+      "keyDrugInteractionsRaw": "Reduces absorption of tetracyclines, quinolones, levothyroxine, iron, digoxin, and azole antifungals — separate by 2-4 hours",
+      "interactions": [
+        {
+          "with": "reduces absorption of tetracyclines",
+          "note": ""
+        },
+        {
+          "with": "quinolones",
+          "note": ""
+        },
+        {
+          "with": "levothyroxine",
+          "note": ""
+        },
+        {
+          "with": "iron",
+          "note": ""
+        },
+        {
+          "with": "digoxin",
+          "note": ""
+        },
+        {
+          "with": "and azole antifungals — separate by 2-4 hours",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Take between meals and at bedtime for reflux symptoms; avoid alcohol and trigger foods",
+      "howToTake": "Symptom relief after an antacid does NOT prove the pain is noncardiac and must never be used to rule out cardiac disease; avoid eating or drinking for about 1 hour after viscous lidocaine",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Low-Risk Chest Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:low_risk_chest_pain:aspirin",
+      "generics": [
+        "aspirin"
+      ],
+      "brands": [],
+      "displayName": "Aspirin (chewable, 162-324 mg)",
+      "drugClass": "Antiplatelet (irreversible COX-1 inhibitor)",
+      "conditions": [
+        "low_risk_chest_pain"
+      ],
+      "indication": "Given during the initial evaluation while acute coronary syndrome is still under consideration",
+      "mechanism": "Irreversible acetylation of platelet COX-1, blocking thromboxane A2 and platelet aggregation for the platelet lifespan",
+      "commonAdultDosage": "162-324 mg chewed once at presentation; 81 mg daily only if indicated for established atherosclerotic disease",
+      "commonSideEffects": "Dyspepsia, heartburn, easy bruising, minor bleeding, tinnitus at high doses",
+      "severeSideEffects": "GI hemorrhage, peptic ulcer, intracranial hemorrhage, bronchospasm in aspirin-exacerbated respiratory disease, Reye syndrome in children",
+      "keyDrugInteractionsRaw": "Anticoagulants and other antiplatelets (bleeding), NSAIDs (ulcer risk; ibuprofen may blunt effect), SSRIs, methotrexate",
+      "interactions": [
+        {
+          "with": "anticoagulants and other antiplatelets",
+          "note": "bleeding"
+        },
+        {
+          "with": "nsaids",
+          "note": "ulcer risk; ibuprofen may blunt effect"
+        },
+        {
+          "with": "ssris",
+          "note": ""
+        },
+        {
+          "with": "methotrexate",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Alcohol increases GI bleeding risk; many OTC cold and analgesic products contain aspirin or salicylates",
+      "howToTake": "Chew rather than swallow whole for faster onset; not continued for confirmed low-risk noncardiac chest pain unless separately indicated — patients should confirm with their clinician before continuing daily aspirin",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Chewed once at presentation while ACS was being ruled out; daily aspirin only if separately prescribed.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Low-Risk Chest Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:low_risk_chest_pain:nitroglycerin",
+      "generics": [
+        "nitroglycerin"
+      ],
+      "brands": [
+        "nitrostat",
+        "nitro"
+      ],
+      "displayName": "Nitroglycerin, sublingual (Nitrostat)",
+      "drugClass": "Nitrate vasodilator",
+      "conditions": [
+        "low_risk_chest_pain"
+      ],
+      "indication": "Suspected angina pending outpatient cardiac evaluation",
+      "mechanism": "Nitric oxide-mediated venous and arterial vasodilation, reducing preload, afterload, and myocardial oxygen demand",
+      "commonAdultDosage": "0.3-0.4 mg SL every 5 minutes up to 3 doses; call 911 if pain persists after the first dose or 3 doses",
+      "commonSideEffects": "Headache (very common), flushing, dizziness, lightheadedness, palpitations",
+      "severeSideEffects": "Severe hypotension, syncope, reflex tachycardia, methemoglobinemia (rare)",
+      "keyDrugInteractionsRaw": "PDE-5 inhibitors (sildenafil, tadalafil, vardenafil) — CONTRAINDICATED; riociguat; antihypertensives and alpha-blockers (additive hypotension)",
+      "interactions": [
+        {
+          "with": "pde-5 inhibitors",
+          "note": "sildenafil, tadalafil, vardenafil) — CONTRAINDICATED; riociguat; antihypertensives and alpha-blockers (additive hypotension"
+        }
+      ],
+      "foodOtcInteractions": "Alcohol causes additive hypotension",
+      "howToTake": "Sit or lie down before use; do not swallow or chew the tablet; never use within 24 hours of sildenafil/vardenafil or 48 hours of tadalafil; store in the original glass container away from heat and light; relief of pain does not confirm a cardiac cause",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Sublingual tablets prescribed for home use.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Low-Risk Chest Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:low_risk_chest_pain:cyclobenzaprine",
+      "generics": [
+        "cyclobenzaprine"
+      ],
+      "brands": [
+        "flexeril"
+      ],
+      "displayName": "Cyclobenzaprine (Flexeril)",
+      "drugClass": "Skeletal muscle relaxant",
+      "conditions": [
+        "low_risk_chest_pain"
+      ],
+      "indication": "Chest wall muscle strain or spasm",
+      "mechanism": "Centrally acting agent structurally related to tricyclics; reduces tonic somatic motor activity in the brainstem",
+      "commonAdultDosage": "5-10 mg PO at bedtime (may use TID); limit to 2-3 weeks; avoid or reduce dose in the elderly",
+      "commonSideEffects": "Drowsiness, dry mouth, dizziness, fatigue, blurred vision, constipation",
+      "severeSideEffects": "Serotonin syndrome (with serotonergic drugs), arrhythmia, urinary retention, confusion or falls in older adults",
+      "keyDrugInteractionsRaw": "MAO inhibitors (contraindicated), tramadol, SSRIs/SNRIs, other CNS depressants, anticholinergics",
+      "interactions": [
+        {
+          "with": "mao inhibitors",
+          "note": "contraindicated"
+        },
+        {
+          "with": "tramadol",
+          "note": ""
+        },
+        {
+          "with": "ssris/snris",
+          "note": ""
+        },
+        {
+          "with": "other cns depressants",
+          "note": ""
+        },
+        {
+          "with": "anticholinergics",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Alcohol and sedating antihistamines markedly increase sedation",
+      "howToTake": "Take at bedtime because of sedation; do not drive until the effect is known; short course only; avoid alcohol",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Low-Risk Chest Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:low_risk_chest_pain:colchicine",
+      "generics": [
+        "colchicine"
+      ],
+      "brands": [
+        "colcrys"
+      ],
+      "displayName": "Colchicine (Colcrys) with an NSAID",
+      "drugClass": "Anti-inflammatory (microtubule inhibitor)",
+      "conditions": [
+        "low_risk_chest_pain"
+      ],
+      "indication": "Acute pericarditis, as adjunct to an NSAID",
+      "mechanism": "Disrupts microtubule polymerization, inhibiting neutrophil migration and the inflammasome",
+      "commonAdultDosage": "0.5 mg PO BID (0.6 mg BID in the US) for 3 months; 0.5 mg once daily if body weight under 70 kg or poorly tolerated",
+      "commonSideEffects": "Diarrhea, nausea, vomiting, abdominal cramping",
+      "severeSideEffects": "Myelosuppression, neuromyopathy, rhabdomyolysis (especially with statins), hepatotoxicity, severe toxicity in overdose",
+      "keyDrugInteractionsRaw": "Strong CYP3A4 inhibitors (clarithromycin, ketoconazole, ritonavir) and P-glycoprotein inhibitors (cyclosporine, verapamil) — potentially fatal toxicity; statins (myopathy)",
+      "interactions": [
+        {
+          "with": "strong cyp3a4 inhibitors",
+          "note": "clarithromycin, ketoconazole, ritonavir) and P-glycoprotein inhibitors (cyclosporine, verapamil) — potentially fatal toxicity; statins (myopathy"
+        }
+      ],
+      "foodOtcInteractions": "Grapefruit juice increases levels and should be avoided",
+      "howToTake": "Reduces pericarditis recurrence when added to an NSAID; take with food to limit GI upset; reduce dose in kidney or liver impairment; report muscle pain or weakness",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Low-Risk Chest Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:low_risk_chest_pain:lorazepam",
+      "generics": [
+        "lorazepam"
+      ],
+      "brands": [
+        "ativan"
+      ],
+      "displayName": "Lorazepam (Ativan)",
+      "drugClass": "Benzodiazepine anxiolytic",
+      "conditions": [
+        "low_risk_chest_pain"
+      ],
+      "indication": "Panic- or anxiety-related chest pain, short-term ED use only",
+      "mechanism": "Enhances GABA-A receptor chloride conductance, producing anxiolysis and sedation",
+      "commonAdultDosage": "0.5-1 mg PO or IV as a single dose; brief outpatient courses only if prescribed",
+      "commonSideEffects": "Sedation, dizziness, unsteadiness, impaired concentration, amnesia",
+      "severeSideEffects": "Respiratory depression (especially with opioids or alcohol), falls and fractures in older adults, dependence and withdrawal with continued use, paradoxical agitation",
+      "keyDrugInteractionsRaw": "Opioids (boxed warning — respiratory depression), other CNS depressants, sedating antihistamines, alcohol, valproate, probenecid",
+      "interactions": [
+        {
+          "with": "opioids",
+          "note": "boxed warning — respiratory depression"
+        },
+        {
+          "with": "other cns depressants",
+          "note": ""
+        },
+        {
+          "with": "sedating antihistamines",
+          "note": ""
+        },
+        {
+          "with": "alcohol",
+          "note": ""
+        },
+        {
+          "with": "valproate",
+          "note": ""
+        },
+        {
+          "with": "probenecid",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Alcohol is contraindicated; grapefruit has minimal effect on lorazepam",
+      "howToTake": "For brief symptomatic relief only — definitive treatment of panic-related chest pain is outpatient cognitive behavioral therapy with or without an SSRI; do not drive after a dose; avoid regular use",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Single dose in the ED; an outpatient course only if separately prescribed.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Low-Risk Chest Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:abdominal_pain:acetaminophen",
+      "generics": [
+        "acetaminophen"
+      ],
+      "brands": [
+        "tylenol"
+      ],
+      "displayName": "Acetaminophen (Tylenol)",
+      "drugClass": "Analgesic / Antipyretic",
+      "conditions": [
+        "abdominal_pain"
+      ],
+      "indication": "Mild-to-moderate abdominal pain; fever",
+      "mechanism": "Inhibits prostaglandin synthesis in CNS; exact mechanism incompletely understood; raises pain threshold",
+      "commonAdultDosage": "500-1000 mg PO q6h; max 3000-4000 mg/day; IV: 1000 mg q6h",
+      "commonSideEffects": "Nausea (rare at normal doses)",
+      "severeSideEffects": "Hepatotoxicity (especially >4g/day or with alcohol), acute liver failure, severe skin reactions (SJS — rare)",
+      "keyDrugInteractionsRaw": "Warfarin (may increase INR with chronic use), isoniazid, phenytoin, carbamazepine (increase hepatotoxic metabolite)",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": "may increase INR with chronic use"
+        },
+        {
+          "with": "isoniazid",
+          "note": "increase hepatotoxic metabolite"
+        },
+        {
+          "with": "phenytoin",
+          "note": "increase hepatotoxic metabolite"
+        },
+        {
+          "with": "carbamazepine",
+          "note": "increase hepatotoxic metabolite"
+        }
+      ],
+      "foodOtcInteractions": "Alcohol (AVOID — increases liver toxicity risk; do not exceed 2g/day if drinking)",
+      "howToTake": "Do not exceed recommended dose; check all other medications for hidden acetaminophen; avoid alcohol or limit to occasional use; take with or without food",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Abdominal Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:abdominal_pain:ketorolac",
+      "generics": [
+        "ketorolac"
+      ],
+      "brands": [
+        "toradol"
+      ],
+      "displayName": "Ketorolac (Toradol)",
+      "drugClass": "NSAID (parenteral)",
+      "conditions": [
+        "abdominal_pain"
+      ],
+      "indication": "Moderate-to-severe pain (biliary colic, renal colic, musculoskeletal pain)",
+      "mechanism": "Inhibits COX-1 and COX-2; reduces prostaglandin-mediated pain and inflammation",
+      "commonAdultDosage": "15-30 mg IV/IM q6h; max 5 days total (all routes combined)",
+      "commonSideEffects": "GI upset, headache, drowsiness, injection site pain, nausea",
+      "severeSideEffects": "GI bleeding/perforation, renal impairment, platelet dysfunction, cardiovascular events, anaphylaxis",
+      "keyDrugInteractionsRaw": "Other NSAIDs or aspirin (CONTRAINDICATED together), anticoagulants (warfarin, heparin), SSRIs, ACE inhibitors, lithium, methotrexate, probenecid (CONTRAINDICATED)",
+      "interactions": [
+        {
+          "with": "other nsaids or aspirin",
+          "note": "CONTRAINDICATED together"
+        },
+        {
+          "with": "anticoagulants",
+          "note": "warfarin, heparin"
+        },
+        {
+          "with": "ssris",
+          "note": "CONTRAINDICATED"
+        },
+        {
+          "with": "ace inhibitors",
+          "note": "CONTRAINDICATED"
+        },
+        {
+          "with": "lithium",
+          "note": "CONTRAINDICATED"
+        },
+        {
+          "with": "methotrexate",
+          "note": "CONTRAINDICATED"
+        },
+        {
+          "with": "probenecid",
+          "note": "CONTRAINDICATED"
+        }
+      ],
+      "foodOtcInteractions": "Alcohol (increases GI bleeding risk), aspirin / OTC NSAIDs (do NOT combine)",
+      "howToTake": "Do not use for more than 5 days; take oral form with food; avoid alcohol; do not combine with other NSAIDs including OTC ibuprofen/naproxen; report black stools or vomiting blood",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Abdominal Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:abdominal_pain:morphine-fentanyl-hydromorphone",
+      "generics": [
+        "morphine",
+        "fentanyl",
+        "hydromorphone"
+      ],
+      "brands": [],
+      "displayName": "Morphine / Fentanyl / Hydromorphone",
+      "drugClass": "Opioid analgesic",
+      "conditions": [
+        "abdominal_pain"
+      ],
+      "indication": "Moderate-to-severe abdominal pain unresponsive to non-opioid therapy",
+      "mechanism": "Agonist at mu-opioid receptors in CNS; inhibits ascending pain pathways and alters pain perception",
+      "commonAdultDosage": "Morphine: 2-4 mg IV q3-4h; Fentanyl: 25-100 mcg IV q1-2h; Hydromorphone: 0.5-1 mg IV q3-4h",
+      "commonSideEffects": "Nausea, vomiting, constipation, drowsiness, dizziness, pruritus",
+      "severeSideEffects": "Respiratory depression, severe hypotension, addiction/dependence, serotonin syndrome (with SSRIs/SNRIs), bowel obstruction",
+      "keyDrugInteractionsRaw": "Benzodiazepines (respiratory depression — FDA black box), MAOIs (hypertensive crisis), SSRIs/SNRIs (serotonin syndrome), CNS depressants, gabapentin/pregabalin",
+      "interactions": [
+        {
+          "with": "benzodiazepines",
+          "note": "respiratory depression — FDA black box"
+        },
+        {
+          "with": "maois",
+          "note": "hypertensive crisis"
+        },
+        {
+          "with": "ssris/snris",
+          "note": "serotonin syndrome"
+        },
+        {
+          "with": "cns depressants",
+          "note": ""
+        },
+        {
+          "with": "gabapentin/pregabalin",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Alcohol (AVOID — life-threatening respiratory depression)",
+      "howToTake": "Usually administered in ED only; if prescribed at discharge, take lowest effective dose for shortest time; do not drink alcohol; do not drive; causes constipation — use stool softener; report excessive drowsiness or difficulty breathing",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Abdominal Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:abdominal_pain:ondansetron",
+      "generics": [
+        "ondansetron"
+      ],
+      "brands": [
+        "zofran"
+      ],
+      "displayName": "Ondansetron (Zofran)",
+      "drugClass": "5-HT3 receptor antagonist",
+      "conditions": [
+        "abdominal_pain"
+      ],
+      "indication": "Nausea and vomiting associated with abdominal pain",
+      "mechanism": "Blocks serotonin (5-HT3) receptors in CNS chemoreceptor trigger zone and vagal nerve terminals in GI tract",
+      "commonAdultDosage": "4-8 mg PO/IV/ODT q8h PRN",
+      "commonSideEffects": "Headache, constipation, dizziness, fatigue",
+      "severeSideEffects": "QT prolongation (dose-dependent), serotonin syndrome (with serotonergic drugs), anaphylaxis, hepatotoxicity (rare)",
+      "keyDrugInteractionsRaw": "Apomorphine (CONTRAINDICATED), QT-prolonging drugs (amiodarone, sotalol, fluoroquinolones), SSRIs/SNRIs (serotonin syndrome), tramadol",
+      "interactions": [
+        {
+          "with": "apomorphine",
+          "note": "CONTRAINDICATED"
+        },
+        {
+          "with": "qt-prolonging drugs",
+          "note": "amiodarone, sotalol, fluoroquinolones"
+        },
+        {
+          "with": "ssris/snris",
+          "note": "serotonin syndrome"
+        },
+        {
+          "with": "tramadol",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Tobacco (may decrease effectiveness)",
+      "howToTake": "ODT form dissolves on tongue without water; can take with or without food; report chest pain or palpitations; avoid with apomorphine",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Abdominal Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:abdominal_pain:pantoprazole-omeprazole",
+      "generics": [
+        "pantoprazole",
+        "omeprazole"
+      ],
+      "brands": [],
+      "displayName": "Pantoprazole / Omeprazole",
+      "drugClass": "Proton pump inhibitor (PPI)",
+      "conditions": [
+        "abdominal_pain"
+      ],
+      "indication": "Suspected peptic ulcer disease, gastritis, esophagitis, GERD-related pain",
+      "mechanism": "Irreversibly inhibits H+/K+ ATPase (proton pump) in gastric parietal cells; reduces gastric acid secretion",
+      "commonAdultDosage": "Pantoprazole: 40 mg IV or PO daily; Omeprazole: 20-40 mg PO daily",
+      "commonSideEffects": "Headache, nausea, diarrhea, abdominal pain, flatulence",
+      "severeSideEffects": "C. difficile infection, hypomagnesemia, bone fractures (long-term), vitamin B12 deficiency (long-term), acute interstitial nephritis",
+      "keyDrugInteractionsRaw": "Clopidogrel (omeprazole reduces antiplatelet effect — use pantoprazole instead), methotrexate, warfarin, atazanavir/nelfinavir, rilpivirine",
+      "interactions": [
+        {
+          "with": "clopidogrel",
+          "note": "omeprazole reduces antiplatelet effect — use pantoprazole instead"
+        },
+        {
+          "with": "methotrexate",
+          "note": ""
+        },
+        {
+          "with": "warfarin",
+          "note": ""
+        },
+        {
+          "with": "atazanavir/nelfinavir",
+          "note": ""
+        },
+        {
+          "with": "rilpivirine",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "St. John's Wort (reduces PPI levels)",
+      "howToTake": "Take 30-60 minutes before first meal of the day; swallow tablets/capsules whole; short-term use preferred when possible; report persistent symptoms",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Abdominal Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:abdominal_pain:hyoscine",
+      "generics": [
+        "hyoscine"
+      ],
+      "brands": [
+        "scopolamine",
+        "buscopan"
+      ],
+      "displayName": "Hyoscine (Scopolamine)",
+      "drugClass": "Antispasmodic (anticholinergic)",
+      "conditions": [
+        "abdominal_pain"
+      ],
+      "indication": "Visceral / crampy abdominal pain",
+      "mechanism": "Blocks muscarinic receptors on smooth muscle; reduces GI motility and spasm",
+      "commonAdultDosage": "20 mg IV/IM; or 10-20 mg PO",
+      "commonSideEffects": "Dry mouth, drowsiness, blurred vision, urinary retention, constipation",
+      "severeSideEffects": "Tachycardia, confusion/delirium (especially elderly), urinary retention, angle-closure glaucoma",
+      "keyDrugInteractionsRaw": "Other anticholinergics (additive effects), CNS depressants, potassium chloride (GI ulceration risk)",
+      "interactions": [
+        {
+          "with": "other anticholinergics",
+          "note": "additive effects"
+        },
+        {
+          "with": "cns depressants",
+          "note": "GI ulceration risk"
+        },
+        {
+          "with": "potassium chloride",
+          "note": "GI ulceration risk"
+        }
+      ],
+      "foodOtcInteractions": "Alcohol (additive CNS depression)",
+      "howToTake": "Avoid driving due to drowsiness and blurred vision; sip water for dry mouth; report difficulty urinating or severe confusion",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Abdominal Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:abdominal_pain:normal-saline-lactated-ringer-s",
+      "generics": [
+        "normal saline",
+        "lactated ringer's"
+      ],
+      "brands": [
+        "iv fluids"
+      ],
+      "displayName": "IV Normal Saline / Lactated Ringer's",
+      "drugClass": "Isotonic crystalloid",
+      "conditions": [
+        "abdominal_pain"
+      ],
+      "indication": "Volume resuscitation for dehydration, sepsis, or hemodynamic instability with abdominal pain",
+      "mechanism": "Expands intravascular volume; restores tissue perfusion; corrects electrolyte imbalances",
+      "commonAdultDosage": "500-2000 mL IV bolus; then titrated to clinical response",
+      "commonSideEffects": "Fluid overload (rare if monitored), peripheral edema",
+      "severeSideEffects": "Pulmonary edema (if over-resuscitated), hyperchloremic metabolic acidosis (NS), electrolyte disturbances",
+      "keyDrugInteractionsRaw": "N/A (administered with many medications)",
+      "interactions": [
+        {
+          "with": "n/a",
+          "note": "administered with many medications"
+        }
+      ],
+      "foodOtcInteractions": "N/A",
+      "howToTake": "Hospital-administered; inform provider of heart or kidney disease before receiving large volumes",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Abdominal Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:abdominal_pain:piperacillin-tazobactam",
+      "generics": [
+        "piperacillin-tazobactam"
+      ],
+      "brands": [
+        "zosyn"
+      ],
+      "displayName": "Piperacillin-Tazobactam (Zosyn)",
+      "drugClass": "Extended-spectrum penicillin + beta-lactamase inhibitor",
+      "conditions": [
+        "abdominal_pain"
+      ],
+      "indication": "Suspected intra-abdominal infection (appendicitis, diverticulitis, cholangitis)",
+      "mechanism": "Piperacillin inhibits bacterial cell wall synthesis; tazobactam inhibits beta-lactamase enzymes that would otherwise deactivate piperacillin",
+      "commonAdultDosage": "3.375-4.5 g IV q6-8h",
+      "commonSideEffects": "Diarrhea, nausea, headache, rash, insomnia",
+      "severeSideEffects": "C. difficile colitis, severe allergic reaction/anaphylaxis, blood dyscrasias (thrombocytopenia, leukopenia), seizures (high doses/renal impairment)",
+      "keyDrugInteractionsRaw": "Warfarin (increased bleeding risk), aminoglycosides (physically incompatible — give separately), methotrexate, probenecid, vecuronium",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": "increased bleeding risk"
+        },
+        {
+          "with": "aminoglycosides",
+          "note": "physically incompatible — give separately"
+        },
+        {
+          "with": "methotrexate",
+          "note": ""
+        },
+        {
+          "with": "probenecid",
+          "note": ""
+        },
+        {
+          "with": "vecuronium",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "N/A (IV medication)",
+      "howToTake": "Hospital-administered; complete full course as prescribed; report rash, diarrhea, or signs of allergic reaction",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Abdominal Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:abdominal_pain:metronidazole",
+      "generics": [
+        "metronidazole"
+      ],
+      "brands": [
+        "flagyl"
+      ],
+      "displayName": "Metronidazole (Flagyl)",
+      "drugClass": "Nitroimidazole antibiotic",
+      "conditions": [
+        "abdominal_pain"
+      ],
+      "indication": "Anaerobic intra-abdominal infections (appendicitis, abscess, diverticulitis)",
+      "mechanism": "Disrupts bacterial DNA synthesis by forming cytotoxic free radicals after nitro group reduction",
+      "commonAdultDosage": "500 mg IV/PO q8h",
+      "commonSideEffects": "Metallic taste, nausea, diarrhea, headache, dizziness, dark urine",
+      "severeSideEffects": "Peripheral neuropathy, seizures, C. difficile superinfection, hepatotoxicity",
+      "keyDrugInteractionsRaw": "Warfarin (increased INR/bleeding risk), lithium (increased toxicity), disulfiram (psychosis), busulfan (increased toxicity)",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": "increased INR/bleeding risk"
+        },
+        {
+          "with": "lithium",
+          "note": "increased toxicity"
+        },
+        {
+          "with": "disulfiram",
+          "note": "psychosis"
+        },
+        {
+          "with": "busulfan",
+          "note": "increased toxicity"
+        }
+      ],
+      "foodOtcInteractions": "Alcohol — AVOID during treatment and 3 days after (disulfiram-like reaction: severe nausea, vomiting, flushing, headache)",
+      "howToTake": "Do NOT drink alcohol during and for 3 days after finishing course; take with food to reduce nausea; complete full course; report numbness/tingling in hands or feet",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Abdominal Pain",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:pneumonia:amoxicillin",
+      "generics": [
+        "amoxicillin"
+      ],
+      "brands": [],
+      "displayName": "Amoxicillin",
+      "drugClass": "Aminopenicillin",
+      "conditions": [
+        "pneumonia"
+      ],
+      "indication": "First-line outpatient CAP (no comorbidities)",
+      "mechanism": "Inhibits bacterial cell wall synthesis by binding penicillin-binding proteins",
+      "commonAdultDosage": "1 g PO TID (high-dose) x 5-7 days",
+      "commonSideEffects": "Diarrhea, nausea, rash, vomiting",
+      "severeSideEffects": "Anaphylaxis, C. difficile colitis, Stevens-Johnson syndrome, hepatotoxicity",
+      "keyDrugInteractionsRaw": "Warfarin (increased INR), methotrexate (increased toxicity), allopurinol (increased rash risk), oral contraceptives (potentially reduced efficacy)",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": "increased INR"
+        },
+        {
+          "with": "methotrexate",
+          "note": "increased toxicity"
+        },
+        {
+          "with": "allopurinol",
+          "note": "increased rash risk"
+        },
+        {
+          "with": "oral contraceptives",
+          "note": "potentially reduced efficacy"
+        }
+      ],
+      "foodOtcInteractions": "Probiotics may help prevent antibiotic-associated diarrhea",
+      "howToTake": "Take with or without food; complete the full course even if feeling better; report rash, hives, or difficulty breathing immediately; store liquid form in refrigerator",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Pneumonia",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:pneumonia:azithromycin",
+      "generics": [
+        "azithromycin"
+      ],
+      "brands": [
+        "zithromax",
+        "z-pack",
+        "z-pak",
+        "zpack"
+      ],
+      "displayName": "Azithromycin (Zithromax, Z-Pack)",
+      "drugClass": "Macrolide antibiotic",
+      "conditions": [
+        "pneumonia"
+      ],
+      "indication": "Outpatient CAP monotherapy (if resistance <25%); combined with beta-lactam for inpatient CAP",
+      "mechanism": "Binds 50S ribosomal subunit; inhibits bacterial protein synthesis; bacteriostatic",
+      "commonAdultDosage": "500 mg PO day 1, then 250 mg days 2-5; or 500 mg PO daily x 3 days",
+      "commonSideEffects": "Diarrhea, nausea, abdominal pain, vomiting, headache",
+      "severeSideEffects": "QT prolongation / torsades de pointes, hepatotoxicity (cholestatic jaundice), C. difficile, severe allergic reaction",
+      "keyDrugInteractionsRaw": "Pimozide (CONTRAINDICATED), QT-prolonging drugs (amiodarone, sotalol, fluoroquinolones, antipsychotics), warfarin (increased INR), statins (rhabdomyolysis risk), digoxin",
+      "interactions": [
+        {
+          "with": "pimozide",
+          "note": "CONTRAINDICATED"
+        },
+        {
+          "with": "qt-prolonging drugs",
+          "note": "amiodarone, sotalol, fluoroquinolones, antipsychotics"
+        },
+        {
+          "with": "warfarin",
+          "note": "increased INR"
+        },
+        {
+          "with": "statins",
+          "note": "rhabdomyolysis risk"
+        },
+        {
+          "with": "digoxin",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Antacids containing aluminum/magnesium (separate by 2 hours); alcohol (increases GI upset and liver stress)",
+      "howToTake": "Can take with or without food; separate from antacids by 2 hours; complete entire course; report heart palpitations, jaundice, or watery diarrhea",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Pneumonia",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:pneumonia:doxycycline",
+      "generics": [
+        "doxycycline"
+      ],
+      "brands": [],
+      "displayName": "Doxycycline",
+      "drugClass": "Tetracycline antibiotic",
+      "conditions": [
+        "pneumonia"
+      ],
+      "indication": "Outpatient CAP alternative; atypical coverage; used with beta-lactam for comorbid patients",
+      "mechanism": "Binds 30S ribosomal subunit; inhibits bacterial protein synthesis; bacteriostatic",
+      "commonAdultDosage": "100 mg PO BID x 5-7 days",
+      "commonSideEffects": "Nausea, vomiting, diarrhea, photosensitivity, esophageal irritation",
+      "severeSideEffects": "Esophageal ulceration, severe photosensitivity reactions, C. difficile, hepatotoxicity, pseudotumor cerebri",
+      "keyDrugInteractionsRaw": "Warfarin (increased INR), barbiturates/phenytoin/carbamazepine (reduce doxycycline levels), oral contraceptives (potentially reduced efficacy), isotretinoin (pseudotumor cerebri)",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": "increased INR"
+        },
+        {
+          "with": "barbiturates/phenytoin/carbamazepine",
+          "note": "reduce doxycycline levels"
+        },
+        {
+          "with": "oral contraceptives",
+          "note": "potentially reduced efficacy"
+        },
+        {
+          "with": "isotretinoin",
+          "note": "pseudotumor cerebri"
+        }
+      ],
+      "foodOtcInteractions": "Dairy products / calcium / iron / antacids (reduce absorption — separate by 1-2 hrs); alcohol (increases liver risk)",
+      "howToTake": "Take with full glass of water; remain upright for 30 minutes after; avoid prolonged sun exposure and use sunscreen; separate from dairy, calcium, iron, and antacids by 1-2 hours; may take with food if stomach upset",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Pneumonia",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:pneumonia:levofloxacin",
+      "generics": [
+        "levofloxacin"
+      ],
+      "brands": [],
+      "displayName": "Levofloxacin",
+      "drugClass": "Respiratory fluoroquinolone",
+      "conditions": [
+        "pneumonia"
+      ],
+      "indication": "Outpatient CAP with comorbidities (monotherapy); severe inpatient CAP (with beta-lactam)",
+      "mechanism": "Inhibits DNA gyrase and topoisomerase IV; bactericidal; broad-spectrum",
+      "commonAdultDosage": "750 mg PO/IV daily x 5 days",
+      "commonSideEffects": "Nausea, diarrhea, headache, dizziness, insomnia",
+      "severeSideEffects": "Tendon rupture/tendinitis, peripheral neuropathy, C. difficile, QT prolongation, aortic aneurysm/dissection, CNS effects (seizures, confusion), hypoglycemia",
+      "keyDrugInteractionsRaw": "Warfarin (increased INR), NSAIDs (increased seizure risk), tizanidine (CONTRAINDICATED), theophylline (increased toxicity), antidiabetic agents (dysglycemia), QT-prolonging drugs",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": "increased INR"
+        },
+        {
+          "with": "nsaids",
+          "note": "increased seizure risk"
+        },
+        {
+          "with": "tizanidine",
+          "note": "CONTRAINDICATED"
+        },
+        {
+          "with": "theophylline",
+          "note": "increased toxicity"
+        },
+        {
+          "with": "antidiabetic agents",
+          "note": "dysglycemia"
+        },
+        {
+          "with": "qt-prolonging drugs",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Dairy/calcium/iron/antacids/multivitamins (separate by 2 hours before or 2 hours after); caffeine (increased caffeine effects)",
+      "howToTake": "Take at same time daily; separate from antacids, calcium, iron, and multivitamins by 2 hours; avoid excessive sun; stop and call doctor if tendon pain, numbness/tingling, or confusion occur; drink plenty of fluids",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Pneumonia",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:pneumonia:ceftriaxone",
+      "generics": [
+        "ceftriaxone"
+      ],
+      "brands": [
+        "rocephin"
+      ],
+      "displayName": "Ceftriaxone (Rocephin)",
+      "drugClass": "Third-generation cephalosporin",
+      "conditions": [
+        "pneumonia"
+      ],
+      "indication": "First-line IV beta-lactam for inpatient CAP (combined with macrolide or fluoroquinolone)",
+      "mechanism": "Inhibits bacterial cell wall synthesis by binding PBP; bactericidal; broad gram-negative coverage",
+      "commonAdultDosage": "1-2 g IV daily",
+      "commonSideEffects": "Diarrhea, injection site pain, rash, nausea",
+      "severeSideEffects": "Anaphylaxis, C. difficile colitis, biliary sludging/pseudolithiasis, blood dyscrasias, hemolytic anemia",
+      "keyDrugInteractionsRaw": "Warfarin (increased INR), calcium-containing IV solutions (precipitate formation — do not co-infuse), probenecid (increased ceftriaxone levels)",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": "increased INR"
+        },
+        {
+          "with": "calcium-containing iv solutions",
+          "note": "precipitate formation — do not co-infuse"
+        },
+        {
+          "with": "probenecid",
+          "note": "increased ceftriaxone levels"
+        }
+      ],
+      "foodOtcInteractions": "N/A (IV medication)",
+      "howToTake": "Hospital-administered; complete full prescribed course; report rash, hives, difficulty breathing, or severe diarrhea",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Pneumonia",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:pneumonia:vancomycin",
+      "generics": [
+        "vancomycin"
+      ],
+      "brands": [],
+      "displayName": "Vancomycin (IV)",
+      "drugClass": "Glycopeptide antibiotic",
+      "conditions": [
+        "pneumonia"
+      ],
+      "indication": "Added for MRSA coverage when risk factors present (prior MRSA, recent hospitalization)",
+      "mechanism": "Inhibits bacterial cell wall synthesis by binding D-Ala-D-Ala terminus of peptidoglycan precursors",
+      "commonAdultDosage": "15-20 mg/kg IV q8-12h (dosed by weight, adjusted by trough levels)",
+      "commonSideEffects": "Red man syndrome (histamine-related flushing during infusion), nausea, phlebitis at IV site",
+      "severeSideEffects": "Nephrotoxicity, ototoxicity, severe neutropenia, anaphylaxis, DRESS syndrome",
+      "keyDrugInteractionsRaw": "Aminoglycosides (additive nephrotoxicity and ototoxicity), piperacillin-tazobactam (increased AKI risk — debated), NSAIDs, loop diuretics (additive ototoxicity/nephrotoxicity)",
+      "interactions": [
+        {
+          "with": "aminoglycosides",
+          "note": "additive nephrotoxicity and ototoxicity"
+        },
+        {
+          "with": "piperacillin-tazobactam",
+          "note": "increased AKI risk — debated"
+        },
+        {
+          "with": "nsaids",
+          "note": "additive ototoxicity/nephrotoxicity"
+        },
+        {
+          "with": "loop diuretics",
+          "note": "additive ototoxicity/nephrotoxicity"
+        }
+      ],
+      "foodOtcInteractions": "N/A (IV medication)",
+      "howToTake": "Hospital-administered; requires therapeutic drug monitoring (trough or AUC levels); infuse slowly to avoid red man syndrome; report hearing changes, decreased urine output, or rash",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Pneumonia",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:pneumonia:acetaminophen-ibuprofen",
+      "generics": [
+        "acetaminophen",
+        "ibuprofen"
+      ],
+      "brands": [],
+      "displayName": "Acetaminophen / Ibuprofen",
+      "drugClass": "Antipyretic / Analgesic",
+      "conditions": [
+        "pneumonia"
+      ],
+      "indication": "Fever and pleuritic chest pain symptom management in pneumonia",
+      "mechanism": "Acetaminophen: central prostaglandin inhibition. Ibuprofen: peripheral COX inhibition reducing prostaglandin-mediated inflammation and fever",
+      "commonAdultDosage": "Acetaminophen: 500-1000 mg q6h (max 3-4g/day). Ibuprofen: 400-600 mg q6-8h",
+      "commonSideEffects": "Acetaminophen: rare at normal doses. Ibuprofen: GI upset, headache",
+      "severeSideEffects": "Acetaminophen: liver toxicity at high doses. Ibuprofen: GI bleeding, renal impairment, cardiovascular risk",
+      "keyDrugInteractionsRaw": "See individual entries for acetaminophen and NSAIDs",
+      "interactions": [
+        {
+          "with": "see individual entries for acetaminophen and nsaids",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Acetaminophen: avoid alcohol. Ibuprofen: take with food; avoid alcohol",
+      "howToTake": "Alternate acetaminophen and ibuprofen for fever management if needed; do not exceed maximum daily doses; stay well-hydrated",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Oral over-the-counter pain relievers.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Pneumonia",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:uri:acetaminophen",
+      "generics": [
+        "acetaminophen"
+      ],
+      "brands": [
+        "tylenol"
+      ],
+      "displayName": "Acetaminophen (Tylenol)",
+      "drugClass": "Analgesic / Antipyretic",
+      "conditions": [
+        "uri"
+      ],
+      "indication": "Fever, sore throat, headache, myalgias from URI",
+      "mechanism": "Central prostaglandin synthesis inhibition; raises pain threshold",
+      "commonAdultDosage": "500-1000 mg PO q6h; max 3000-4000 mg/day",
+      "commonSideEffects": "Rare at normal doses",
+      "severeSideEffects": "Hepatotoxicity (especially >4g/day or with alcohol), acute liver failure",
+      "keyDrugInteractionsRaw": "Warfarin (increased INR with chronic use), isoniazid, phenytoin",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": "increased INR with chronic use"
+        },
+        {
+          "with": "isoniazid",
+          "note": ""
+        },
+        {
+          "with": "phenytoin",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Alcohol (AVOID excessive use — increases liver toxicity risk)",
+      "howToTake": "Do not exceed recommended dose; check all other medications for hidden acetaminophen content",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "URI",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:uri:ibuprofen",
+      "generics": [
+        "ibuprofen"
+      ],
+      "brands": [
+        "advil",
+        "motrin"
+      ],
+      "displayName": "Ibuprofen (Advil, Motrin)",
+      "drugClass": "NSAID",
+      "conditions": [
+        "uri"
+      ],
+      "indication": "Fever, sore throat, headache, myalgias from URI",
+      "mechanism": "Inhibits COX-1 and COX-2; reduces prostaglandin-mediated pain, inflammation, and fever",
+      "commonAdultDosage": "200-400 mg PO q4-6h; max 1200 mg/day OTC (3200 mg Rx)",
+      "commonSideEffects": "GI upset, nausea, headache, dizziness, mild fluid retention",
+      "severeSideEffects": "GI bleeding/ulceration, renal impairment, cardiovascular events (MI, stroke), severe allergic reaction, exacerbation of asthma",
+      "keyDrugInteractionsRaw": "Warfarin/anticoagulants (bleeding risk), aspirin (reduces cardioprotective effect), ACE inhibitors/ARBs (reduced efficacy, renal risk), lithium, methotrexate, SSRIs (bleeding risk), corticosteroids (GI risk)",
+      "interactions": [
+        {
+          "with": "warfarin/anticoagulants",
+          "note": "bleeding risk"
+        },
+        {
+          "with": "aspirin",
+          "note": "reduces cardioprotective effect"
+        },
+        {
+          "with": "ace inhibitors/arbs",
+          "note": "reduced efficacy, renal risk"
+        },
+        {
+          "with": "lithium",
+          "note": "bleeding risk"
+        },
+        {
+          "with": "methotrexate",
+          "note": "bleeding risk"
+        },
+        {
+          "with": "ssris",
+          "note": "bleeding risk"
+        },
+        {
+          "with": "corticosteroids",
+          "note": "GI risk"
+        }
+      ],
+      "foodOtcInteractions": "Alcohol (increased GI bleeding risk); take with food or milk",
+      "howToTake": "Take with food; use lowest effective dose for shortest duration; avoid if asthma exacerbated by NSAIDs; do not combine with other NSAIDs",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "URI",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:uri:pseudoephedrine",
+      "generics": [
+        "pseudoephedrine"
+      ],
+      "brands": [
+        "sudafed"
+      ],
+      "displayName": "Pseudoephedrine (Sudafed)",
+      "drugClass": "Oral decongestant (sympathomimetic)",
+      "conditions": [
+        "uri"
+      ],
+      "indication": "Nasal congestion from URI",
+      "mechanism": "Alpha-adrenergic agonist; constricts nasal blood vessels; reduces mucosal edema and congestion",
+      "commonAdultDosage": "60 mg PO q4-6h or 120 mg extended-release q12h; max 240 mg/day",
+      "commonSideEffects": "Insomnia, restlessness, nervousness, headache, dry mouth, increased heart rate",
+      "severeSideEffects": "Severe hypertension, cardiac arrhythmias, stroke (rare), urinary retention",
+      "keyDrugInteractionsRaw": "MAOIs (CONTRAINDICATED — hypertensive crisis), other sympathomimetics, antihypertensives (reduced effect), caffeine (additive stimulation)",
+      "interactions": [
+        {
+          "with": "maois",
+          "note": "CONTRAINDICATED — hypertensive crisis"
+        },
+        {
+          "with": "other sympathomimetics",
+          "note": "reduced effect"
+        },
+        {
+          "with": "antihypertensives",
+          "note": "reduced effect"
+        },
+        {
+          "with": "caffeine",
+          "note": "additive stimulation"
+        }
+      ],
+      "foodOtcInteractions": "Caffeine (additive stimulation/jitteriness)",
+      "howToTake": "Take earlier in the day to avoid insomnia; avoid if uncontrolled hypertension; do not crush extended-release; sold behind pharmacy counter (ID required)",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "URI",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:uri:diphenhydramine",
+      "generics": [
+        "diphenhydramine"
+      ],
+      "brands": [
+        "benadryl"
+      ],
+      "displayName": "Diphenhydramine (Benadryl)",
+      "drugClass": "First-generation antihistamine",
+      "conditions": [
+        "uri"
+      ],
+      "indication": "Rhinorrhea, sneezing from URI; sleep aid",
+      "mechanism": "H1 receptor antagonist with anticholinergic properties; reduces histamine-mediated secretions and sneezing",
+      "commonAdultDosage": "25-50 mg PO q6-8h",
+      "commonSideEffects": "Drowsiness, dry mouth, dizziness, urinary retention, blurred vision, constipation",
+      "severeSideEffects": "Severe sedation, anticholinergic toxicity (confusion, hallucinations — especially elderly), seizures (overdose), urinary retention",
+      "keyDrugInteractionsRaw": "CNS depressants (additive sedation), MAOIs (increased anticholinergic effects), other anticholinergics, CYP2D6 inhibitors",
+      "interactions": [
+        {
+          "with": "cns depressants",
+          "note": "additive sedation"
+        },
+        {
+          "with": "maois",
+          "note": "increased anticholinergic effects"
+        },
+        {
+          "with": "other anticholinergics",
+          "note": ""
+        },
+        {
+          "with": "cyp2d6 inhibitors",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Alcohol (AVOID — marked sedation); grapefruit juice (increased levels — minor)",
+      "howToTake": "Causes significant drowsiness — do not drive or operate machinery; avoid in elderly (Beers Criteria); do not combine with alcohol or other sedating medications; use short-term only",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "URI",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:uri:dextromethorphan",
+      "generics": [
+        "dextromethorphan"
+      ],
+      "brands": [
+        "robitussin dm",
+        "robitussin",
+        "delsym"
+      ],
+      "displayName": "Dextromethorphan (Robitussin DM)",
+      "drugClass": "Cough suppressant (antitussive)",
+      "conditions": [
+        "uri"
+      ],
+      "indication": "Symptomatic cough relief in URI",
+      "mechanism": "NMDA receptor antagonist and sigma-1 receptor agonist; suppresses cough reflex in medullary cough center",
+      "commonAdultDosage": "10-30 mg PO q4-8h; max 120 mg/day",
+      "commonSideEffects": "Drowsiness, dizziness, nausea, GI upset",
+      "severeSideEffects": "Serotonin syndrome (with serotonergic drugs), CNS depression, hallucinations/dissociation (high doses), abuse potential",
+      "keyDrugInteractionsRaw": "MAOIs (CONTRAINDICATED — serotonin syndrome), SSRIs/SNRIs (serotonin syndrome risk), CYP2D6 inhibitors (fluoxetine, quinidine — increased levels), CNS depressants",
+      "interactions": [
+        {
+          "with": "maois",
+          "note": "CONTRAINDICATED — serotonin syndrome"
+        },
+        {
+          "with": "ssris/snris",
+          "note": "serotonin syndrome risk"
+        },
+        {
+          "with": "cyp2d6 inhibitors",
+          "note": "fluoxetine, quinidine — increased levels"
+        },
+        {
+          "with": "cns depressants",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Alcohol (additive CNS depression)",
+      "howToTake": "Do not combine with MAOIs; avoid if taking SSRIs without consulting provider; do not exceed recommended dose; do not use for chronic or productive cough",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "URI",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:uri:saline-nasal-spray",
+      "generics": [
+        "saline nasal spray"
+      ],
+      "brands": [
+        "neti pot",
+        "sinus rinse"
+      ],
+      "displayName": "Saline nasal spray / irrigation",
+      "drugClass": "Topical nasal saline",
+      "conditions": [
+        "uri"
+      ],
+      "indication": "Nasal congestion and thick mucus from URI",
+      "mechanism": "Moisturizes nasal passages; thins mucus; physically flushes irritants and pathogens from nasal cavity",
+      "commonAdultDosage": "2-3 sprays per nostril PRN; or 240 mL sinus rinse 1-2x daily",
+      "commonSideEffects": "Mild nasal stinging or burning, sneezing",
+      "severeSideEffects": "None (extremely safe)",
+      "keyDrugInteractionsRaw": "None",
+      "interactions": [
+        {
+          "with": "none",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "None",
+      "howToTake": "Use distilled, sterile, or previously boiled (then cooled) water for irrigation to prevent rare infections; clean irrigation device after each use",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "URI",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:uri:amoxicillin",
+      "generics": [
+        "amoxicillin"
+      ],
+      "brands": [],
+      "displayName": "Amoxicillin",
+      "drugClass": "Aminopenicillin",
+      "conditions": [
+        "uri"
+      ],
+      "indication": "Confirmed bacterial sinusitis (symptoms >10 days or worsening) or confirmed GAS pharyngitis",
+      "mechanism": "Inhibits bacterial cell wall synthesis",
+      "commonAdultDosage": "Sinusitis: 500 mg TID or 875 mg BID x 5-7 days. Pharyngitis: 500 mg BID or 1g daily x 10 days",
+      "commonSideEffects": "Diarrhea, nausea, rash, vomiting",
+      "severeSideEffects": "Anaphylaxis, C. difficile, severe skin reactions (SJS/TEN)",
+      "keyDrugInteractionsRaw": "Warfarin, methotrexate, allopurinol, oral contraceptives",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": ""
+        },
+        {
+          "with": "methotrexate",
+          "note": ""
+        },
+        {
+          "with": "allopurinol",
+          "note": ""
+        },
+        {
+          "with": "oral contraceptives",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Can take with or without food",
+      "howToTake": "Complete the full course; take with or without food; report rash, hives, or trouble breathing immediately",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "URI",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:uri:honey",
+      "generics": [
+        "honey"
+      ],
+      "brands": [],
+      "displayName": "Honey",
+      "drugClass": "Natural cough suppressant",
+      "conditions": [
+        "uri"
+      ],
+      "indication": "Cough relief in adults with URI (evidence-supported)",
+      "mechanism": "Demulcent properties soothe irritated throat mucosa; may have antioxidant and antimicrobial effects; stimulates salivation to reduce cough reflex",
+      "commonAdultDosage": "1-2 tablespoons (15-30 mL) PO PRN; or mixed in warm water/tea",
+      "commonSideEffects": "None at recommended doses",
+      "severeSideEffects": "Infant botulism (in children <1 year — CONTRAINDICATED in infants)",
+      "keyDrugInteractionsRaw": "None significant",
+      "interactions": [
+        {
+          "with": "none significant",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "None",
+      "howToTake": "Safe for adults; do NOT give to children under 1 year; can mix in warm water or tea for sore throat relief",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "URI",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:uti:nitrofurantoin",
+      "generics": [
+        "nitrofurantoin"
+      ],
+      "brands": [
+        "macrobid"
+      ],
+      "displayName": "Nitrofurantoin (Macrobid)",
+      "drugClass": "Nitrofuran antibiotic",
+      "conditions": [
+        "uti"
+      ],
+      "indication": "First-line uncomplicated cystitis",
+      "mechanism": "Reduced by bacterial enzymes to reactive intermediates that damage DNA, RNA, and ribosomal proteins; bactericidal in urine",
+      "commonAdultDosage": "100 mg PO BID x 5 days",
+      "commonSideEffects": "Nausea, vomiting, diarrhea, loss of appetite, headache, flatulence",
+      "severeSideEffects": "Pulmonary toxicity (acute or chronic), hepatotoxicity, peripheral neuropathy, hemolytic anemia (G6PD deficiency), C. difficile",
+      "keyDrugInteractionsRaw": "Probenecid (reduces urinary levels — avoid), magnesium trisilicate antacids (reduce absorption)",
+      "interactions": [
+        {
+          "with": "probenecid",
+          "note": "reduces urinary levels — avoid"
+        },
+        {
+          "with": "magnesium trisilicate antacids",
+          "note": "reduce absorption"
+        }
+      ],
+      "foodOtcInteractions": "MUST take with food (increases absorption by 40% and reduces nausea)",
+      "howToTake": "Take with food or milk; complete all 5 days; contraindicated if CrCl <30 mL/min; report numbness/tingling, shortness of breath, or jaundice; urine may turn dark yellow or brown (normal)",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "UTI",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:uti:trimethoprim-sulfamethoxazole",
+      "generics": [
+        "trimethoprim-sulfamethoxazole"
+      ],
+      "brands": [
+        "bactrim",
+        "bactrim ds",
+        "tmp-smx",
+        "septra"
+      ],
+      "displayName": "Trimethoprim-Sulfamethoxazole (Bactrim DS)",
+      "drugClass": "Folate synthesis inhibitor",
+      "conditions": [
+        "uti"
+      ],
+      "indication": "First-line uncomplicated cystitis (if local resistance <20%)",
+      "mechanism": "Sequential blockade of folate synthesis: sulfamethoxazole inhibits dihydropteroate synthase; trimethoprim inhibits dihydrofolate reductase; bactericidal",
+      "commonAdultDosage": "1 DS tablet (800/160 mg) PO BID x 3 days (cystitis)",
+      "commonSideEffects": "Nausea, vomiting, rash, photosensitivity, loss of appetite",
+      "severeSideEffects": "Severe skin reactions (SJS, TEN, DRESS), blood dyscrasias (agranulocytosis, thrombocytopenia), hyperkalemia, hepatic necrosis, renal failure",
+      "keyDrugInteractionsRaw": "Warfarin (significantly increased INR), ACE inhibitors/ARBs/spironolactone (hyperkalemia), methotrexate (increased toxicity), phenytoin (increased levels), dofetilide (CONTRAINDICATED), digoxin",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": "significantly increased INR"
+        },
+        {
+          "with": "ace inhibitors/arbs/spironolactone",
+          "note": "hyperkalemia"
+        },
+        {
+          "with": "methotrexate",
+          "note": "increased toxicity"
+        },
+        {
+          "with": "phenytoin",
+          "note": "increased levels"
+        },
+        {
+          "with": "dofetilide",
+          "note": "CONTRAINDICATED"
+        },
+        {
+          "with": "digoxin",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Alcohol (may cause flushing/nausea); take with food to reduce GI upset; drink plenty of water; avoid sun",
+      "howToTake": "Take with food and full glass of water; complete full course; drink plenty of fluids; use sun protection; report rash, bruising, sore throat, or decreased urine output immediately; avoid if allergy to sulfa drugs",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "UTI",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:uti:fosfomycin",
+      "generics": [
+        "fosfomycin"
+      ],
+      "brands": [
+        "monurol"
+      ],
+      "displayName": "Fosfomycin (Monurol)",
+      "drugClass": "Phosphonic acid antibiotic",
+      "conditions": [
+        "uti"
+      ],
+      "indication": "Uncomplicated cystitis (single-dose option)",
+      "mechanism": "Inhibits early stage of bacterial cell wall synthesis by inactivating pyruvyl transferase (MurA enzyme)",
+      "commonAdultDosage": "3 g PO single dose (mixed in water)",
+      "commonSideEffects": "Diarrhea, nausea, headache, vaginitis",
+      "severeSideEffects": "C. difficile, severe allergic reaction",
+      "keyDrugInteractionsRaw": "Metoclopramide (reduces fosfomycin levels by increasing GI motility), calcium-based products may reduce absorption",
+      "interactions": [
+        {
+          "with": "metoclopramide",
+          "note": "reduces fosfomycin levels by increasing GI motility"
+        },
+        {
+          "with": "calcium-based products may reduce absorption",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Mix granules in 3-4 oz cool water (not hot); take on empty stomach for best absorption; can take with food if needed",
+      "howToTake": "Single dose — dissolve in cold water and drink immediately; do not use dry granules; may take 2-3 days to feel improvement; report symptoms that don't improve in 3 days",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "UTI",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:uti:ciprofloxacin",
+      "generics": [
+        "ciprofloxacin"
+      ],
+      "brands": [
+        "cipro"
+      ],
+      "displayName": "Ciprofloxacin (Cipro)",
+      "drugClass": "Fluoroquinolone",
+      "conditions": [
+        "uti"
+      ],
+      "indication": "Complicated UTI; pyelonephritis (when fluoroquinolone resistance <10%)",
+      "mechanism": "Inhibits DNA gyrase and topoisomerase IV; bactericidal",
+      "commonAdultDosage": "250-500 mg PO BID x 3-7 days (UTI); 500 mg PO BID x 7 days (pyelonephritis)",
+      "commonSideEffects": "Nausea, diarrhea, headache, dizziness, insomnia, photosensitivity",
+      "severeSideEffects": "Tendon rupture/tendinitis, peripheral neuropathy (may be irreversible), C. difficile, QT prolongation, aortic aneurysm, CNS effects (seizures, psychosis), dysglycemia",
+      "keyDrugInteractionsRaw": "Tizanidine (CONTRAINDICATED), theophylline (increased toxicity), warfarin (increased INR), NSAIDs (seizure risk), antidiabetic agents (hypo/hyperglycemia), QT-prolonging drugs",
+      "interactions": [
+        {
+          "with": "tizanidine",
+          "note": "CONTRAINDICATED"
+        },
+        {
+          "with": "theophylline",
+          "note": "increased toxicity"
+        },
+        {
+          "with": "warfarin",
+          "note": "increased INR"
+        },
+        {
+          "with": "nsaids",
+          "note": "seizure risk"
+        },
+        {
+          "with": "antidiabetic agents",
+          "note": "hypo/hyperglycemia"
+        },
+        {
+          "with": "qt-prolonging drugs",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Dairy/calcium/iron/antacids/multivitamins (separate by 2 hrs); caffeine (reduced clearance — limit intake); enteral feeds (separate by 2-6 hrs)",
+      "howToTake": "Avoid dairy products taken alone; separate from antacids, calcium, and iron by at least 2 hours; use sun protection; drink plenty of fluids; stop and call doctor immediately if tendon pain, numbness/tingling, or confusion; limit caffeine",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "UTI",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:uti:phenazopyridine",
+      "generics": [
+        "phenazopyridine"
+      ],
+      "brands": [
+        "azo"
+      ],
+      "displayName": "Phenazopyridine (Azo)",
+      "drugClass": "Urinary analgesic (azo dye)",
+      "conditions": [
+        "uti"
+      ],
+      "indication": "Symptomatic relief of dysuria, urgency, and frequency",
+      "mechanism": "Local anesthetic effect on urinary tract mucosa; mechanism not fully understood",
+      "commonAdultDosage": "200 mg PO TID with food x 2 days",
+      "commonSideEffects": "Orange/red discoloration of urine (expected), headache, GI upset",
+      "severeSideEffects": "Methemoglobinemia, hemolytic anemia (G6PD deficiency), hepatotoxicity, renal toxicity",
+      "keyDrugInteractionsRaw": "No significant prescription drug interactions",
+      "interactions": [
+        {
+          "with": "no significant prescription drug interactions",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "May stain contact lenses orange; colors urine bright orange (this is normal, not blood)",
+      "howToTake": "Take with food; use for max 2 days (only for symptom relief while antibiotic takes effect); expect bright orange urine — this is normal; may stain clothing and contact lenses; report skin/eye yellowing or shortness of breath",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "UTI",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:uti:cephalexin",
+      "generics": [
+        "cephalexin"
+      ],
+      "brands": [
+        "keflex"
+      ],
+      "displayName": "Cephalexin (Keflex)",
+      "drugClass": "First-generation cephalosporin",
+      "conditions": [
+        "uti"
+      ],
+      "indication": "Second-line oral UTI treatment",
+      "mechanism": "Inhibits bacterial cell wall synthesis by binding PBPs; bactericidal against gram-positives and some gram-negatives",
+      "commonAdultDosage": "500 mg PO BID-QID x 7 days",
+      "commonSideEffects": "Diarrhea, nausea, vomiting, abdominal pain, rash",
+      "severeSideEffects": "Anaphylaxis (especially if penicillin-allergic), C. difficile colitis, Stevens-Johnson syndrome",
+      "keyDrugInteractionsRaw": "Warfarin (increased INR), metformin (increased metformin levels), probenecid (increased cephalexin levels), furosemide (additive nephrotoxicity)",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": "increased INR"
+        },
+        {
+          "with": "metformin",
+          "note": "increased metformin levels"
+        },
+        {
+          "with": "probenecid",
+          "note": "increased cephalexin levels"
+        },
+        {
+          "with": "furosemide",
+          "note": "additive nephrotoxicity"
+        }
+      ],
+      "foodOtcInteractions": "Can take with or without food; take with food if stomach upset",
+      "howToTake": "Take with or without food; complete full course; report rash, hives, difficulty breathing, or severe diarrhea immediately; inform provider of penicillin allergy",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "UTI",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:pyelonephritis:ciprofloxacin",
+      "generics": [
+        "ciprofloxacin"
+      ],
+      "brands": [
+        "cipro"
+      ],
+      "displayName": "Ciprofloxacin (Cipro)",
+      "drugClass": "Fluoroquinolone",
+      "conditions": [
+        "pyelonephritis"
+      ],
+      "indication": "First-line empiric outpatient pyelonephritis (if local resistance <10%)",
+      "mechanism": "Inhibits DNA gyrase and topoisomerase IV; bactericidal",
+      "commonAdultDosage": "500 mg PO BID x 7 days",
+      "commonSideEffects": "Nausea, diarrhea, headache, dizziness, insomnia, photosensitivity",
+      "severeSideEffects": "Tendon rupture, peripheral neuropathy, C. difficile, QT prolongation, aortic aneurysm, CNS effects, dysglycemia",
+      "keyDrugInteractionsRaw": "Tizanidine (CONTRAINDICATED), theophylline, warfarin, NSAIDs, antidiabetic agents, QT-prolonging drugs",
+      "interactions": [
+        {
+          "with": "tizanidine",
+          "note": "CONTRAINDICATED"
+        },
+        {
+          "with": "theophylline",
+          "note": ""
+        },
+        {
+          "with": "warfarin",
+          "note": ""
+        },
+        {
+          "with": "nsaids",
+          "note": ""
+        },
+        {
+          "with": "antidiabetic agents",
+          "note": ""
+        },
+        {
+          "with": "qt-prolonging drugs",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Dairy/calcium/iron/antacids (separate by 2 hrs); limit caffeine",
+      "howToTake": "Separate from dairy, calcium, iron, antacids by 2 hours; use sun protection; drink plenty of fluids; stop and call doctor for tendon pain or numbness/tingling",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Pyelonephritis",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:pyelonephritis:levofloxacin",
+      "generics": [
+        "levofloxacin"
+      ],
+      "brands": [
+        "levaquin"
+      ],
+      "displayName": "Levofloxacin (Levaquin)",
+      "drugClass": "Respiratory fluoroquinolone",
+      "conditions": [
+        "pyelonephritis"
+      ],
+      "indication": "First-line empiric outpatient pyelonephritis (alternative to ciprofloxacin)",
+      "mechanism": "Inhibits DNA gyrase and topoisomerase IV; broader gram-positive coverage than ciprofloxacin",
+      "commonAdultDosage": "750 mg PO daily x 5 days",
+      "commonSideEffects": "Nausea, diarrhea, headache, dizziness, insomnia",
+      "severeSideEffects": "Same as ciprofloxacin: tendon rupture, peripheral neuropathy, QT prolongation, aortic aneurysm, C. difficile, CNS effects",
+      "keyDrugInteractionsRaw": "Same as ciprofloxacin class",
+      "interactions": [
+        {
+          "with": "same as ciprofloxacin class",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Same as ciprofloxacin class: dairy/calcium/iron/antacids (separate by 2 hrs)",
+      "howToTake": "Same precautions as ciprofloxacin; take at same time daily; once daily dosing improves adherence",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Pyelonephritis",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:pyelonephritis:trimethoprim-sulfamethoxazole",
+      "generics": [
+        "trimethoprim-sulfamethoxazole"
+      ],
+      "brands": [
+        "bactrim",
+        "bactrim ds",
+        "tmp-smx",
+        "septra"
+      ],
+      "displayName": "TMP-SMX (Bactrim DS)",
+      "drugClass": "Folate synthesis inhibitor",
+      "conditions": [
+        "pyelonephritis"
+      ],
+      "indication": "Oral pyelonephritis therapy when organism susceptibility confirmed",
+      "mechanism": "Dual blockade of bacterial folate synthesis pathway",
+      "commonAdultDosage": "1 DS tablet (800/160 mg) PO BID x 14 days",
+      "commonSideEffects": "Nausea, vomiting, rash, photosensitivity",
+      "severeSideEffects": "SJS/TEN, blood dyscrasias, hyperkalemia, hepatic/renal toxicity",
+      "keyDrugInteractionsRaw": "Warfarin, ACE inhibitors/ARBs (hyperkalemia), methotrexate, phenytoin, dofetilide (CONTRAINDICATED)",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": "hyperkalemia"
+        },
+        {
+          "with": "ace inhibitors/arbs",
+          "note": "hyperkalemia"
+        },
+        {
+          "with": "methotrexate",
+          "note": "CONTRAINDICATED"
+        },
+        {
+          "with": "phenytoin",
+          "note": "CONTRAINDICATED"
+        },
+        {
+          "with": "dofetilide",
+          "note": "CONTRAINDICATED"
+        }
+      ],
+      "foodOtcInteractions": "Alcohol (flushing/nausea); take with food; drink plenty of water; avoid sun",
+      "howToTake": "Take with food and full glass of water; complete entire 14-day course; use sun protection; report rash, bruising, or decreased urine immediately",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Pyelonephritis",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:pyelonephritis:ceftriaxone",
+      "generics": [
+        "ceftriaxone"
+      ],
+      "brands": [
+        "rocephin"
+      ],
+      "displayName": "Ceftriaxone (Rocephin)",
+      "drugClass": "Third-generation cephalosporin",
+      "conditions": [
+        "pyelonephritis"
+      ],
+      "indication": "Initial parenteral dose for pyelonephritis (especially when FQ resistance >10%); IV therapy for inpatients",
+      "mechanism": "Inhibits bacterial cell wall synthesis; broad gram-negative coverage",
+      "commonAdultDosage": "1-2 g IV/IM daily (single dose as bridge, or daily for inpatients)",
+      "commonSideEffects": "Injection site pain, diarrhea, rash, nausea",
+      "severeSideEffects": "Anaphylaxis, C. difficile, biliary sludging, hemolytic anemia, blood dyscrasias",
+      "keyDrugInteractionsRaw": "Warfarin, calcium-containing IV solutions (do not co-infuse), probenecid",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": "do not co-infuse"
+        },
+        {
+          "with": "calcium-containing iv solutions",
+          "note": "do not co-infuse"
+        },
+        {
+          "with": "probenecid",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "N/A (IV/IM medication)",
+      "howToTake": "Given in ED or hospital before transitioning to oral antibiotics; report allergic reactions immediately",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Pyelonephritis",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:pyelonephritis:gentamicin",
+      "generics": [
+        "gentamicin"
+      ],
+      "brands": [],
+      "displayName": "Gentamicin",
+      "drugClass": "Aminoglycoside",
+      "conditions": [
+        "pyelonephritis"
+      ],
+      "indication": "Alternative initial parenteral dose for pyelonephritis; severe cases",
+      "mechanism": "Binds 30S ribosomal subunit; inhibits protein synthesis; bactericidal; concentration-dependent killing",
+      "commonAdultDosage": "5-7 mg/kg IV once daily (or single dose as bridge to oral therapy)",
+      "commonSideEffects": "Nausea, injection site pain",
+      "severeSideEffects": "Nephrotoxicity, ototoxicity (hearing loss, vestibular toxicity), neuromuscular blockade",
+      "keyDrugInteractionsRaw": "Loop diuretics (additive ototoxicity and nephrotoxicity), vancomycin (additive nephrotoxicity), neuromuscular blockers (prolonged paralysis), NSAIDs (increased nephrotoxicity risk)",
+      "interactions": [
+        {
+          "with": "loop diuretics",
+          "note": "additive ototoxicity and nephrotoxicity"
+        },
+        {
+          "with": "vancomycin",
+          "note": "additive nephrotoxicity"
+        },
+        {
+          "with": "neuromuscular blockers",
+          "note": "prolonged paralysis"
+        },
+        {
+          "with": "nsaids",
+          "note": "increased nephrotoxicity risk"
+        }
+      ],
+      "foodOtcInteractions": "N/A (IV medication)",
+      "howToTake": "Hospital-administered; requires monitoring of drug levels (peak/trough) and renal function; report hearing changes, ringing in ears, or decreased urine output",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Pyelonephritis",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:pyelonephritis:ertapenem",
+      "generics": [
+        "ertapenem"
+      ],
+      "brands": [
+        "invanz"
+      ],
+      "displayName": "Ertapenem (Invanz)",
+      "drugClass": "Carbapenem",
+      "conditions": [
+        "pyelonephritis"
+      ],
+      "indication": "ESBL-producing organisms or complicated pyelonephritis",
+      "mechanism": "Inhibits cell wall synthesis by binding PBPs; very broad spectrum; resistant to most beta-lactamases",
+      "commonAdultDosage": "1 g IV/IM daily x 10-14 days",
+      "commonSideEffects": "Diarrhea, nausea, headache, injection site reaction",
+      "severeSideEffects": "Seizures, C. difficile, severe allergic reaction, blood dyscrasias",
+      "keyDrugInteractionsRaw": "Valproic acid (significantly reduces valproic acid levels — AVOID; may precipitate seizures), probenecid",
+      "interactions": [
+        {
+          "with": "valproic acid",
+          "note": "significantly reduces valproic acid levels — AVOID; may precipitate seizures"
+        },
+        {
+          "with": "probenecid",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "N/A (IV/IM medication)",
+      "howToTake": "Hospital-administered or outpatient parenteral therapy; important: if taking valproic acid for seizures, inform provider — significant interaction; complete full course",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Pyelonephritis",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:pyelonephritis:ondansetron",
+      "generics": [
+        "ondansetron"
+      ],
+      "brands": [
+        "zofran"
+      ],
+      "displayName": "Ondansetron (Zofran)",
+      "drugClass": "5-HT3 receptor antagonist",
+      "conditions": [
+        "pyelonephritis"
+      ],
+      "indication": "Nausea/vomiting associated with pyelonephritis (enables oral antibiotic tolerance)",
+      "mechanism": "Blocks serotonin receptors in CTZ and vagal nerve terminals",
+      "commonAdultDosage": "4-8 mg PO/IV/ODT q8h PRN",
+      "commonSideEffects": "Headache, constipation, dizziness",
+      "severeSideEffects": "QT prolongation, serotonin syndrome, anaphylaxis",
+      "keyDrugInteractionsRaw": "Apomorphine (CONTRAINDICATED), QT-prolonging drugs, SSRIs/SNRIs",
+      "interactions": [
+        {
+          "with": "apomorphine",
+          "note": "CONTRAINDICATED"
+        },
+        {
+          "with": "qt-prolonging drugs",
+          "note": ""
+        },
+        {
+          "with": "ssris/snris",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "N/A",
+      "howToTake": "ODT dissolves on tongue without water; take before oral antibiotics if nauseous; report palpitations",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Pyelonephritis",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:pyelonephritis:acetaminophen-ibuprofen",
+      "generics": [
+        "acetaminophen",
+        "ibuprofen"
+      ],
+      "brands": [],
+      "displayName": "Acetaminophen / Ibuprofen",
+      "drugClass": "Antipyretic / Analgesic",
+      "conditions": [
+        "pyelonephritis"
+      ],
+      "indication": "Fever and flank pain management",
+      "mechanism": "See previous entries",
+      "commonAdultDosage": "Acetaminophen: 500-1000 mg q6h. Ibuprofen: 400-600 mg q6-8h",
+      "commonSideEffects": "See previous entries",
+      "severeSideEffects": "See previous entries",
+      "keyDrugInteractionsRaw": "See previous entries",
+      "interactions": [],
+      "foodOtcInteractions": "See previous entries",
+      "howToTake": "Alternate for fever; take ibuprofen with food; stay well-hydrated",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Oral over-the-counter pain relievers.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Pyelonephritis",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:cellulitis:cephalexin",
+      "generics": [
+        "cephalexin"
+      ],
+      "brands": [
+        "keflex"
+      ],
+      "displayName": "Cephalexin (Keflex)",
+      "drugClass": "First-generation cephalosporin",
+      "conditions": [
+        "cellulitis"
+      ],
+      "indication": "First-line oral therapy for non-purulent cellulitis (streptococcal coverage)",
+      "mechanism": "Inhibits bacterial cell wall synthesis by binding PBPs; bactericidal",
+      "commonAdultDosage": "500 mg PO QID x 7-10 days",
+      "commonSideEffects": "Diarrhea, nausea, vomiting, abdominal pain, rash",
+      "severeSideEffects": "Anaphylaxis, C. difficile, Stevens-Johnson syndrome, hemolytic anemia",
+      "keyDrugInteractionsRaw": "Warfarin (increased INR), metformin (increased levels), probenecid (increased cephalexin), furosemide",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": "increased INR"
+        },
+        {
+          "with": "metformin",
+          "note": "increased levels"
+        },
+        {
+          "with": "probenecid",
+          "note": "increased cephalexin"
+        },
+        {
+          "with": "furosemide",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Can take with or without food; take with food if GI upset",
+      "howToTake": "Complete the full 7-10 day course even if skin looks better; take with food if stomach upset; report worsening redness, fever, or rash/hives immediately",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Cellulitis",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:cellulitis:dicloxacillin",
+      "generics": [
+        "dicloxacillin"
+      ],
+      "brands": [],
+      "displayName": "Dicloxacillin",
+      "drugClass": "Penicillinase-resistant penicillin",
+      "conditions": [
+        "cellulitis"
+      ],
+      "indication": "Alternative first-line for non-purulent cellulitis (Staph aureus coverage)",
+      "mechanism": "Inhibits bacterial cell wall synthesis; resistant to staphylococcal penicillinase",
+      "commonAdultDosage": "500 mg PO QID x 7-10 days",
+      "commonSideEffects": "Nausea, diarrhea, abdominal pain, rash",
+      "severeSideEffects": "Anaphylaxis, C. difficile, hepatotoxicity, blood dyscrasias",
+      "keyDrugInteractionsRaw": "Warfarin (altered INR), methotrexate, oral contraceptives (potentially reduced efficacy)",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": "altered INR"
+        },
+        {
+          "with": "methotrexate",
+          "note": "potentially reduced efficacy"
+        },
+        {
+          "with": "oral contraceptives",
+          "note": "potentially reduced efficacy"
+        }
+      ],
+      "foodOtcInteractions": "Take on EMPTY stomach (1 hour before or 2 hours after meals) for best absorption",
+      "howToTake": "Take on empty stomach for best absorption; complete full course; report rash, jaundice, or severe diarrhea immediately",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Cellulitis",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:cellulitis:trimethoprim-sulfamethoxazole",
+      "generics": [
+        "trimethoprim-sulfamethoxazole"
+      ],
+      "brands": [
+        "bactrim",
+        "bactrim ds",
+        "tmp-smx",
+        "septra"
+      ],
+      "displayName": "TMP-SMX (Bactrim DS)",
+      "drugClass": "Folate synthesis inhibitor",
+      "conditions": [
+        "cellulitis"
+      ],
+      "indication": "First-line for purulent cellulitis / MRSA coverage; often combined with cephalexin for mixed coverage",
+      "mechanism": "Dual blockade of bacterial folate synthesis",
+      "commonAdultDosage": "1-2 DS tablets (800/160 mg each) PO BID x 7-10 days",
+      "commonSideEffects": "Nausea, vomiting, rash, photosensitivity",
+      "severeSideEffects": "SJS/TEN, blood dyscrasias, hyperkalemia, hepatic/renal toxicity",
+      "keyDrugInteractionsRaw": "Warfarin, ACE inhibitors/ARBs (hyperkalemia), methotrexate, phenytoin, dofetilide",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": "hyperkalemia"
+        },
+        {
+          "with": "ace inhibitors/arbs",
+          "note": "hyperkalemia"
+        },
+        {
+          "with": "methotrexate",
+          "note": ""
+        },
+        {
+          "with": "phenytoin",
+          "note": ""
+        },
+        {
+          "with": "dofetilide",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Take with food; drink plenty of water; avoid excessive sun; alcohol may cause nausea/flushing",
+      "howToTake": "Take with food and full glass of water; complete entire course; use sun protection; report rash, bruising, sore throat, or fever immediately",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Cellulitis",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:cellulitis:doxycycline",
+      "generics": [
+        "doxycycline"
+      ],
+      "brands": [],
+      "displayName": "Doxycycline",
+      "drugClass": "Tetracycline antibiotic",
+      "conditions": [
+        "cellulitis"
+      ],
+      "indication": "Alternative MRSA-active oral agent for purulent cellulitis",
+      "mechanism": "Inhibits 30S ribosomal subunit; bacteriostatic",
+      "commonAdultDosage": "100 mg PO BID x 7-10 days",
+      "commonSideEffects": "Nausea, photosensitivity, esophageal irritation, diarrhea",
+      "severeSideEffects": "Esophageal ulceration, severe photosensitivity, C. difficile, hepatotoxicity",
+      "keyDrugInteractionsRaw": "Warfarin, barbiturates/phenytoin, oral contraceptives, isotretinoin",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": ""
+        },
+        {
+          "with": "barbiturates/phenytoin",
+          "note": ""
+        },
+        {
+          "with": "oral contraceptives",
+          "note": ""
+        },
+        {
+          "with": "isotretinoin",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Dairy/calcium/iron/antacids (separate by 1-2 hrs); alcohol (increased liver risk)",
+      "howToTake": "Take with full glass of water; stay upright 30 min; avoid sun; separate from dairy and antacids by 1-2 hours",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Cellulitis",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:cellulitis:clindamycin",
+      "generics": [
+        "clindamycin"
+      ],
+      "brands": [],
+      "displayName": "Clindamycin",
+      "drugClass": "Lincosamide antibiotic",
+      "conditions": [
+        "cellulitis"
+      ],
+      "indication": "Covers streptococci and MRSA (if local resistance <10%); monotherapy for mixed infections",
+      "mechanism": "Binds 50S ribosomal subunit; inhibits protein synthesis; bacteriostatic (bactericidal at high doses)",
+      "commonAdultDosage": "300-450 mg PO TID-QID x 7-10 days",
+      "commonSideEffects": "Diarrhea (common), nausea, abdominal pain, metallic taste, rash",
+      "severeSideEffects": "C. difficile colitis (higher risk than many antibiotics), hepatotoxicity, severe allergic reaction, blood dyscrasias",
+      "keyDrugInteractionsRaw": "Erythromycin (antagonistic — do not combine), neuromuscular blockers (prolonged blockade), CYP3A4 inducers (rifampin — reduced levels)",
+      "interactions": [
+        {
+          "with": "erythromycin",
+          "note": "antagonistic — do not combine"
+        },
+        {
+          "with": "neuromuscular blockers",
+          "note": "prolonged blockade"
+        },
+        {
+          "with": "cyp3a4 inducers",
+          "note": "rifampin — reduced levels"
+        }
+      ],
+      "foodOtcInteractions": "Take with full glass of water; can take with food to reduce GI upset",
+      "howToTake": "Take with food and full glass of water; report watery or bloody diarrhea immediately (C. diff risk is higher with clindamycin); complete full course; take doses evenly spaced",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Cellulitis",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:cellulitis:cefazolin",
+      "generics": [
+        "cefazolin"
+      ],
+      "brands": [
+        "ancef"
+      ],
+      "displayName": "Cefazolin (Ancef) IV",
+      "drugClass": "First-generation cephalosporin (IV)",
+      "conditions": [
+        "cellulitis"
+      ],
+      "indication": "First-line IV for moderate-to-severe non-purulent cellulitis",
+      "mechanism": "Inhibits bacterial cell wall synthesis; bactericidal",
+      "commonAdultDosage": "1-2 g IV q8h",
+      "commonSideEffects": "Injection site reaction, diarrhea, nausea, rash",
+      "severeSideEffects": "Anaphylaxis, C. difficile, seizures (high dose/renal impairment)",
+      "keyDrugInteractionsRaw": "Warfarin, probenecid, aminoglycosides (additive nephrotoxicity)",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": "additive nephrotoxicity"
+        },
+        {
+          "with": "probenecid",
+          "note": "additive nephrotoxicity"
+        },
+        {
+          "with": "aminoglycosides",
+          "note": "additive nephrotoxicity"
+        }
+      ],
+      "foodOtcInteractions": "N/A (IV medication)",
+      "howToTake": "Hospital-administered; report rash, hives, or difficulty breathing; complete course",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Cellulitis",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:cellulitis:vancomycin",
+      "generics": [
+        "vancomycin"
+      ],
+      "brands": [],
+      "displayName": "Vancomycin (IV)",
+      "drugClass": "Glycopeptide antibiotic",
+      "conditions": [
+        "cellulitis"
+      ],
+      "indication": "IV MRSA coverage for severe or systemic cellulitis or treatment failure",
+      "mechanism": "Inhibits cell wall synthesis by binding D-Ala-D-Ala peptidoglycan precursors",
+      "commonAdultDosage": "15-20 mg/kg IV q8-12h (weight-based, trough-monitored)",
+      "commonSideEffects": "Red man syndrome, nausea, phlebitis",
+      "severeSideEffects": "Nephrotoxicity, ototoxicity, neutropenia, DRESS syndrome, anaphylaxis",
+      "keyDrugInteractionsRaw": "Aminoglycosides (additive nephro/ototoxicity), piperacillin-tazobactam (possible AKI), loop diuretics, NSAIDs",
+      "interactions": [
+        {
+          "with": "aminoglycosides",
+          "note": "additive nephro/ototoxicity"
+        },
+        {
+          "with": "piperacillin-tazobactam",
+          "note": "possible AKI"
+        },
+        {
+          "with": "loop diuretics",
+          "note": ""
+        },
+        {
+          "with": "nsaids",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "N/A (IV medication)",
+      "howToTake": "Hospital-administered; slow infusion reduces red man syndrome; requires drug level monitoring; report hearing changes or reduced urine output",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Cellulitis",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:cellulitis:linezolid",
+      "generics": [
+        "linezolid"
+      ],
+      "brands": [
+        "zyvox"
+      ],
+      "displayName": "Linezolid (Zyvox)",
+      "drugClass": "Oxazolidinone antibiotic",
+      "conditions": [
+        "cellulitis"
+      ],
+      "indication": "Alternative MRSA-active agent; excellent oral bioavailability for IV-to-oral step-down",
+      "mechanism": "Inhibits initiation of protein synthesis by binding 50S ribosomal subunit at 23S rRNA",
+      "commonAdultDosage": "600 mg PO/IV BID x 7-14 days",
+      "commonSideEffects": "Diarrhea, nausea, headache, insomnia, anemia (with prolonged use)",
+      "severeSideEffects": "Serotonin syndrome (with serotonergic drugs), myelosuppression (thrombocytopenia, anemia), peripheral/optic neuropathy, lactic acidosis",
+      "keyDrugInteractionsRaw": "SSRIs/SNRIs/MAOIs (serotonin syndrome — avoid if possible), sympathomimetics (pseudoephedrine, phenylephrine — hypertension), meperidine (AVOID)",
+      "interactions": [
+        {
+          "with": "ssris/snris/maois",
+          "note": "serotonin syndrome — avoid if possible"
+        },
+        {
+          "with": "sympathomimetics",
+          "note": "pseudoephedrine, phenylephrine — hypertension"
+        },
+        {
+          "with": "meperidine",
+          "note": "AVOID"
+        }
+      ],
+      "foodOtcInteractions": "Avoid tyramine-rich foods (aged cheeses, cured meats, soy sauce, draft beer, red wine) — can cause hypertensive crisis; alcohol (additive CNS effects)",
+      "howToTake": "AVOID tyramine-rich foods (aged cheese, cured meats, soy sauce, draft beer); do not take with SSRIs/MAOIs without medical supervision; report unusual bruising, visual changes, or numbness; can take with or without food",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Cellulitis",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:laceration_repair:lidocaine",
+      "generics": [
+        "lidocaine"
+      ],
+      "brands": [
+        "numbing shot"
+      ],
+      "displayName": "Lidocaine 1-2% (with or without epinephrine)",
+      "drugClass": "Amide local anesthetic",
+      "conditions": [
+        "laceration_repair"
+      ],
+      "indication": "Wound anesthesia for laceration repair via local infiltration or nerve block",
+      "mechanism": "Blocks voltage-gated sodium channels in peripheral nerves; prevents nerve impulse propagation",
+      "commonAdultDosage": "Lidocaine: max 4.5 mg/kg without epi; 7 mg/kg with epi (roughly 30 mL of 1% without epi for 70 kg adult)",
+      "commonSideEffects": "Injection site pain, transient numbness, minor swelling",
+      "severeSideEffects": "Systemic toxicity (CNS: seizures, tinnitus, metallic taste; cardiac: arrhythmias, cardiovascular collapse), methemoglobinemia (rare), allergic reaction",
+      "keyDrugInteractionsRaw": "Beta-blockers, cimetidine (increase lidocaine levels); class I antiarrhythmics (additive cardiac effects)",
+      "interactions": [
+        {
+          "with": "beta-blockers",
+          "note": "increase lidocaine levels); class I antiarrhythmics (additive cardiac effects"
+        },
+        {
+          "with": "cimetidine",
+          "note": "increase lidocaine levels); class I antiarrhythmics (additive cardiac effects"
+        }
+      ],
+      "foodOtcInteractions": "N/A (local injection)",
+      "howToTake": "Administered in ED; numbness lasts 1-3 hours; do not test wound sensation by touching — let provider check; epinephrine version safe on digits per current evidence",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Laceration Repair",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:laceration_repair:bupivacaine-0-25",
+      "generics": [
+        "bupivacaine 0.25%"
+      ],
+      "brands": [],
+      "displayName": "Bupivacaine 0.25%",
+      "drugClass": "Amide local anesthetic (long-acting)",
+      "conditions": [
+        "laceration_repair"
+      ],
+      "indication": "Prolonged wound anesthesia for larger or more painful lacerations; nerve blocks",
+      "mechanism": "Same as lidocaine but longer duration; blocks Na+ channels",
+      "commonAdultDosage": "Max 2.5 mg/kg without epi; 3 mg/kg with epi",
+      "commonSideEffects": "Injection site pain, prolonged numbness (up to 8 hours)",
+      "severeSideEffects": "Cardiac toxicity (more cardiotoxic than lidocaine — arrests harder to resuscitate), CNS toxicity, methemoglobinemia",
+      "keyDrugInteractionsRaw": "Beta-blockers, CYP3A4 inhibitors (increase levels); other local anesthetics (additive toxicity)",
+      "interactions": [
+        {
+          "with": "beta-blockers",
+          "note": "increase levels); other local anesthetics (additive toxicity"
+        },
+        {
+          "with": "cyp3a4 inhibitors",
+          "note": "increase levels); other local anesthetics (additive toxicity"
+        }
+      ],
+      "foodOtcInteractions": "N/A (local injection)",
+      "howToTake": "Administered in ED; numbness may last 4-8 hours; normal to have prolonged numbness after procedure",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Laceration Repair",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:laceration_repair:lidocaine-epinephrine-tetracaine-gel",
+      "generics": [
+        "lidocaine-epinephrine-tetracaine gel"
+      ],
+      "brands": [
+        "let gel"
+      ],
+      "displayName": "LET gel (Lidocaine-Epinephrine-Tetracaine)",
+      "drugClass": "Topical anesthetic combination",
+      "conditions": [
+        "laceration_repair"
+      ],
+      "indication": "Needle-free anesthesia for facial/scalp lacerations",
+      "mechanism": "Combined local anesthetic effects via topical Na+ channel blockade; epinephrine provides vasoconstriction",
+      "commonAdultDosage": "Apply 1-3 mL directly to wound and surrounding skin; wait 20-30 minutes",
+      "commonSideEffects": "Skin blanching at application site (from epinephrine), mild stinging",
+      "severeSideEffects": "Allergic reaction (rare), systemic absorption toxicity if applied to large wounds or mucous membranes",
+      "keyDrugInteractionsRaw": "Minimal systemic interactions due to topical application",
+      "interactions": [
+        {
+          "with": "minimal systemic interactions due to topical application",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "N/A (topical)",
+      "howToTake": "Applied by ED staff directly to the wound; painless alternative to injection; wait 20-30 min for full effect",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Applied to the wound in the ED before repair.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Laceration Repair",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:laceration_repair:tdap-td",
+      "generics": [
+        "tdap",
+        "td"
+      ],
+      "brands": [
+        "tetanus shot",
+        "tetanus vaccine"
+      ],
+      "displayName": "Tdap / Td vaccine",
+      "drugClass": "Tetanus toxoid vaccine",
+      "conditions": [
+        "laceration_repair"
+      ],
+      "indication": "Tetanus prophylaxis for wound management if vaccination not current",
+      "mechanism": "Stimulates active immunity against tetanus (and diphtheria/pertussis for Tdap) by exposing immune system to inactivated toxoid",
+      "commonAdultDosage": "0.5 mL IM single dose",
+      "commonSideEffects": "Injection site pain/swelling/redness, mild fever, fatigue, headache, myalgia",
+      "severeSideEffects": "Severe allergic reaction/anaphylaxis (rare), Guillain-Barre syndrome (very rare), extensive limb swelling",
+      "keyDrugInteractionsRaw": "Immunosuppressants (may reduce vaccine response)",
+      "interactions": [
+        {
+          "with": "immunosuppressants",
+          "note": "may reduce vaccine response"
+        }
+      ],
+      "foodOtcInteractions": "N/A",
+      "howToTake": "Injection site soreness is normal for 1-3 days; use ice and OTC pain reliever (acetaminophen/ibuprofen); Tdap preferred over Td if not previously received; record date for future reference",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Laceration Repair",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:laceration_repair:tetanus-immune-globulin",
+      "generics": [
+        "tetanus immune globulin"
+      ],
+      "brands": [
+        "tig"
+      ],
+      "displayName": "Tetanus Immune Globulin (TIG)",
+      "drugClass": "Passive immunization",
+      "conditions": [
+        "laceration_repair"
+      ],
+      "indication": "Tetanus-prone wounds in patients without complete primary vaccination series",
+      "mechanism": "Provides immediate passive immunity with preformed antibodies against tetanus toxin",
+      "commonAdultDosage": "250 units IM single dose (at different site from Tdap)",
+      "commonSideEffects": "Injection site pain, mild fever",
+      "severeSideEffects": "Anaphylaxis (rare), serum sickness-like reaction (rare)",
+      "keyDrugInteractionsRaw": "Should not be mixed in same syringe as Tdap; administer at different anatomical site",
+      "interactions": [
+        {
+          "with": "should not be mixed in same syringe as tdap; administer at different anatomical site",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "N/A",
+      "howToTake": "Given in addition to (not instead of) Tdap in high-risk wounds; given at a different injection site",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Laceration Repair",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:laceration_repair:cephalexin",
+      "generics": [
+        "cephalexin"
+      ],
+      "brands": [
+        "keflex"
+      ],
+      "displayName": "Cephalexin (Keflex)",
+      "drugClass": "First-generation cephalosporin",
+      "conditions": [
+        "laceration_repair"
+      ],
+      "indication": "Prophylactic antibiotic for contaminated, crush, or high-risk wounds (not routine clean lacerations)",
+      "mechanism": "Inhibits bacterial cell wall synthesis",
+      "commonAdultDosage": "500 mg PO QID x 3-5 days",
+      "commonSideEffects": "Diarrhea, nausea, rash",
+      "severeSideEffects": "Anaphylaxis, C. difficile, SJS",
+      "keyDrugInteractionsRaw": "Warfarin, metformin, probenecid",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": ""
+        },
+        {
+          "with": "metformin",
+          "note": ""
+        },
+        {
+          "with": "probenecid",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Can take with or without food",
+      "howToTake": "Only prescribed for high-risk wounds; complete the full short course; report increasing redness, pus, or fever",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Laceration Repair",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:laceration_repair:amoxicillin-clavulanate",
+      "generics": [
+        "amoxicillin-clavulanate"
+      ],
+      "brands": [
+        "augmentin"
+      ],
+      "displayName": "Amoxicillin-Clavulanate (Augmentin)",
+      "drugClass": "Aminopenicillin + beta-lactamase inhibitor",
+      "conditions": [
+        "laceration_repair"
+      ],
+      "indication": "Prophylaxis for bite wounds (animal or human) or heavily contaminated wounds",
+      "mechanism": "Amoxicillin inhibits cell wall synthesis; clavulanate inhibits beta-lactamases that would otherwise inactivate amoxicillin; provides anaerobic coverage",
+      "commonAdultDosage": "875/125 mg PO BID x 3-5 days (bites: 5-7 days)",
+      "commonSideEffects": "Diarrhea (higher than amoxicillin alone), nausea, vomiting, rash, vaginal yeast infection",
+      "severeSideEffects": "C. difficile, hepatotoxicity, severe allergic reaction (anaphylaxis, SJS)",
+      "keyDrugInteractionsRaw": "Warfarin (increased INR), methotrexate, allopurinol (increased rash), oral contraceptives (potentially reduced efficacy)",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": "increased INR"
+        },
+        {
+          "with": "methotrexate",
+          "note": "increased rash"
+        },
+        {
+          "with": "allopurinol",
+          "note": "increased rash"
+        },
+        {
+          "with": "oral contraceptives",
+          "note": "potentially reduced efficacy"
+        }
+      ],
+      "foodOtcInteractions": "Take with food at start of meal (reduces GI upset and improves absorption)",
+      "howToTake": "Take at the start of a meal to reduce diarrhea; complete full course; essential for bite wounds — do not skip doses; report worsening infection signs or allergic reaction",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Laceration Repair",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:laceration_repair:acetaminophen-ibuprofen",
+      "generics": [
+        "acetaminophen",
+        "ibuprofen"
+      ],
+      "brands": [],
+      "displayName": "Acetaminophen / Ibuprofen",
+      "drugClass": "Analgesic / Anti-inflammatory",
+      "conditions": [
+        "laceration_repair"
+      ],
+      "indication": "Post-repair pain management",
+      "mechanism": "See previous entries",
+      "commonAdultDosage": "Acetaminophen: 500-1000 mg q6h. Ibuprofen: 400-600 mg q6-8h. Can alternate.",
+      "commonSideEffects": "See previous entries",
+      "severeSideEffects": "See previous entries",
+      "keyDrugInteractionsRaw": "See previous entries",
+      "interactions": [],
+      "foodOtcInteractions": "See previous entries",
+      "howToTake": "Preferred over opioids for most lacerations; alternate acetaminophen and ibuprofen q3h for optimal relief; ibuprofen with food; avoid aspirin (increases bleeding)",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Oral over-the-counter pain relievers.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Laceration Repair",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:laceration_repair:bacitracin-white-petrolatum",
+      "generics": [
+        "bacitracin",
+        "white petrolatum"
+      ],
+      "brands": [
+        "vaseline"
+      ],
+      "displayName": "Bacitracin / White Petrolatum",
+      "drugClass": "Topical antibiotic / Emollient",
+      "conditions": [
+        "laceration_repair"
+      ],
+      "indication": "Applied to wound during dressing changes to maintain moisture and reduce infection risk",
+      "mechanism": "Bacitracin: inhibits bacterial cell wall synthesis (topical). Petrolatum: occlusive barrier maintains moist wound environment to optimize healing",
+      "commonAdultDosage": "Thin layer to wound with each dressing change",
+      "commonSideEffects": "Mild local irritation, contact dermatitis (bacitracin)",
+      "severeSideEffects": "Allergic contact dermatitis (bacitracin is a common cause), rare anaphylaxis with bacitracin",
+      "keyDrugInteractionsRaw": "None significant (topical)",
+      "interactions": [
+        {
+          "with": "none significant",
+          "note": "topical"
+        }
+      ],
+      "foodOtcInteractions": "N/A",
+      "howToTake": "White petrolatum is equally effective as antibiotic ointment per evidence; apply thin layer with clean hands; do not use neomycin-containing ointments (high allergy rate)",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Laceration Repair",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:asthma_copd:albuterol",
+      "generics": [
+        "albuterol"
+      ],
+      "brands": [
+        "proair",
+        "ventolin",
+        "proventil"
+      ],
+      "displayName": "Albuterol (ProAir, Ventolin, Proventil)",
+      "drugClass": "Short-acting beta-2 agonist (SABA)",
+      "conditions": [
+        "asthma_copd"
+      ],
+      "indication": "Cornerstone of acute asthma and COPD exacerbation treatment; rescue bronchodilator",
+      "mechanism": "Stimulates beta-2 adrenergic receptors on bronchial smooth muscle; causes bronchodilation; inhibits mast cell mediator release",
+      "commonAdultDosage": "MDI: 4-8 puffs q20min x 3 doses (acute); then 4-8 puffs q1-4h. Nebulizer: 2.5-5 mg q20min x 3 (acute); then 2.5 mg q4-6h",
+      "commonSideEffects": "Tremor, tachycardia, palpitations, nervousness, headache, dizziness",
+      "severeSideEffects": "Paradoxical bronchospasm, severe tachycardia/arrhythmias, hypokalemia, lactic acidosis (high doses)",
+      "keyDrugInteractionsRaw": "Beta-blockers (diminish bronchodilator effect), MAOIs (increased cardiovascular effects), tricyclic antidepressants (potentiate cardiovascular effects), other sympathomimetics (additive effects), loop diuretics (additive hypokalemia)",
+      "interactions": [
+        {
+          "with": "beta-blockers",
+          "note": "diminish bronchodilator effect"
+        },
+        {
+          "with": "maois",
+          "note": "increased cardiovascular effects"
+        },
+        {
+          "with": "tricyclic antidepressants",
+          "note": "potentiate cardiovascular effects"
+        },
+        {
+          "with": "other sympathomimetics",
+          "note": "additive effects"
+        },
+        {
+          "with": "loop diuretics",
+          "note": "additive hypokalemia"
+        }
+      ],
+      "foodOtcInteractions": "Caffeine (additive tachycardia — minor)",
+      "howToTake": "Shake MDI well before each use; use spacer for better delivery; wait 1 minute between puffs; rinse mouth after if using frequently; if using >every 4 hours, condition is worsening — seek medical attention; do not exceed prescribed frequency",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Asthma-COPD",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:asthma_copd:ipratropium-bromide",
+      "generics": [
+        "ipratropium bromide"
+      ],
+      "brands": [
+        "atrovent"
+      ],
+      "displayName": "Ipratropium bromide (Atrovent)",
+      "drugClass": "Short-acting anticholinergic (SAMA)",
+      "conditions": [
+        "asthma_copd"
+      ],
+      "indication": "Added to albuterol for moderate-to-severe asthma/COPD exacerbations; most beneficial in first hour",
+      "mechanism": "Blocks muscarinic (M3) receptors on bronchial smooth muscle; causes bronchodilation; reduces mucus secretion",
+      "commonAdultDosage": "Nebulizer: 0.5 mg q20min x 3 doses with albuterol (acute); then q4-6h. MDI: 4-8 puffs q20min x 3",
+      "commonSideEffects": "Dry mouth, cough, headache, nausea, bitter taste",
+      "severeSideEffects": "Paradoxical bronchospasm, urinary retention, acute angle-closure glaucoma (if sprayed in eyes), anaphylaxis",
+      "keyDrugInteractionsRaw": "Other anticholinergics (additive effects — avoid combining with tiotropium), atropine, antihistamines",
+      "interactions": [
+        {
+          "with": "other anticholinergics",
+          "note": "additive effects — avoid combining with tiotropium"
+        },
+        {
+          "with": "atropine",
+          "note": ""
+        },
+        {
+          "with": "antihistamines",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "N/A",
+      "howToTake": "NOT for acute rescue alone — always used with albuterol; protect eyes from spray; rinse mouth after use; report difficulty urinating or eye pain/blurred vision",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Asthma-COPD",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:asthma_copd:prednisone-prednisolone-methylprednisolone",
+      "generics": [
+        "prednisone",
+        "prednisolone",
+        "methylprednisolone"
+      ],
+      "brands": [
+        "medrol"
+      ],
+      "displayName": "Prednisone / Prednisolone / Methylprednisolone",
+      "drugClass": "Systemic corticosteroid",
+      "conditions": [
+        "asthma_copd"
+      ],
+      "indication": "Reduces airway inflammation in asthma/COPD exacerbation; should be given within 1 hour of ED presentation",
+      "mechanism": "Binds intracellular glucocorticoid receptors; suppresses inflammatory gene transcription; reduces airway edema, mucus production, and inflammatory cell infiltration",
+      "commonAdultDosage": "Asthma: 40-60 mg PO daily x 5 days (no taper needed for ≤7 days). COPD: 40 mg PO daily x 5-7 days. IV methylprednisolone: 40-125 mg for severe cases",
+      "commonSideEffects": "Insomnia, mood changes (irritability, euphoria, anxiety), increased appetite, weight gain, fluid retention, elevated blood sugar, GI upset",
+      "severeSideEffects": "GI bleeding/ulceration, adrenal suppression (with prolonged use/abrupt discontinuation), psychosis, severe infections, avascular necrosis, hyperglycemia requiring treatment",
+      "keyDrugInteractionsRaw": "NSAIDs (increased GI bleeding risk), warfarin (variable INR changes), diabetes medications (may need higher doses), live vaccines (AVOID), phenytoin/carbamazepine/rifampin (reduce steroid levels), digoxin (hypokalemia increases toxicity)",
+      "interactions": [
+        {
+          "with": "nsaids",
+          "note": "increased GI bleeding risk"
+        },
+        {
+          "with": "warfarin",
+          "note": "variable INR changes"
+        },
+        {
+          "with": "diabetes medications",
+          "note": "may need higher doses"
+        },
+        {
+          "with": "live vaccines",
+          "note": "AVOID"
+        },
+        {
+          "with": "phenytoin/carbamazepine/rifampin",
+          "note": "reduce steroid levels"
+        },
+        {
+          "with": "digoxin",
+          "note": "hypokalemia increases toxicity"
+        }
+      ],
+      "foodOtcInteractions": "Alcohol (increased GI ulcer risk); St. John's Wort (reduces steroid levels); take with food to reduce stomach upset",
+      "howToTake": "Take with food or milk; take in the morning to minimize insomnia; do NOT stop abruptly if on >7 days (taper required); monitor blood sugar if diabetic; avoid people who are sick (immunosuppressive); complete full 5-day course; do not take with NSAIDs; avoid live vaccines during treatment",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Asthma-COPD",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:asthma_copd:magnesium-sulfate",
+      "generics": [
+        "magnesium sulfate"
+      ],
+      "brands": [],
+      "displayName": "Magnesium sulfate (IV)",
+      "drugClass": "Electrolyte / Smooth muscle relaxant",
+      "conditions": [
+        "asthma_copd"
+      ],
+      "indication": "Adjunct for severe/life-threatening asthma exacerbation refractory to initial SABA + steroids",
+      "mechanism": "Relaxes bronchial smooth muscle by inhibiting calcium influx; may also inhibit acetylcholine release and histamine release from mast cells",
+      "commonAdultDosage": "2 g IV over 20 minutes (single dose)",
+      "commonSideEffects": "Flushing, warmth, mild hypotension, nausea",
+      "severeSideEffects": "Severe hypotension, respiratory depression, cardiac arrest (at very high serum levels), loss of deep tendon reflexes",
+      "keyDrugInteractionsRaw": "Calcium channel blockers (additive hypotension), neuromuscular blockers (prolonged paralysis), aminoglycosides (additive neuromuscular blockade)",
+      "interactions": [
+        {
+          "with": "calcium channel blockers",
+          "note": "additive hypotension"
+        },
+        {
+          "with": "neuromuscular blockers",
+          "note": "prolonged paralysis"
+        },
+        {
+          "with": "aminoglycosides",
+          "note": "additive neuromuscular blockade"
+        }
+      ],
+      "foodOtcInteractions": "N/A (IV medication)",
+      "howToTake": "Hospital-administered for severe asthma; cardiac monitoring during infusion; not a take-home medication",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Asthma-COPD",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:asthma_copd:fluticasone-budesonide",
+      "generics": [
+        "fluticasone",
+        "budesonide"
+      ],
+      "brands": [
+        "flovent",
+        "pulmicort"
+      ],
+      "displayName": "Fluticasone / Budesonide (inhaled)",
+      "drugClass": "Inhaled corticosteroid (ICS)",
+      "conditions": [
+        "asthma_copd"
+      ],
+      "indication": "Controller medication — initiated or continued at discharge for long-term asthma control",
+      "mechanism": "Potent local anti-inflammatory effect in airways; reduces inflammatory cell infiltration, edema, and mucus production with minimal systemic absorption",
+      "commonAdultDosage": "Fluticasone MDI: 44-220 mcg BID. Budesonide: 180-360 mcg BID (dose depends on severity step)",
+      "commonSideEffects": "Oral thrush (candidiasis), hoarseness (dysphonia), cough, sore throat",
+      "severeSideEffects": "Adrenal suppression (high doses/long-term), growth suppression in children, osteoporosis (high doses/long-term), cataracts/glaucoma (rare)",
+      "keyDrugInteractionsRaw": "Strong CYP3A4 inhibitors (ritonavir, ketoconazole, itraconazole — increase fluticasone levels and systemic steroid effects)",
+      "interactions": [
+        {
+          "with": "strong cyp3a4 inhibitors",
+          "note": "ritonavir, ketoconazole, itraconazole — increase fluticasone levels and systemic steroid effects"
+        }
+      ],
+      "foodOtcInteractions": "N/A",
+      "howToTake": "Rinse mouth with water and spit after each use (prevents oral thrush); use spacer with MDI; this is a CONTROLLER — use daily, not just when symptomatic; does not provide immediate relief",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Asthma-COPD",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:asthma_copd:bipap",
+      "generics": [
+        "bipap"
+      ],
+      "brands": [],
+      "displayName": "BiPAP (noninvasive ventilation)",
+      "drugClass": "Positive pressure ventilation",
+      "conditions": [
+        "asthma_copd"
+      ],
+      "indication": "COPD exacerbation with respiratory acidosis (pH <7.30) or deteriorating despite medical therapy",
+      "mechanism": "Provides inspiratory pressure support (reduces work of breathing) and expiratory pressure (prevents airway collapse/improves gas exchange); reduces need for intubation",
+      "commonAdultDosage": "IPAP 10-20 cmH2O; EPAP 4-8 cmH2O; titrated to comfort and gas exchange",
+      "commonSideEffects": "Mask discomfort, claustrophobia, aerophagia (air swallowing), dry mouth, skin irritation",
+      "severeSideEffects": "Aspiration risk (if vomiting), barotrauma (pneumothorax — rare), hypotension (reduced venous return)",
+      "keyDrugInteractionsRaw": "N/A",
+      "interactions": [
+        {
+          "with": "n/a",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "N/A",
+      "howToTake": "Hospital-administered; communicate discomfort to nursing staff; mask fit is important for effectiveness",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Asthma-COPD",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:asthma_copd:azithromycin-doxycycline-amoxicillin-trimethopri",
+      "generics": [
+        "azithromycin",
+        "doxycycline",
+        "amoxicillin",
+        "trimethoprim-sulfamethoxazole"
+      ],
+      "brands": [],
+      "displayName": "Antibiotics for COPD (Azithromycin, Doxycycline, Amoxicillin, TMP-SMX)",
+      "drugClass": "Various antibiotic classes",
+      "conditions": [
+        "asthma_copd"
+      ],
+      "indication": "COPD exacerbation with purulent (colored) sputum — suggests bacterial trigger",
+      "mechanism": "See individual antibiotic entries",
+      "commonAdultDosage": "Azithromycin: 500 mg day 1, then 250 mg days 2-5. Doxycycline: 100 mg BID x 5-7 days. Amoxicillin: 500 mg TID x 5-7 days",
+      "commonSideEffects": "See individual entries",
+      "severeSideEffects": "See individual entries",
+      "keyDrugInteractionsRaw": "See individual entries",
+      "interactions": [
+        {
+          "with": "see individual entries",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "See individual entries",
+      "howToTake": "Only prescribed when sputum becomes purulent (yellow, green, brown); complete full course; see individual medication entries for specific instructions",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Oral antibiotic course taken at home.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Asthma-COPD",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:gi_illness:oral-rehydration-solution",
+      "generics": [
+        "oral rehydration solution"
+      ],
+      "brands": [
+        "pedialyte",
+        "ors"
+      ],
+      "displayName": "Oral Rehydration Solution (Pedialyte, WHO-ORS)",
+      "drugClass": "Oral rehydration therapy",
+      "conditions": [
+        "gi_illness"
+      ],
+      "indication": "First-line for mild-to-moderate dehydration from gastroenteritis",
+      "mechanism": "Glucose-facilitated sodium and water absorption via sodium-glucose cotransporter (SGLT1) in small intestine; restores electrolyte balance",
+      "commonAdultDosage": "200-400 mL after each loose stool; or 1-2 L over first 4 hours for moderate dehydration",
+      "commonSideEffects": "Mild nausea (if drunk too fast)",
+      "severeSideEffects": "None at recommended doses (electrolyte disturbances if used improperly in renal failure)",
+      "keyDrugInteractionsRaw": "None significant",
+      "interactions": [
+        {
+          "with": "none significant",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Do not mix with juice or sports drinks (alters osmolality); do not add sugar or salt to commercial preparations",
+      "howToTake": "Sip slowly — small frequent sips, not large gulps; chill for better taste; do not dilute with other beverages; preferred over sports drinks (more appropriate electrolyte content); continue even if vomiting — wait 10 minutes, then restart sipping",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Drunk at home.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "GI Illness",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:gi_illness:ondansetron",
+      "generics": [
+        "ondansetron"
+      ],
+      "brands": [
+        "zofran"
+      ],
+      "displayName": "Ondansetron (Zofran)",
+      "drugClass": "5-HT3 receptor antagonist",
+      "conditions": [
+        "gi_illness"
+      ],
+      "indication": "First-line antiemetic for vomiting in gastroenteritis",
+      "mechanism": "Blocks serotonin receptors in CTZ and GI tract; reduces nausea and vomiting signals to brain",
+      "commonAdultDosage": "4-8 mg PO/IV/ODT q8h PRN",
+      "commonSideEffects": "Headache, constipation, dizziness",
+      "severeSideEffects": "QT prolongation, serotonin syndrome, anaphylaxis",
+      "keyDrugInteractionsRaw": "Apomorphine (CONTRAINDICATED), QT-prolonging drugs, SSRIs/SNRIs",
+      "interactions": [
+        {
+          "with": "apomorphine",
+          "note": "CONTRAINDICATED"
+        },
+        {
+          "with": "qt-prolonging drugs",
+          "note": ""
+        },
+        {
+          "with": "ssris/snris",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "N/A",
+      "howToTake": "ODT dissolves on tongue without water — ideal when vomiting; take 30 min before attempting to drink fluids; report palpitations",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "GI Illness",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:gi_illness:loperamide",
+      "generics": [
+        "loperamide"
+      ],
+      "brands": [
+        "imodium"
+      ],
+      "displayName": "Loperamide (Imodium)",
+      "drugClass": "Antidiarrheal (mu-opioid agonist, peripheral)",
+      "conditions": [
+        "gi_illness"
+      ],
+      "indication": "Reduces diarrhea frequency in adults with non-bloody, non-febrile gastroenteritis",
+      "mechanism": "Activates mu-opioid receptors in intestinal wall; slows GI motility; increases water and electrolyte absorption; reduces stool frequency",
+      "commonAdultDosage": "4 mg PO initially, then 2 mg after each loose stool; max 8 mg/day (OTC) or 16 mg/day (Rx)",
+      "commonSideEffects": "Constipation, abdominal cramps, nausea, dizziness, dry mouth",
+      "severeSideEffects": "QT prolongation and cardiac arrest (at supratherapeutic doses), toxic megacolon, paralytic ileus, severe constipation",
+      "keyDrugInteractionsRaw": "Clarithromycin (increased loperamide levels + QT risk), P-glycoprotein inhibitors (itraconazole, ritonavir — increased CNS penetration), CYP3A4/2C8 inhibitors",
+      "interactions": [
+        {
+          "with": "clarithromycin",
+          "note": "increased loperamide levels + QT risk"
+        },
+        {
+          "with": "p-glycoprotein inhibitors",
+          "note": "itraconazole, ritonavir — increased CNS penetration"
+        },
+        {
+          "with": "cyp3a4/2c8 inhibitors",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Grapefruit juice (increases loperamide levels); tonic water (contains quinine — additive QT effects)",
+      "howToTake": "Do NOT use if diarrhea is bloody or if you have high fever (may trap bacterial toxins in gut); do not exceed maximum dose; OTC use for max 2 days; stop if constipation develops; do NOT take more than directed — overdose can be fatal",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "GI Illness",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:gi_illness:prochlorperazine",
+      "generics": [
+        "prochlorperazine"
+      ],
+      "brands": [
+        "compazine"
+      ],
+      "displayName": "Prochlorperazine (Compazine)",
+      "drugClass": "Dopamine antagonist / Phenothiazine",
+      "conditions": [
+        "gi_illness"
+      ],
+      "indication": "Second-line antiemetic for nausea/vomiting in gastroenteritis",
+      "mechanism": "Blocks D2 dopamine receptors in CTZ; also has anticholinergic and antihistaminic properties",
+      "commonAdultDosage": "5-10 mg PO/IV q6-8h; or 25 mg PR q12h",
+      "commonSideEffects": "Drowsiness, dizziness, dry mouth, constipation, blurred vision",
+      "severeSideEffects": "Extrapyramidal symptoms (dystonia, akathisia), neuroleptic malignant syndrome (rare), QT prolongation, tardive dyskinesia (prolonged use)",
+      "keyDrugInteractionsRaw": "CNS depressants (additive sedation), anticholinergics, lithium, levodopa (reduced effect), QT-prolonging drugs",
+      "interactions": [
+        {
+          "with": "cns depressants",
+          "note": "additive sedation"
+        },
+        {
+          "with": "anticholinergics",
+          "note": "reduced effect"
+        },
+        {
+          "with": "lithium",
+          "note": "reduced effect"
+        },
+        {
+          "with": "levodopa",
+          "note": "reduced effect"
+        },
+        {
+          "with": "qt-prolonging drugs",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Alcohol (AVOID — additive sedation)",
+      "howToTake": "May cause drowsiness — do not drive; report muscle stiffness, involuntary movements, or high fever immediately; available as rectal suppository if unable to keep oral medications down",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "GI Illness",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:gi_illness:acetaminophen",
+      "generics": [
+        "acetaminophen"
+      ],
+      "brands": [],
+      "displayName": "Acetaminophen",
+      "drugClass": "Antipyretic / Analgesic",
+      "conditions": [
+        "gi_illness"
+      ],
+      "indication": "Fever and abdominal discomfort in gastroenteritis",
+      "mechanism": "Central prostaglandin synthesis inhibition",
+      "commonAdultDosage": "500-1000 mg PO q6h; max 3-4 g/day",
+      "commonSideEffects": "Rare at normal doses",
+      "severeSideEffects": "Hepatotoxicity",
+      "keyDrugInteractionsRaw": "Warfarin, isoniazid",
+      "interactions": [
+        {
+          "with": "warfarin",
+          "note": ""
+        },
+        {
+          "with": "isoniazid",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Avoid alcohol",
+      "howToTake": "Monitor temperature; do not exceed max dose; check other medications for hidden acetaminophen",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "GI Illness",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:gi_illness:bismuth-subsalicylate",
+      "generics": [
+        "bismuth subsalicylate"
+      ],
+      "brands": [
+        "pepto-bismol",
+        "pepto"
+      ],
+      "displayName": "Bismuth subsalicylate (Pepto-Bismol)",
+      "drugClass": "Bismuth compound",
+      "conditions": [
+        "gi_illness"
+      ],
+      "indication": "Mild GI symptoms; mild traveler's diarrhea",
+      "mechanism": "Antimicrobial, antisecretory, and anti-inflammatory effects in GI tract; binds toxins",
+      "commonAdultDosage": "524 mg (2 tabs or 30 mL) PO q30min-1hr PRN; max 8 doses/24h",
+      "commonSideEffects": "Black tongue and stool (harmless), nausea, constipation",
+      "severeSideEffects": "Salicylate toxicity (if taken with aspirin or in excessive amounts), Reye syndrome (children/teens — contraindicated), tinnitus",
+      "keyDrugInteractionsRaw": "Aspirin / salicylates (additive toxicity), warfarin (increased bleeding), methotrexate, tetracycline/quinolone antibiotics (reduced absorption), oral hypoglycemics",
+      "interactions": [
+        {
+          "with": "aspirin / salicylates",
+          "note": "additive toxicity"
+        },
+        {
+          "with": "warfarin",
+          "note": "increased bleeding"
+        },
+        {
+          "with": "methotrexate",
+          "note": "reduced absorption"
+        },
+        {
+          "with": "tetracycline/quinolone antibiotics",
+          "note": "reduced absorption"
+        },
+        {
+          "with": "oral hypoglycemics",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Aspirin-containing products (do NOT combine); separate from antibiotics by 2 hours",
+      "howToTake": "Black tongue and stool are normal and harmless; do NOT use if allergic to aspirin; do not give to children/teens with viral illness (Reye syndrome risk); do not combine with aspirin products; separate from antibiotics by 2 hours",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "GI Illness",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:gi_illness:normal-saline-lactated-ringer-s",
+      "generics": [
+        "normal saline",
+        "lactated ringer's"
+      ],
+      "brands": [
+        "iv fluids"
+      ],
+      "displayName": "IV Normal Saline / Lactated Ringer's",
+      "drugClass": "Isotonic crystalloid",
+      "conditions": [
+        "gi_illness"
+      ],
+      "indication": "Moderate-to-severe dehydration or patients unable to tolerate oral rehydration",
+      "mechanism": "Expands intravascular volume; restores tissue perfusion",
+      "commonAdultDosage": "500-2000 mL IV bolus; titrated",
+      "commonSideEffects": "Fluid overload (if excessive), peripheral edema",
+      "severeSideEffects": "Pulmonary edema, hyperchloremic acidosis (NS)",
+      "keyDrugInteractionsRaw": "N/A",
+      "interactions": [
+        {
+          "with": "n/a",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "N/A",
+      "howToTake": "Hospital-administered; transition to oral rehydration as soon as tolerated",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "GI Illness",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:gi_illness:azithromycin",
+      "generics": [
+        "azithromycin"
+      ],
+      "brands": [
+        "zithromax",
+        "z-pack"
+      ],
+      "displayName": "Azithromycin (for bacterial gastroenteritis)",
+      "drugClass": "Macrolide antibiotic",
+      "conditions": [
+        "gi_illness"
+      ],
+      "indication": "Confirmed bacterial gastroenteritis with dysenteric features (bloody diarrhea, high fever)",
+      "mechanism": "Binds 50S ribosomal subunit; inhibits protein synthesis",
+      "commonAdultDosage": "500 mg PO daily x 3 days (or single 1 g dose)",
+      "commonSideEffects": "Diarrhea, nausea, abdominal pain",
+      "severeSideEffects": "QT prolongation, hepatotoxicity, C. difficile",
+      "keyDrugInteractionsRaw": "See azithromycin entry in Pneumonia sheet",
+      "interactions": [
+        {
+          "with": "see azithromycin entry in pneumonia sheet",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Separate from antacids by 2 hours",
+      "howToTake": "Only used for confirmed bacterial illness — not for routine viral gastroenteritis; complete full course",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "GI Illness",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:dehydration:oral-rehydration-solution",
+      "generics": [
+        "oral rehydration solution"
+      ],
+      "brands": [
+        "pedialyte",
+        "ors"
+      ],
+      "displayName": "Oral Rehydration Solution (ORS)",
+      "drugClass": "Oral rehydration therapy",
+      "conditions": [
+        "dehydration"
+      ],
+      "indication": "First-line for mild-to-moderate dehydration",
+      "mechanism": "Glucose-mediated sodium-water absorption via SGLT1 cotransporter in intestinal epithelium; optimized electrolyte ratio restores fluid balance",
+      "commonAdultDosage": "1-2 L over first 4 hours for moderate dehydration; then 200-400 mL after each loose stool or as needed to maintain hydration",
+      "commonSideEffects": "Mild nausea if drunk too quickly",
+      "severeSideEffects": "Electrolyte disturbances if used improperly in severe renal failure",
+      "keyDrugInteractionsRaw": "None significant",
+      "interactions": [
+        {
+          "with": "none significant",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "Do not dilute or mix with other beverages; do not add sugar or salt",
+      "howToTake": "Sip slowly and frequently; chill for better taste; continue even if vomiting (pause 10 min, restart); preferred over juice, soda, or sports drinks; monitor urine color as guide — aim for pale yellow",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Drunk at home.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Dehydration",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:dehydration:normal-saline",
+      "generics": [
+        "normal saline"
+      ],
+      "brands": [
+        "iv fluids"
+      ],
+      "displayName": "Normal Saline 0.9% (IV)",
+      "drugClass": "Isotonic crystalloid",
+      "conditions": [
+        "dehydration"
+      ],
+      "indication": "First-line IV fluid for moderate-to-severe dehydration",
+      "mechanism": "Provides isotonic sodium chloride solution that expands intravascular and extracellular fluid volume",
+      "commonAdultDosage": "500-2000 mL IV bolus initially; then maintenance rate based on clinical response and ongoing losses",
+      "commonSideEffects": "Peripheral edema, IV site discomfort",
+      "severeSideEffects": "Fluid overload / pulmonary edema (especially in HF or renal failure), hyperchloremic metabolic acidosis, peripheral edema",
+      "keyDrugInteractionsRaw": "May affect concentration of renally-cleared medications",
+      "interactions": [
+        {
+          "with": "may affect concentration of renally-cleared medications",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "N/A (IV medication)",
+      "howToTake": "Hospital-administered; inform provider of heart failure, kidney disease, or liver disease; transition to oral rehydration when able to tolerate fluids by mouth",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Dehydration",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:dehydration:lactated-ringer-s",
+      "generics": [
+        "lactated ringer's"
+      ],
+      "brands": [
+        "iv fluids"
+      ],
+      "displayName": "Lactated Ringer's (IV)",
+      "drugClass": "Isotonic crystalloid (balanced)",
+      "conditions": [
+        "dehydration"
+      ],
+      "indication": "Alternative IV fluid for dehydration; more physiologic electrolyte composition than NS",
+      "mechanism": "Balanced electrolyte solution (sodium, potassium, calcium, chloride, lactate); lactate is converted to bicarbonate in liver; less acidotic than NS",
+      "commonAdultDosage": "500-2000 mL IV bolus; then titrated",
+      "commonSideEffects": "Mild hyperkalemia (contains potassium), peripheral edema",
+      "severeSideEffects": "Fluid overload, hyperkalemia (caution in renal failure), metabolic alkalosis (rare)",
+      "keyDrugInteractionsRaw": "Ceftriaxone (do NOT co-infuse — calcium precipitate risk), blood products (calcium may cause clotting)",
+      "interactions": [
+        {
+          "with": "ceftriaxone",
+          "note": "do NOT co-infuse — calcium precipitate risk"
+        },
+        {
+          "with": "blood products",
+          "note": "calcium may cause clotting"
+        }
+      ],
+      "foodOtcInteractions": "N/A (IV medication)",
+      "howToTake": "Hospital-administered; may be preferred over NS for large-volume resuscitation; avoid in hyperkalemia",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Dehydration",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:dehydration:ondansetron",
+      "generics": [
+        "ondansetron"
+      ],
+      "brands": [
+        "zofran"
+      ],
+      "displayName": "Ondansetron (Zofran)",
+      "drugClass": "5-HT3 receptor antagonist",
+      "conditions": [
+        "dehydration"
+      ],
+      "indication": "Enables oral rehydration by controlling vomiting; reduces need for IV fluids",
+      "mechanism": "Blocks serotonin receptors in CTZ and vagal afferents; reduces nausea/vomiting",
+      "commonAdultDosage": "4-8 mg PO/IV/ODT q8h PRN",
+      "commonSideEffects": "Headache, constipation, dizziness",
+      "severeSideEffects": "QT prolongation, serotonin syndrome",
+      "keyDrugInteractionsRaw": "Apomorphine (CONTRAINDICATED), QT-prolonging drugs, SSRIs",
+      "interactions": [
+        {
+          "with": "apomorphine",
+          "note": "CONTRAINDICATED"
+        },
+        {
+          "with": "qt-prolonging drugs",
+          "note": ""
+        },
+        {
+          "with": "ssris",
+          "note": ""
+        }
+      ],
+      "foodOtcInteractions": "N/A",
+      "howToTake": "ODT dissolves on tongue without water — ideal when vomiting; take 20-30 min before attempting to drink fluids",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Dehydration",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:dehydration:potassium-chloride",
+      "generics": [
+        "potassium chloride"
+      ],
+      "brands": [
+        "kcl",
+        "k-dur",
+        "klor-con"
+      ],
+      "displayName": "Potassium Chloride (KCl)",
+      "drugClass": "Electrolyte replacement",
+      "conditions": [
+        "dehydration"
+      ],
+      "indication": "Corrects hypokalemia caused by vomiting, diarrhea, or diuretic use",
+      "mechanism": "Directly replaces depleted potassium stores; essential for cardiac and neuromuscular function",
+      "commonAdultDosage": "Oral: 20-40 mEq PO 1-3x daily. IV: 10-20 mEq/hr (max 40 mEq/hr in severe cases with cardiac monitoring)",
+      "commonSideEffects": "GI upset, nausea, vomiting, diarrhea (oral); IV site pain/phlebitis",
+      "severeSideEffects": "Cardiac arrest (rapid IV infusion), severe hyperkalemia, GI ulceration/perforation (oral if tablets lodged)",
+      "keyDrugInteractionsRaw": "ACE inhibitors/ARBs (additive hyperkalemia), potassium-sparing diuretics (spironolactone, triamterene), TMP-SMX (hyperkalemia), NSAIDs (hyperkalemia risk)",
+      "interactions": [
+        {
+          "with": "ace inhibitors/arbs",
+          "note": "additive hyperkalemia"
+        },
+        {
+          "with": "potassium-sparing diuretics",
+          "note": "spironolactone, triamterene"
+        },
+        {
+          "with": "tmp-smx",
+          "note": "hyperkalemia"
+        },
+        {
+          "with": "nsaids",
+          "note": "hyperkalemia risk"
+        }
+      ],
+      "foodOtcInteractions": "Salt substitutes containing potassium (additive potassium load)",
+      "howToTake": "Take oral forms with food and full glass of water; do NOT crush extended-release tablets; IV administration requires cardiac monitoring; report muscle weakness, palpitations, or numbness/tingling",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Dosing includes an oral, inhaled, topical, or rectal route (or no ED-only route).",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Dehydration",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:dehydration:dextrose-5",
+      "generics": [
+        "dextrose 5%"
+      ],
+      "brands": [
+        "d5w",
+        "d5ns"
+      ],
+      "displayName": "Dextrose 5% solutions (D5W, D5NS)",
+      "drugClass": "Dextrose-containing IV fluid",
+      "conditions": [
+        "dehydration"
+      ],
+      "indication": "Dehydration with hypoglycemia or prolonged poor oral intake",
+      "mechanism": "Provides free water and glucose; prevents/corrects hypoglycemia; 50 g glucose per liter of D5W",
+      "commonAdultDosage": "Varies by clinical scenario; typically 75-150 mL/hr as maintenance",
+      "commonSideEffects": "Hyperglycemia (especially in diabetics), injection site irritation",
+      "severeSideEffects": "Severe hyperglycemia, fluid overload, hyponatremia (D5W acts as free water once dextrose metabolized)",
+      "keyDrugInteractionsRaw": "Insulin (dose may need adjustment), corticosteroids (additive hyperglycemia)",
+      "interactions": [
+        {
+          "with": "insulin",
+          "note": "dose may need adjustment"
+        },
+        {
+          "with": "corticosteroids",
+          "note": "additive hyperglycemia"
+        }
+      ],
+      "foodOtcInteractions": "N/A (IV medication)",
+      "howToTake": "Hospital-administered; monitor blood glucose regularly, especially in diabetic patients; not appropriate as sole resuscitation fluid (hypotonic once dextrose metabolized)",
+      "routeSetting": "ED_ONLY",
+      "routeSettingReason": "Dosing is IV, IM, weight-based infiltration, or a device used only in the ED.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Dehydration",
+        "citations": []
+      }
+    },
+    {
+      "id": "edmed:dehydration:acetaminophen-ibuprofen",
+      "generics": [
+        "acetaminophen",
+        "ibuprofen"
+      ],
+      "brands": [],
+      "displayName": "Acetaminophen / Ibuprofen",
+      "drugClass": "Antipyretic",
+      "conditions": [
+        "dehydration"
+      ],
+      "indication": "If fever is contributing to ongoing fluid losses",
+      "mechanism": "See previous entries",
+      "commonAdultDosage": "See previous entries",
+      "commonSideEffects": "See previous entries",
+      "severeSideEffects": "See previous entries",
+      "keyDrugInteractionsRaw": "See previous entries",
+      "interactions": [],
+      "foodOtcInteractions": "See previous entries",
+      "howToTake": "Treat fever to reduce insensible fluid losses; stay well-hydrated; take ibuprofen with food",
+      "routeSetting": "HOME",
+      "routeSettingReason": "Oral over-the-counter pain relievers.",
+      "source": {
+        "file": "brock_rag/medication_reference.csv",
+        "section": "Dehydration",
+        "citations": []
+      }
+    }
+  ]
+}

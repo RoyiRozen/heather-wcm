@@ -1,0 +1,144 @@
+{
+  "schema": "ed_chest_check",
+  "version": "ed-chest-check-v1",
+  "status": "draft",
+  "reviewedBy": null,
+  "approvedBy": "Royi Rozen, 2026-10-14: a full nurse-style chest workup on at-home ED calls (up to five questions), with a same-day (not 9-1-1) result for brief, exertion-only chest discomfort with no danger signs. Pending Brock Daniels and Dr. Nadine Jawad; see docs/ed-session/CLINICAL_DECISIONS.md.",
+  "scope": "At-home ED phone calls in assistant_tools mode, through assess_ed_symptom. Never SMS, never the in-ED session. Brock's knowledge bank, its tiers and its classifier are unchanged; this check only decides chest mentions whose RED came from a chest-only row. With FEATURE_SYMPTOM_CHECK on for a patient and conversation, this file is read by the symptom check (clinical/symptom_checks.v1.json, which extends it) on every channel and setting, and this legacy check does not run.",
+  "sources": [
+    { "id": "jacc", "ref": "packages/triage/src/escalation-zones.ts CHEST_PAIN_ED_REFERRAL_REFERENCE (JACC chest pain criteria, commit aea74c2)" },
+    { "id": "step0", "ref": "packages/triage/src/escalation-zones.ts IMMEDIATE_911_CRITERIA_REFERENCE (Dr. Jawad's STEP 0: never probe a 9-1-1 sign)" },
+    { "id": "nadine_workflow", "ref": "packages/triage/src/escalation-zones.ts DYSPNEA_TRIAGE_WORKFLOW_REFERENCE (characterize one question per turn, then decide; escalate when uncertain; never override STEP 0)" },
+    { "id": "daniels_red", "ref": "docs/escalation_zones_daniels.md lines 26-27 (new, severe or crushing chest pain or pressure, radiating or with sweating, nausea or a sense of doom; chest pain at rest lasting more than 5-10 minutes)" },
+    { "id": "daniels_yellow", "ref": "docs/escalation_zones_daniels.md line 70 (mild to moderate chest discomfort or tightness that is intermittent, brief, or clearly with exertion and resolves with rest)" },
+    { "id": "brock_chest", "ref": "clinical/ed_knowledge_bank.v1.json low_risk_chest_pain: assessment questions and the emergency trigger 'chest pain or pressure lasting more than 5 minutes or recurring at rest'" },
+    { "id": "brock_cross_cutting", "ref": "clinical/ed_knowledge_bank.v1.json global cross-cutting 'Chest pain or pressure' (RED for every condition except low-risk chest pain) and abdominal 'Chest pain or difficulty breathing accompanying abdominal pain'" }
+  ],
+  "chestMentionPatterns": ["\\bchest\\b", "\\bbreast ?bone\\b", "\\bsternum\\b"],
+  "floor": [
+    {
+      "id": "breathing",
+      "patterns": ["\\bshort(?:ness)? of breath\\b", "\\bcan'?t (?:catch my )?breath(?:e)?\\b", "\\bcannot breathe\\b", "\\btrouble breathing\\b", "\\bhard to breathe\\b", "\\bdifficulty breathing\\b", "\\bstruggling to breathe\\b", "\\bout of breath\\b", "\\bgasping\\b"],
+      "why": "Chest pain with trouble breathing can be a sign of a heart or lung problem, and that needs emergency care right away.",
+      "sources": ["step0", "jacc"]
+    },
+    {
+      "id": "sweating",
+      "patterns": ["\\bsweat(?:y|ing|s)?\\b", "\\bcold sweat\\b", "\\bclammy\\b", "\\bdrenched\\b"],
+      "why": "Chest pain with sweating can be a sign of a heart problem, and that needs emergency care right away.",
+      "sources": ["jacc", "daniels_red"]
+    },
+    {
+      "id": "faint",
+      "patterns": ["\\bfaint(?:ed|ing)?\\b", "\\bpass(?:ed|ing)? out\\b", "\\bblack(?:ed)? out\\b", "\\blight-?headed\\b", "\\bdizzy\\b"],
+      "why": "Chest pain with feeling faint or dizzy needs emergency care right away.",
+      "sources": ["step0", "jacc"]
+    },
+    {
+      "id": "spreads",
+      "patterns": [
+        "\\b(?:spread\\w*|radiat\\w*|go(?:es|ing)?|went|mov(?:es|ing|ed)|shoot\\w*|travel\\w*)\\s+(?:\\w+\\s+){0,3}?(?:to|into|down|up|through)\\s+(?:\\w+\\s+){0,2}?(?:arms?|shoulders?|neck|jaw|back|shoulder blades?)\\b",
+        "\\b(?:arm|jaw|neck|shoulder)\\s+(?:hurts|pain|aches?|is numb|is tingling)\\b"
+      ],
+      "why": "Chest pain that spreads to your arm, shoulder, neck, jaw or back can be a sign of a heart problem, and that needs emergency care right away.",
+      "sources": ["jacc", "daniels_red", "brock_chest"]
+    },
+    {
+      "id": "severe",
+      "patterns": ["\\bcrushing\\b", "\\belephant\\b", "\\bworst (?:pain|ever)\\b", "\\bunbearable\\b", "\\bexcruciating\\b", "\\bsevere\\b", "\\b(?:10|ten) out of (?:10|ten)\\b"],
+      "why": "Severe or crushing chest pain needs emergency care right away.",
+      "sources": ["daniels_red"]
+    },
+    {
+      "id": "tearing",
+      "patterns": ["\\btearing\\b", "\\bripping\\b"],
+      "why": "Sudden tearing or ripping chest pain needs emergency care right away.",
+      "sources": ["jacc", "brock_chest"]
+    },
+    {
+      "id": "racing_heart",
+      "patterns": ["\\bheart (?:is )?(?:racing|pounding|fluttering|skipping)\\b", "\\bpalpitations?\\b", "\\birregular heart ?beat\\b", "\\bheart (?:is )?beating (?:really |very |so )?fast\\b"],
+      "why": "Chest pain with a racing or uneven heartbeat needs emergency care right away.",
+      "sources": ["jacc"]
+    },
+    {
+      "id": "doom",
+      "patterns": ["\\bsomething (?:is |'s )?(?:very |really |seriously )?wrong\\b", "\\bgoing to die\\b", "\\bi'?m dying\\b", "\\bsense of doom\\b"],
+      "why": "When chest pain comes with a feeling that something is very wrong, it needs emergency care right away.",
+      "sources": ["daniels_red", "brock_chest"]
+    },
+    {
+      "id": "nausea",
+      "patterns": ["\\bnause\\w*\\b", "\\bsick to my stomach\\b", "\\bthrow(?:ing)? up\\b", "\\bthrew up\\b", "\\bvomit\\w*\\b"],
+      "why": "Chest pain with nausea or vomiting can be a sign of a heart problem, and that needs emergency care right away.",
+      "sources": ["jacc", "daniels_red"]
+    }
+  ],
+  "nowPatterns": ["\\bright now\\b", "\\bat the moment\\b", "\\bat this moment\\b", "\\bcurrently\\b", "\\bstill (?:there|hurts|hurting|have|has|feel|aching)\\b", "\\bi'?m having\\b", "\\bi am having\\b", "\\bhappening now\\b", "\\bas we speak\\b"],
+  "pressureQualityPatterns": ["(?<!blood )\\bpressure\\b", "\\bsqueez\\w*\\b", "\\bheav(?:y|iness)\\b", "\\btight(?:ness)?\\b", "\\bcrushing\\b"],
+  "chestOnlyKbFlagIds": [
+    "edkb:global:cross-cutting:chest-pain-or-pressure",
+    "edkb:abdominal_pain:red-flag:associated-red-flags",
+    "edkb:low_risk_chest_pain:red-flag:recurrent-or-worsening-chest-discomfort",
+    "edkb:low_risk_chest_pain:red-flag:exertional-pattern"
+  ],
+  "deferWhenNowFor": ["low_risk_chest_pain"],
+  "yellowMaxMinutes": 5,
+  "qualityWordsBlockYellow": false,
+  "maxQuestionsPerCheck": 7,
+  "questions": {
+    "now": {
+      "en": "Is the chest discomfort there right now, or did it come and go?",
+      "es": "¿Tiene la molestia en el pecho ahora mismo, o le vino y se le fue?",
+      "sourceQuestionIds": ["edkb:low_risk_chest_pain:question:are-you-having-chest-discomfort-right-now-if-yes"]
+    },
+    "feelsLike": {
+      "en": "What does it feel like: pressure, squeezing, heaviness, burning, sharp, or more of a sore ache?",
+      "es": "¿Cómo se siente: presión, apretón, pesadez, ardor, punzada, o más bien un dolor adolorido?",
+      "sourceQuestionIds": ["edkb:low_risk_chest_pain:question:how-would-you-describe-it-pressure-squeezing-hea"]
+    },
+    "dangerSigns": {
+      "en": "When you have it, do you also get short of breath, sweaty, sick to your stomach, faint, or feel like something is very wrong?",
+      "es": "Cuando la tiene, ¿también le falta el aire, suda, siente náuseas, se siente a punto de desmayarse, o siente que algo anda muy mal?",
+      "sourceQuestionIds": [
+        "edkb:low_risk_chest_pain:question:is-it-accompanied-by-shortness-of-breath-sweatin",
+        "edkb:low_risk_chest_pain:question:have-you-fainted-nearly-fainted-or-felt-your-hea",
+        "edkb:low_risk_chest_pain:question:are-you-having-any-trouble-breathing-or-is-it-ha"
+      ]
+    },
+    "spreads": {
+      "en": "Does it spread anywhere, like your arm, shoulder, neck, jaw, or back?",
+      "es": "¿Se le corre a alguna parte, como el brazo, el hombro, el cuello, la mandíbula o la espalda?",
+      "sourceQuestionIds": ["edkb:low_risk_chest_pain:question:does-the-discomfort-spread-anywhere-your-arm-sho"]
+    },
+    "pattern": {
+      "en": "What were you doing when it came on, and did it go away when you rested?",
+      "es": "¿Qué estaba haciendo cuando le empezó, y se le quitó al descansar?",
+      "sourceQuestionIds": ["edkb:low_risk_chest_pain:question:what-brings-it-on-does-walking-climbing-stairs-o"]
+    },
+    "duration": {
+      "en": "About how long did it last?",
+      "es": "¿Más o menos cuánto le duró?",
+      "sourceQuestionIds": ["edkb:low_risk_chest_pain:question:how-long-does-each-episode-last-and-how-long-has"]
+    },
+    "comparedToEd": {
+      "en": "How does it compare with the pain that brought you to the emergency department: milder, the same, or worse?",
+      "es": "¿Cómo se compara con el dolor que lo llevó a urgencias: más leve, igual o peor?",
+      "sourceQuestionIds": ["edkb:low_risk_chest_pain:question:how-does-this-compare-with-the-pain-that-brought"]
+    }
+  },
+  "why": {
+    "current": "New chest pain needs to be checked right away, so doctors can make sure it is not your heart or your lungs.",
+    "dangerSigns": "Chest pain that comes with those symptoms can be a sign of a heart problem, and that needs emergency care right away.",
+    "pressureNow": "Chest pressure or squeezing that is happening now needs to be checked right away.",
+    "unsure": "Since we can't be sure what it is, the safest thing is to have your chest checked right away.",
+    "resolved": "Chest pain that came on at rest, lasted more than a few minutes, or did not go away with rest needs to be checked right away, even if it has stopped.",
+    "notFinished": "To be safe, I want you to have your chest checked right away.",
+    "nonChestRed": "What you are describing needs emergency care right away.",
+    "yellow": "Chest discomfort that comes with activity and goes away with rest should be checked soon, even when it passes, so please call your doctor's office about it today."
+  },
+  "yellowSafetyLine": {
+    "en": "If it comes back and does not go away within a few minutes of rest, or comes with trouble breathing, sweating, or feeling faint, call 9-1-1.",
+    "es": "Si le vuelve y no se le quita a los pocos minutos de descansar, o le viene con falta de aire, sudor o sensación de desmayo, llame al 9-1-1."
+  }
+}

@@ -1,0 +1,13 @@
+-- 0099 (2026-09-01): a question for the prescriber, owned by the care team.
+--
+-- CTP #3 Block 4.3. On Jeanette's Aug 21 call Heather said "the main next step
+-- is to get dose guidance from your cardiology team today" — handing the work
+-- to a patient who had just said she was confused and overwhelmed. The item
+-- moves that work to the people who can actually do it.
+--
+-- Raised when a medication is held or changed pending a clinician decision
+-- (missed_reason = clinician_told_to_hold), or when the patient is unsure of a
+-- dose after a change. Carries what the patient understood, in their words.
+--
+-- Additive + idempotent.
+ALTER TYPE "pending_item_type" ADD VALUE IF NOT EXISTS 'prescriber_question';

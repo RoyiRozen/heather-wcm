@@ -1,0 +1,23 @@
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a8d8ff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#e8c4e8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffb8b8;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="crossGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#b8d8ff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#d8c8e8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffc8c8;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Outer ring -->
+  <circle cx="50" cy="50" r="45" stroke="url(#ringGradient)" stroke-width="3" fill="none"/>
+  
+  <!-- Medical cross with gradient -->
+  <path d="M 35 40 L 35 60 L 25 60 L 25 65 L 35 65 L 35 75 L 40 75 L 40 65 L 60 65 L 60 75 L 65 75 L 65 65 L 75 65 L 75 60 L 65 60 L 65 40 L 75 40 L 75 35 L 65 35 L 65 25 L 60 25 L 60 35 L 40 35 L 40 25 L 35 25 L 35 35 L 25 35 L 25 40 L 35 40 Z" 
+        fill="url(#crossGradient)" 
+        transform="translate(10, 10) scale(0.8)"/>
+</svg>
+

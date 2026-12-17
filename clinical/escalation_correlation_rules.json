@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "note": "Compound-signal rules (CTP #3 Block 4.1). Clinical content from Dr. Jawad and Jeanette, Aug 21. A rule runs ONLY when reviewed_by is set — the same gate as the medication guardrails. Conditions are a typed DSL, not free text, so a rule is auditable and cannot be reinterpreted by a model. The four rules below are the ones stated in the session; they ship UNREVIEWED and inert.",
+  "rules": [
+    {
+      "id": "weight_gain_plus_missed_diuretic",
+      "version": 1,
+      "when": [
+        { "fact": "weight_gain_tier", "op": "in", "value": ["one_day", "weekly"] },
+        { "fact": "missed_medication_class", "op": "eq", "value": "loop_diuretic", "window_hours": 72 }
+      ],
+      "then": "escalate_one_tier",
+      "rationale_template": "Weight gain ({weight_gain_tier}) with a missed or stopped water pill in the last 72 hours. Dr. Jawad, Aug 21: \"weight gain plus no water pill means you're on the wrong track.\"",
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "id": "held_gdmt_plus_fatigue_no_weight",
+      "version": 1,
+      "when": [
+        { "fact": "missed_medication_class", "op": "in", "value": ["arni", "ace_arb", "beta_blocker", "mra", "sglt2"], "window_hours": 72 },
+        { "fact": "symptom_worse", "op": "in", "value": ["fatigue", "shortness_of_breath"] },
+        { "fact": "weight_reported_today", "op": "eq", "value": false }
+      ],
+      "then": "watch_recheck_next_morning",
+      "rationale_template": "A heart failure medicine is being held, the patient is more tired or short of breath, and there is no weight today. Jeanette, Aug 21: \"if they miss their dose of Entresto, which is vital... now she's tired and feeling overwhelmed... and she didn't take her weight.\" No tier change — this is a watch.",
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "id": "antiplatelet_plus_gi_bleed",
+      "version": 1,
+      "when": [
+        { "fact": "medication_class_on_file", "op": "in", "value": ["antiplatelet", "anticoagulant"] },
+        { "fact": "symptom_reported", "op": "in", "value": ["blood_in_stool", "black_stool", "vomiting_blood"] }
+      ],
+      "then": "set_tier:orange",
+      "rationale_template": "Possible GI bleeding while on a blood thinner. Needs a physician today.",
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "id": "antiplatelet_plus_gi_bleed_unstable",
+      "version": 1,
+      "when": [
+        { "fact": "medication_class_on_file", "op": "in", "value": ["antiplatelet", "anticoagulant"] },
+        { "fact": "symptom_reported", "op": "in", "value": ["blood_in_stool", "black_stool", "vomiting_blood"] },
+        { "fact": "symptom_reported", "op": "in", "value": ["dizziness", "fainting", "chest_pain"] }
+      ],
+      "then": "set_tier:red",
+      "rationale_template": "Possible GI bleeding on a blood thinner WITH dizziness, fainting, or chest pain. Emergency.",
+      "reviewed_by": null,
+      "reviewed_at": null
+    }
+  ]
+}

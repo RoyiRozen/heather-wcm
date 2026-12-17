@@ -1,0 +1,71 @@
+{
+  "schema": "ed_medication_limits",
+  "version": "ed-limits-2026-10-16",
+  "derivedFrom": {
+    "file": "clinical/ed_medication_reference.v1.json",
+    "field": "commonAdultDosage",
+    "version": "ed-kb-2026-09-22"
+  },
+  "reviewedBy": "draft: derived from Brock Daniels' medication reference (commonAdultDosage) on Royi's decision D19, Oct 16 2026; not yet confirmed by a clinician",
+  "edClinicianReview": "pending",
+  "notes": "Heather says the over-the-counter maximum once, when she goes over that medicine, in milligrams, never as a number of pills. A dose written on the patient's papers wins. Acetaminophen: say 4,000 mg with 'or less if your bottle or your doctor says so' (OWED O8: some labels say 3,000 mg). The overdose trigger is the LOWEST of the papers' dose, the label (when the patient knows it) and the limit below.",
+  "limits": [
+    {
+      "id": "acetaminophen",
+      "names": ["acetaminophen", "tylenol"],
+      "otcMaxMgPer24h": 4000,
+      "reducedMaxMgPer24h": 2000,
+      "reducedWhen": "liver disease or regular alcohol use",
+      "overdosePath": "poison_control",
+      "sourceRowId": "edmed:low_risk_chest_pain:acetaminophen",
+      "sourceText": "max 3000-4000 mg/day (max 2000 mg/day with liver disease or regular alcohol use)",
+      "say": {
+        "en": "Don't take more than 4,000 milligrams of it in 24 hours, or less if your bottle or your doctor says so.",
+        "es": "No tome más de 4,000 miligramos en 24 horas, o menos si su frasco o su médico lo indica."
+      },
+      "sayReduced": {
+        "en": "Because of your liver or alcohol use, the limit for you is 2,000 milligrams in 24 hours.",
+        "es": "Por su hígado o el consumo de alcohol, su límite es de 2,000 miligramos en 24 horas."
+      }
+    },
+    {
+      "id": "ibuprofen",
+      "names": ["ibuprofen", "advil", "motrin"],
+      "otcMaxMgPer24h": 1200,
+      "prescribedMaxMgPer24h": 3200,
+      "overdosePath": "stop_and_call",
+      "sourceRowId": "edmed:low_risk_chest_pain:ibuprofen",
+      "sourceText": "OTC max 1200 mg/day, prescription max 2400-3200 mg/day short-term",
+      "say": {
+        "en": "Don't take more than 1,200 milligrams of it in 24 hours, unless your doctor prescribed more.",
+        "es": "No tome más de 1,200 miligramos en 24 horas, a menos que su médico le haya recetado más."
+      }
+    },
+    {
+      "id": "naproxen",
+      "names": ["naproxen", "aleve"],
+      "otcMaxMgPer24h": 660,
+      "overdosePath": "stop_and_call",
+      "sourceRowId": "edmed:low_risk_chest_pain:naproxen",
+      "sourceText": "max OTC 660 mg/day",
+      "say": {
+        "en": "Don't take more than 660 milligrams of it in 24 hours, unless your doctor prescribed more.",
+        "es": "No tome más de 660 miligramos en 24 horas, a menos que su médico le haya recetado más."
+      }
+    },
+    {
+      "id": "phenazopyridine",
+      "names": ["phenazopyridine", "azo", "pyridium"],
+      "maxDays": 2,
+      "doseMg": 200,
+      "timesPerDay": 3,
+      "overdosePath": "stop_and_call",
+      "sourceRowId": "edmed:uti:phenazopyridine",
+      "sourceText": "200 mg PO TID with food x 2 days",
+      "say": {
+        "en": "It's only for a short time: don't take it for more than 2 days.",
+        "es": "Es solo por poco tiempo: no la tome por más de 2 días."
+      }
+    }
+  ]
+}

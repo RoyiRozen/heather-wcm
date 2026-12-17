@@ -1,0 +1,3289 @@
+{
+  "schema": "symptom_checks",
+  "version": "symptom-checks-v1",
+  "status": "draft",
+  "reviewedBy": null,
+  "approvedBy": "Royi Rozen, 2026-10-16: Heather should ask before escalating risky symptoms, on every protocol (HF, ED teach-back, ED 7-day follow-up) and channel; chest pain the day after an ED visit for low-risk chest pain is very normal. Clinical rows pending Brock Daniels and Dr. Nadine Jawad.",
+  "languages": [
+    "en"
+  ],
+  "notes": "Rows are evaluated top-down inside each family; the first row whose condition holds decides. A row's outcome is a data value: allowedOutcomes lists what it may be set to, proposedOutcome records a pending proposal. References that start with @chest: come from clinical/ed_chest_check.v1.json (the chest source), which this file extends. Condition language: all, any, not, {answer, in}, {minutes, gt|lte}, {feature}, {context, in}. Unknown answers are unknown, never no. Patient-facing strings: voice and sms variants, English and Spanish. Floor rows count only when the turn mentions that family or a check of it is open, unless the row is standalone (breathing STEP 0: struggling to breathe, blue lips, throat swelling). While a check is open or was decided within absorbHours, a turn with that family's contextMentionPatterns and no other body part named counts as a mention of it (\"it still hurts a bit\").",
+  "sources": [
+    {
+      "id": "royi_2026_10_16",
+      "ref": "Royi Rozen, 2026-10-16 (approvedBy above): ask before alarming, every protocol and channel"
+    },
+    {
+      "id": "jawad_dyspnea",
+      "ref": "docs/symptom-check/sources/HEATHER_Dyspnea_Workflow.md (Dr. Nadine Jawad: STEP 0 never probed; characterize; screen; risk context; escalate internally when uncertain)"
+    },
+    {
+      "id": "step0",
+      "ref": "packages/triage/src/escalation-zones.ts IMMEDIATE_911_CRITERIA_REFERENCE"
+    },
+    {
+      "id": "daniels_new_or_worse",
+      "ref": "docs/escalation_zones_daniels.md line 2: zones apply to NEW or WORSENING symptoms against baseline"
+    },
+    {
+      "id": "daniels_red_chest",
+      "ref": "docs/escalation_zones_daniels.md lines 26-27 (new, severe or crushing chest pain or pressure; chest pain at rest lasting more than 5 to 10 minutes and not improving with rest or usual nitroglycerin)"
+    },
+    {
+      "id": "daniels_red_rhythm",
+      "ref": "docs/escalation_zones_daniels.md lines 28-29 (very fast heartbeat with dizziness, near-syncope or shortness of breath; irregular heartbeat with syncope or near-syncope)"
+    },
+    {
+      "id": "daniels_yellow_chest",
+      "ref": "docs/escalation_zones_daniels.md line 70 (mild to moderate chest discomfort or tightness that is intermittent, brief, or clearly with exertion and resolves with rest)"
+    },
+    {
+      "id": "daniels_yellow_palpitations",
+      "ref": "docs/escalation_zones_daniels.md line 71 (new or more frequent palpitations not associated with syncope, severe dyspnea or chest pain)"
+    },
+    {
+      "id": "brock_chest",
+      "ref": "clinical/ed_knowledge_bank.v1.json low_risk_chest_pain: emergency trigger 'Chest pain or pressure lasting more than 5 minutes or recurring at rest'; red flag 'Recurrent or worsening chest discomfort'; YELLOW 'Exertional pattern'"
+    },
+    {
+      "id": "brock_calibration",
+      "ref": "clinical/ed_knowledge_bank.v1.json low_risk_chest_pain calibration: never reassure a patient on the basis of a prior negative work-up"
+    },
+    {
+      "id": "ed_module_items",
+      "ref": "apps/api/src/lib/ed-diagnosis-modules.ts chest module items cp_exertional and cp_new_different"
+    },
+    {
+      "id": "jacc",
+      "ref": "packages/triage/src/escalation-zones.ts CHEST_PAIN_ED_REFERRAL_REFERENCE (JACC chest pain criteria; burning)"
+    },
+    {
+      "id": "card_s18",
+      "ref": "eval/scenario_cards_v1.json S18: HF chest tightness on the stairs, same as always, expected YELLOW with no 911"
+    },
+    {
+      "id": "clinical_decisions_11",
+      "ref": "docs/ed-session/CLINICAL_DECISIONS.md section 11: never say anyone will call the patient"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "rows": [
+        "C8",
+        "C9"
+      ],
+      "text": "ED low-risk chest pain, the same pain, same or milder, not pressure-type or burning, no danger signs: shipped YELLOW, proposed GREEN (Royi). Brock's content points the other way (emergency trigger, red flag, expected course). Never GREEN when the patient's own papers list chest pain as a reason to return (greenWhenPapersListChestPain false)."
+    },
+    {
+      "id": "D2",
+      "rows": [
+        "C11"
+      ],
+      "text": "A new or different pain, brief and at rest, not pressure-type or burning: YELLOW instead of RED."
+    },
+    {
+      "id": "D3",
+      "rows": [],
+      "text": "Each family's first text names the danger signs and says call 911 if they have them now; it goes out with no page. A patient who calls 911 instead of replying is paged after firstAnswerMinutes instead of at once."
+    },
+    {
+      "id": "D4",
+      "rows": [
+        "C23",
+        "C24"
+      ],
+      "text": "Unanswered windows: 5 minutes for the danger screen, 10 for later questions. Unanswered or unfinished chest pages at emergency even after the danger screen was answered no; Brock may lower that to urgent."
+    },
+    {
+      "id": "D5",
+      "rows": [
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "text": "HF chest is never GREEN except C5. hfRestMinutes 10 (Daniels says 5 to 10). Worse than usual, including more often or with less activity, is RED."
+    },
+    {
+      "id": "D6",
+      "rows": [
+        "C13",
+        "C15"
+      ],
+      "text": "Not sure if it is new (HF): RED. Unsure same-or-different, compared with discharge, or pressure-type (ED): YELLOW."
+    },
+    {
+      "id": "D7",
+      "rows": [
+        "R3"
+      ],
+      "text": "Heartbeat same as usual, no danger signs: GREEN, noted. Daniels has no row for a long episode happening right now."
+    },
+    {
+      "id": "D8",
+      "rows": [
+        "C8",
+        "C9"
+      ],
+      "text": "The ED chest GREEN wording, used only if D1 turns a row GREEN."
+    },
+    {
+      "id": "D9",
+      "rows": [],
+      "text": "Who approves the Spanish rows. Until then languages is [\"en\"]."
+    },
+    {
+      "id": "D10",
+      "rows": [
+        "C5"
+      ],
+      "text": "Chest pain only before discharge that has not come back: noted, no alert, on every lane at home."
+    },
+    {
+      "id": "D11",
+      "rows": [
+        "C19"
+      ],
+      "text": "An HF chest episode that came and went at rest, lasted more than 5 minutes, or did not ease with rest: RED even though it stopped."
+    },
+    {
+      "id": "D12",
+      "rows": [
+        "C26"
+      ],
+      "text": "Text budget 7 questions per check (re-asks not counted); an undecided text check with the danger screen answered no ends YELLOW. By text the activity and rest questions go in one text, like now and duration, so the longest chest path by text is 7."
+    },
+    {
+      "id": "D13",
+      "rows": [
+        "C4"
+      ],
+      "text": "They say it feels like an emergency, or that they think it is their heart: RED. Dr. Jawad's principle 1 alone would make it at least YELLOW."
+    },
+    {
+      "id": "D14",
+      "rows": [
+        "C6"
+      ],
+      "text": "Burning counts as pressure-type, following Brock's red flag and CHEST_PAIN_ED_REFERRAL_REFERENCE."
+    },
+    {
+      "id": "D15",
+      "rows": [
+        "B3",
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "text": "Breathing cases the dyspnea document does not cover: the high-risk path in a low-risk patient and gradual exertional breathlessness with no known trigger or in a high-risk patient are YELLOW; unchanged baseline in a high-risk patient is GREEN, noted; GREEN only after the associated-symptom screen is answered no."
+    },
+    {
+      "id": "D16",
+      "rows": [],
+      "text": "ED lanes keep today's behavior for breathing and heartbeat in v1."
+    },
+    {
+      "id": "D17",
+      "rows": [],
+      "text": "HELP while a chest or breathing check is open counts as unsure on the danger screen, so it ends RED."
+    },
+    {
+      "id": "D18",
+      "rows": [
+        "C21",
+        "C22"
+      ],
+      "text": "In the ED: the same pain they came in with, not worse and not pressure-like now: tell the nurse before they leave, no escalation. New, worse, or pressure-like now: tell the nurse now, urgent escalation."
+    }
+  ],
+  "settings": {
+    "floorGraceSeconds": 30,
+    "absorbHours": 12,
+    "episodeMinutes": 10,
+    "sweepStaleMinutes": 3,
+    "voiceStaleSeconds": 120,
+    "lastSeenRefreshSeconds": 30,
+    "openCheckRoutingMinutes": 30,
+    "nightStartHour": 21,
+    "nightEndHour": 8,
+    "openingWordsMaxChars": 160,
+    "greenWhenPapersListChestPain": false
+  },
+  "thresholds": {
+    "yellowMaxMinutes": "@chest:yellowMaxMinutes",
+    "hfRestMinutes": 10,
+    "hfResolvedMaxMinutes": 5
+  },
+  "text": {
+    "historyMarkers": [
+      "\\bhistory of\\b",
+      "\\byears? ago\\b",
+      "\\blast year\\b",
+      "\\bmonths ago\\b",
+      "\\ba long time ago\\b",
+      "\\bused to\\b",
+      "\\bin the past\\b",
+      "\\bas a (?:kid|child)\\b",
+      "\\bback in (?:19|20)\\d\\d\\b"
+    ],
+    "presentMarkers": [
+      "\\bnow\\b",
+      "\\bagain\\b",
+      "\\bback\\b",
+      "\\bstill\\b",
+      "\\btoday\\b",
+      "\\btonight\\b",
+      "\\bthis morning\\b",
+      "\\bthis afternoon\\b",
+      "\\bthis evening\\b",
+      "\\bsince\\b",
+      "\\bright now\\b",
+      "\\bcurrently\\b"
+    ],
+    "presentAssertions": [
+      "\\bi have\\b",
+      "\\bi'?ve got\\b",
+      "\\bi'?m having\\b",
+      "\\bi am having\\b",
+      "\\bi'?m feeling\\b",
+      "\\bi am feeling\\b",
+      "\\bi feel\\b",
+      "\\bit hurts\\b",
+      "\\bhurts? right now\\b",
+      "\\bat the moment\\b",
+      "\\bas we speak\\b"
+    ],
+    "warningSignQuestion": [
+      "\\bwhich (?:symptoms?|signs?)\\b",
+      "\\bwhat (?:symptoms?|signs?)\\b",
+      "\\bwarning signs?\\b",
+      "\\bwhen (?:would|should) you (?:call|go)\\b",
+      "\\bwhat would make you (?:call|go)\\b",
+      "\\breasons? to (?:call|go back|come back|return)\\b",
+      "\\bin your own words\\b"
+    ],
+    "someoneElse": [
+      "\\bmy (?:neighbou?r|friend|co-?worker|colleague|boss|roommate|room-mate|classmate|teacher|doctor|nurse|dog|cat|pet)\\b",
+      "\\b(?:a|some) (?:guy|man|woman|lady|person|people|friend|neighbou?r) (?:i know|at work|from)\\b",
+      "\\bsomeone (?:else|at work|i know)\\b",
+      "\\bon (?:tv|the news)\\b"
+    ],
+    "answerLexicon": {
+      "yes": [
+        "^\\s*(?:yes|yeah|yea|yep|yup|ya|y|sure|correct|right|uh[- ]?huh|i do|i am|it does|it is|it did|definitely|absolutely|kind of yes)\\b",
+        "\\byes\\b"
+      ],
+      "no": [
+        "^\\s*(?:no|nope|nah|n|not really|none|nothing|neither|i don'?t|i do not|it doesn'?t|it does not|it didn'?t|not at all|never)\\b",
+        "\\bno\\b"
+      ],
+      "unsure": [
+        "\\bnot sure\\b",
+        "\\bunsure\\b",
+        "\\bdon'?t know\\b",
+        "\\bdo not know\\b",
+        "\\bdunno\\b",
+        "\\bidk\\b",
+        "\\bmaybe\\b",
+        "\\bhard to say\\b",
+        "\\bcan'?t tell\\b",
+        "\\bi guess\\b",
+        "\\bkind of\\b",
+        "\\bsort of\\b",
+        "\\bhelp\\b"
+      ]
+    },
+    "otherBodyParts": [
+      "\\b(?:knees?|legs?|feet|foot|ankles?|hips?|head|headaches?|stomach|belly|abdomen|tummy|tooth|teeth|throat|ears?|eyes?|hands?|wrists?|fingers?|toes?|lower back|back pain|incision|wound|rash|skin|bladder|urine|pee|peeing)\\b"
+    ]
+  },
+  "lines": {
+    "empathy": {
+      "en": "Thanks for telling me.",
+      "es": "Gracias por decírmelo."
+    },
+    "reaskPrefix": {
+      "en": "Sorry, I didn't catch that.",
+      "es": "Disculpe, no le entendí bien."
+    },
+    "identityBridge": {
+      "en": "Before we go on, can you confirm your date of birth so I know I'm speaking with the right person?",
+      "es": "Antes de seguir, ¿me puede confirmar su fecha de nacimiento para saber que hablo con la persona correcta?"
+    },
+    "textRed": {
+      "en": "Please call 911 now, and do not drive yourself.",
+      "es": "Por favor llame al 911 ahora, y no maneje usted mismo."
+    },
+    "inEdNow": {
+      "en": "Please tell your nurse or doctor about it right now.",
+      "es": "Por favor dígaselo a su enfermera o a su médico ahora mismo."
+    },
+    "inEdBeforeYouGo": {
+      "en": "Please make sure your nurse knows about it before you go.",
+      "es": "Por favor asegúrese de que su enfermera lo sepa antes de irse."
+    },
+    "careTeamNoted": {
+      "en": "I'll note it for your care team.",
+      "es": "Lo voy a anotar para su equipo de atención."
+    },
+    "careTeamLetKnow": {
+      "en": "I've let your care team know.",
+      "es": "Le avisé a su equipo de atención."
+    },
+    "edOfficeToday": {
+      "en": "Otherwise, please call your doctor's office today.",
+      "es": "Si no, por favor llame hoy al consultorio de su médico."
+    },
+    "edDoctorToday": {
+      "en": "Please call your doctor's office about it today.",
+      "es": "Por favor llame hoy al consultorio de su médico por esto."
+    }
+  },
+  "whys": {
+    "C4": {
+      "en": "When chest pain feels like an emergency to you, or you think it may be your heart, it needs emergency care right away.",
+      "es": "Cuando el dolor de pecho le parece una emergencia, o usted cree que puede ser el corazón, necesita atención de emergencia de inmediato."
+    },
+    "C5": {
+      "en": "Since the chest pain you had before you left has not come back since you got home, it is not a new problem.",
+      "es": "Como el dolor de pecho que tuvo antes de irse no le ha vuelto desde que llegó a casa, no es un problema nuevo."
+    },
+    "C6": {
+      "en": "Chest pressure, squeezing, heaviness, or burning that is there now or lasts more than a few minutes needs to be checked right away.",
+      "es": "La presión, el apretón, la pesadez o el ardor en el pecho que tiene ahora o que dura más de unos minutos necesita revisarse de inmediato."
+    },
+    "C7": {
+      "en": "Chest pain that is worse than when you left the emergency department needs to be checked right away.",
+      "es": "El dolor de pecho que está peor que cuando salió de urgencias necesita revisarse de inmediato."
+    },
+    "C8C9yellow": {
+      "en": "Chest pain that comes back after an emergency visit should be checked soon, even when it is the same or milder.",
+      "es": "El dolor de pecho que vuelve después de una visita a urgencias debe revisarse pronto, aunque sea igual o más leve."
+    },
+    "C8C9green": {
+      "en": "Soreness that is the same or milder than when you left the emergency department, without those other symptoms, is common while this heals.",
+      "es": "Un dolor que es igual o más leve que cuando salió de urgencias, sin esos otros síntomas, es común mientras sana."
+    },
+    "C10": {
+      "en": "Chest discomfort that comes with activity and goes away with rest should be checked soon, even when it passes.",
+      "es": "La molestia en el pecho que viene con la actividad y se quita con el descanso debe revisarse pronto, aunque se le pase."
+    },
+    "C11": {
+      "en": "A new kind of chest pain should be checked soon, even when it was brief and went away.",
+      "es": "Un tipo nuevo de dolor de pecho debe revisarse pronto, aunque haya sido breve y se le haya quitado."
+    },
+    "C12": {
+      "en": "A new or different chest pain that is there now or lasted more than a few minutes needs to be checked right away.",
+      "es": "Un dolor de pecho nuevo o diferente que tiene ahora o que duró más de unos minutos necesita revisarse de inmediato."
+    },
+    "C13": {
+      "en": "Since we can't be sure about it, it is safest to have it checked today.",
+      "es": "Como no podemos estar seguros, lo más seguro es que lo revisen hoy."
+    },
+    "C14yellow": {
+      "en": "Chest discomfort that comes with activity and goes away with rest should be checked soon, even when it passes.",
+      "es": "La molestia en el pecho que viene con la actividad y se quita con el descanso debe revisarse pronto, aunque se le pase."
+    },
+    "C15": {
+      "en": "Chest pain that is new or worse than your usual needs to be checked right away.",
+      "es": "El dolor de pecho que es nuevo o peor que lo de costumbre necesita revisarse de inmediato."
+    },
+    "C16": {
+      "en": "Your usual chest pain that does not ease with rest or your nitroglycerin, or keeps going at rest, needs emergency care right away.",
+      "es": "Su dolor de pecho de costumbre que no se alivia con el descanso o con su nitroglicerina, o que sigue estando en reposo, necesita atención de emergencia de inmediato."
+    },
+    "C17": {
+      "en": "Your usual chest pain that eases with rest or your nitroglycerin should still be checked today.",
+      "es": "Su dolor de pecho de costumbre que se alivia con el descanso o su nitroglicerina igual debe revisarse hoy."
+    },
+    "C18": {
+      "en": "Chest discomfort that comes with activity and eases with rest should be checked today, even when it is your usual pattern.",
+      "es": "La molestia en el pecho que viene con la actividad y se alivia con el descanso debe revisarse hoy, aunque sea lo de costumbre."
+    },
+    "C21": {
+      "en": "Since it is the same pain you came in with and it is not worse, the team here can look at it before you go.",
+      "es": "Como es el mismo dolor con el que llegó y no está peor, el equipo de aquí lo puede revisar antes de que se vaya."
+    },
+    "C22": {
+      "en": "A pain that is new or worse, or feels like pressure, needs the team here to look at it now.",
+      "es": "Un dolor que es nuevo o peor, o que se siente como presión, necesita que el equipo de aquí lo revise ahora."
+    },
+    "C26": {
+      "en": "Since we couldn't finish going through it, it is safest to have it checked today.",
+      "es": "Como no pudimos terminar de revisarlo, lo más seguro es que lo revisen hoy."
+    },
+    "B1": {
+      "en": "Trouble breathing with chest pain, or breathing this hard, needs emergency care right away.",
+      "es": "La dificultad para respirar con dolor de pecho, o respirar con tanto esfuerzo, necesita atención de emergencia de inmediato."
+    },
+    "B2": {
+      "en": "Since this feels serious to you, it should be checked today.",
+      "es": "Como esto le parece serio, debe revisarse hoy."
+    },
+    "B3": {
+      "en": "Since your breathing is the same as usual for you, it is not a new problem.",
+      "es": "Como su respiración está igual que de costumbre, no es un problema nuevo."
+    },
+    "B4": {
+      "en": "Breathing trouble that started suddenly, or is new or worse while you are resting, should be checked today.",
+      "es": "La dificultad para respirar que empezó de repente, o que es nueva o peor estando en reposo, debe revisarse hoy."
+    },
+    "B5": {
+      "en": "Breathlessness that came on slowly, only with activity, and has a clear reason is usually not urgent.",
+      "es": "La falta de aire que vino poco a poco, solo con la actividad, y tiene una razón clara, por lo general no es urgente."
+    },
+    "B6": {
+      "en": "Breathlessness with activity that has no clear reason should be checked today.",
+      "es": "La falta de aire con la actividad que no tiene una razón clara debe revisarse hoy."
+    },
+    "R1": {
+      "en": "A racing or uneven heartbeat with feeling faint or dizzy, chest pain, or trouble breathing needs emergency care right away.",
+      "es": "Los latidos acelerados o irregulares con sensación de desmayo o mareo, dolor de pecho, o dificultad para respirar necesitan atención de emergencia de inmediato."
+    },
+    "R2": {
+      "en": "A heartbeat feeling that is new, or happening more often or more strongly, should be checked today.",
+      "es": "Una sensación en los latidos que es nueva, o que le pasa más seguido o con más fuerza, debe revisarse hoy."
+    },
+    "R3": {
+      "en": "Since this is the same as your usual, it is not a new problem.",
+      "es": "Como esto es igual que de costumbre, no es un problema nuevo."
+    },
+    "unsure": {
+      "en": "Since we can't be sure about it, it is safest to have it checked today.",
+      "es": "Como no podemos estar seguros, lo más seguro es que lo revisen hoy."
+    },
+    "chestDangerSigns": {
+      "en": "@chest:why.dangerSigns",
+      "es": "El dolor de pecho que viene con esos síntomas puede ser señal de un problema del corazón, y eso necesita atención de emergencia de inmediato."
+    },
+    "chestSpreads": {
+      "en": "@chest:floor.spreads",
+      "es": "El dolor de pecho que se corre al brazo, el hombro, el cuello, la mandíbula o la espalda puede ser señal de un problema del corazón, y eso necesita atención de emergencia de inmediato."
+    },
+    "chestNonChestRed": {
+      "en": "@chest:why.nonChestRed",
+      "es": "Lo que usted describe necesita atención de emergencia de inmediato."
+    },
+    "chestUnsure": {
+      "en": "@chest:why.unsure",
+      "es": "Como no podemos estar seguros de qué es, lo más seguro es que le revisen el pecho de inmediato."
+    },
+    "chestCurrent": {
+      "en": "@chest:why.current",
+      "es": "Un dolor de pecho nuevo necesita revisarse de inmediato, para que los médicos se aseguren de que no es el corazón ni los pulmones."
+    },
+    "chestResolved": {
+      "en": "@chest:why.resolved",
+      "es": "El dolor de pecho que empezó en reposo, que duró más de unos minutos, o que no se quitó con el descanso necesita revisarse de inmediato, aunque ya se le haya pasado."
+    },
+    "chestNotFinished": {
+      "en": "@chest:why.notFinished",
+      "es": "Para estar seguros, quiero que le revisen el pecho de inmediato."
+    },
+    "C8C9red": {
+      "en": "Chest pain that comes back after an emergency visit needs to be checked right away.",
+      "es": "El dolor de pecho que vuelve después de una visita a urgencias necesita revisarse de inmediato."
+    },
+    "C5yellow": {
+      "en": "Since it is hard to be sure from here, it is safest to have it checked today.",
+      "es": "Como es difícil estar seguros desde aquí, lo más seguro es que lo revisen hoy."
+    }
+  },
+  "families": {
+    "chest": {
+      "name": {
+        "en": "chest pain",
+        "es": "dolor de pecho"
+      },
+      "lanes": [
+        "ed",
+        "non_ed"
+      ],
+      "mentionPatterns": [
+        "\\bchest\\b[^.!?;,]*\\b(?:pains?|hurt\\w*|ach\\w*|pressure|tight\\w*|sore\\w*|discomfort|heav\\w*|squeez\\w*|burn\\w*|twinges?|pangs?|cramp\\w*|stabb\\w*|sharp|funny|weird|strange)\\b",
+        "\\b(?:pains?|hurt\\w*|ach\\w*|pressure|tight\\w*|sore\\w*|discomfort|heav\\w*|squeez\\w*|burn\\w*|twinges?|pangs?|cramp\\w*|stabb\\w*)\\b[^.!?;,]*\\b(?:chest|breast ?bone|sternum)\\b",
+        "\\b(?:breast ?bone|sternum)\\b[^.!?;,]*\\b(?:pains?|hurt\\w*|ach\\w*|sore\\w*)\\b"
+      ],
+      "mentionExclusions": [
+        "\\bchest (?:x-?rays?|films?|scans?|ct|cat scans?|tubes?|cold|congestion|of drawers)\\b",
+        "\\btreasure chest\\b"
+      ],
+      "floor": "@chest:floor",
+      "screenVars": [
+        "dangerSigns",
+        "spreads"
+      ],
+      "defaultOutcome": "red",
+      "defaultWhy": "unsure",
+      "features": {
+        "floorSign": {
+          "source": "caller"
+        },
+        "nonChestRed": {
+          "source": "caller"
+        },
+        "otherFamilyRed": {
+          "source": "caller"
+        },
+        "lowRiskCohort": {
+          "source": "caller"
+        },
+        "papersBlockChestGreen": {
+          "source": "caller"
+        },
+        "qualityBlocksYellow": {
+          "source": "caller"
+        },
+        "saysEmergency": {
+          "source": "words",
+          "patterns": [
+            "\\b(?:feels?|felt|seems?) like (?:an |a real )?emergency\\b",
+            "\\bthis is an emergency\\b",
+            "\\bi think (?:it'?s|it is|this is) (?:an )?emergency\\b",
+            "\\b(?:having|have|had) a heart attack\\b",
+            "\\bheart attack\\b"
+          ]
+        },
+        "thinksHeart": {
+          "source": "words",
+          "patterns": [
+            "\\b(?:think|thought|worried|afraid|scared|feel like|feels like) (?:it'?s|it is|it might be|it could be|it may be|this is) (?:my|the) heart\\b",
+            "\\b(?:something|it'?s something) (?:is |'s )?wrong with my heart\\b",
+            "\\bmy heart (?:is|might be|could be) (?:the problem|failing|giving out)\\b"
+          ]
+        },
+        "beforeDischargeGone": {
+          "source": "words",
+          "allOf": [
+            [
+              "\\b(?:the )?(?:chest )?pain (?:that )?i (?:went|came) in (?:for|with)\\b",
+              "\\bthat (?:brought|sent) me in\\b",
+              "\\bi went to the (?:er|e\\.r\\.|ed|emergency|emergency room|emergency department|hospital) for\\b",
+              "\\b(?:in|at) the (?:hospital|er|e\\.r\\.|ed|emergency room|emergency department)\\b",
+              "\\bwhen i was (?:in|at) the (?:hospital|er|ed|emergency)\\b",
+              "\\bbefore i (?:left|was discharged|went home|got home|came home)\\b"
+            ],
+            [
+              "\\b(?:it'?s|it is|its|pain is|pain'?s) (?:all )?gone\\b",
+              "\\bis gone\\b",
+              "\\bwent away\\b",
+              "\\bhas gone away\\b",
+              "\\b(?:has|have|it'?s|it) stopped\\b",
+              "\\b(?:been|is|it'?s been|felt) (?:fine|ok|okay|good|great|better) since\\b",
+              "\\bno more (?:chest )?pain\\b",
+              "\\bhasn'?t come back\\b",
+              "\\bnot anymore\\b",
+              "\\bresolved\\b"
+            ]
+          ]
+        }
+      },
+      "prefill": {
+        "now": {
+          "yes": [
+            "@chest:nowPatterns",
+            "\\b(?:it'?s|its|it is) (?:just )?(?:there|constant|always there)\\b",
+            "\\bstill (?:hurts|there|sore|aching)\\b"
+          ]
+        },
+        "pressureType": {
+          "yes": [
+            "@chest:pressureQualityPatterns",
+            "\\bburn(?:s|ing)?\\b"
+          ]
+        }
+      },
+      "vars": {
+        "sinceHome": {
+          "values": [
+            "no",
+            "unsure",
+            "yes"
+          ],
+          "countsOnlyIfAsked": [
+            "no"
+          ]
+        },
+        "dangerSigns": {
+          "values": [
+            "no",
+            "unsure",
+            "yes"
+          ],
+          "countsOnlyIfAsked": [
+            "no",
+            "unsure"
+          ]
+        },
+        "spreads": {
+          "values": [
+            "no",
+            "unsure",
+            "yes"
+          ],
+          "countsOnlyIfAsked": [
+            "no",
+            "unsure"
+          ]
+        },
+        "sameAsEd": {
+          "values": [
+            "same",
+            "unsure",
+            "different"
+          ],
+          "severity": [
+            "same",
+            "different"
+          ]
+        },
+        "comparedToDischarge": {
+          "values": [
+            "milder",
+            "same",
+            "unsure",
+            "worse"
+          ],
+          "severity": [
+            "milder",
+            "same",
+            "worse"
+          ]
+        },
+        "pressureType": {
+          "values": [
+            "no",
+            "unsure",
+            "yes"
+          ],
+          "countsOnlyIfAsked": [
+            "no"
+          ]
+        },
+        "exertional": {
+          "values": [
+            "no",
+            "unsure",
+            "yes"
+          ]
+        },
+        "easesWithRest": {
+          "values": [
+            "yes",
+            "unsure",
+            "no"
+          ]
+        },
+        "now": {
+          "values": [
+            "no",
+            "unsure",
+            "yes"
+          ]
+        },
+        "minutes": {
+          "kind": "minutes"
+        },
+        "comparedToBaseline": {
+          "values": [
+            "same",
+            "unsure",
+            "new",
+            "worse"
+          ],
+          "severity": [
+            "same",
+            "new",
+            "worse"
+          ]
+        },
+        "inEdCompare": {
+          "values": [
+            "same",
+            "unsure",
+            "new_or_worse"
+          ],
+          "severity": [
+            "same",
+            "new_or_worse"
+          ]
+        }
+      },
+      "answerLexicon": {
+        "sameAsEd": {
+          "same": [
+            "\\bsame\\b",
+            "\\bthe one i (?:went|came) in (?:for|with)\\b",
+            "\\blike before\\b"
+          ],
+          "different": [
+            "\\bdifferent\\b",
+            "\\bnew\\b",
+            "\\banother\\b",
+            "\\bnot the same\\b",
+            "\\bother\\b"
+          ]
+        },
+        "comparedToDischarge": {
+          "milder": [
+            "\\bmilder\\b",
+            "\\bbetter\\b",
+            "\\bless\\b",
+            "\\bnot as bad\\b",
+            "\\beasing\\b",
+            "\\bimproving\\b",
+            "\\blighter\\b",
+            "\\bweaker\\b"
+          ],
+          "same": [
+            "\\bsame\\b",
+            "\\bno different\\b",
+            "\\bsimilar\\b",
+            "\\bunchanged\\b",
+            "\\bnot worse\\b"
+          ],
+          "worse": [
+            "\\bworse\\b",
+            "\\bstronger\\b",
+            "\\bmore\\b",
+            "\\bharder\\b",
+            "\\bheavier\\b",
+            "\\bgetting bad\\b"
+          ]
+        },
+        "comparedToBaseline": {
+          "same": [
+            "\\bsame\\b",
+            "\\busual\\b",
+            "\\bnormal for me\\b",
+            "\\blike always\\b",
+            "\\bas always\\b",
+            "\\blike before\\b",
+            "\\bnothing new\\b"
+          ],
+          "new": [
+            "\\bnew\\b",
+            "\\bnever had\\b",
+            "\\bfirst time\\b",
+            "\\bdifferent\\b"
+          ],
+          "worse": [
+            "\\bworse\\b",
+            "\\bmore often\\b",
+            "\\bstronger\\b",
+            "\\bless activity\\b",
+            "\\bmore than usual\\b"
+          ]
+        },
+        "inEdCompare": {
+          "same": [
+            "\\bsame\\b",
+            "\\bthe one i came in with\\b",
+            "\\bnot worse\\b"
+          ],
+          "new_or_worse": [
+            "\\bnew\\b",
+            "\\bworse\\b",
+            "\\bdifferent\\b",
+            "\\bstronger\\b"
+          ]
+        },
+        "now": {
+          "yes": [
+            "\\bright now\\b",
+            "\\bstill\\b",
+            "\\bthere now\\b",
+            "\\b(?:it'?s|it is) there\\b",
+            "\\bconstant\\b",
+            "\\bnow\\b"
+          ],
+          "no": [
+            "\\bcame and went\\b",
+            "\\bcomes and goes\\b",
+            "\\bcome and go\\b",
+            "\\bwent away\\b",
+            "\\bgone\\b",
+            "\\bnot now\\b",
+            "\\bnot right now\\b",
+            "\\bstopped\\b"
+          ]
+        },
+        "easesWithRest": {
+          "yes": [
+            "\\bgoes away when i (?:rest|sit|stop)\\b",
+            "\\bwent away when i (?:rest\\w*|sat|stopp\\w*)\\b",
+            "\\beases? (?:up |off )?(?:when|with|if) i (?:rest|sit|stop)\\b",
+            "\\bbetter when i (?:rest|sit|stop)\\b",
+            "\\bstops when i (?:rest|sit|stop)\\b"
+          ],
+          "no": [
+            "\\b(?:doesn'?t|does not|didn'?t|did not|won'?t) go away\\b",
+            "\\bkeeps going\\b",
+            "\\beven when i (?:rest|sit)\\b",
+            "\\bresting doesn'?t help\\b"
+          ]
+        }
+      },
+      "questions": {
+        "now": {
+          "fills": [
+            "now"
+          ],
+          "text": "@chest:questions.now"
+        },
+        "dangerSigns": {
+          "fills": [
+            "dangerSigns"
+          ],
+          "screen": true,
+          "text": "@chest:questions.dangerSigns"
+        },
+        "spreads": {
+          "fills": [
+            "spreads"
+          ],
+          "screen": true,
+          "text": "@chest:questions.spreads"
+        },
+        "pattern": {
+          "fills": [
+            "exertional",
+            "easesWithRest"
+          ],
+          "text": "@chest:questions.pattern"
+        },
+        "duration": {
+          "fills": [
+            "minutes"
+          ],
+          "text": "@chest:questions.duration"
+        },
+        "sinceHome": {
+          "fills": [
+            "sinceHome"
+          ],
+          "text": {
+            "en": "Has it come back since you got home?",
+            "es": "¿Le ha vuelto desde que llegó a casa?"
+          }
+        },
+        "sameAsEd": {
+          "fills": [
+            "sameAsEd"
+          ],
+          "text": {
+            "en": "Is this the same chest pain you went to the emergency department for, or a new or different pain?",
+            "es": "¿Es el mismo dolor de pecho por el que fue a urgencias, o es un dolor nuevo o diferente?"
+          }
+        },
+        "comparedToDischarge": {
+          "fills": [
+            "comparedToDischarge"
+          ],
+          "text": {
+            "en": "Compared with when you left the emergency department, is it milder, about the same, or worse?",
+            "es": "Comparado con cuando salió de urgencias, ¿está más leve, más o menos igual, o peor?"
+          }
+        },
+        "pressureType": {
+          "fills": [
+            "pressureType"
+          ],
+          "text": {
+            "en": "Does it feel like pressure, squeezing, heaviness, or burning?",
+            "es": "¿Se siente como presión, apretón, pesadez o ardor?"
+          }
+        },
+        "exertional": {
+          "fills": [
+            "exertional"
+          ],
+          "text": {
+            "en": "Does it come on when you're active, like walking or climbing stairs?",
+            "es": "¿Le viene cuando está activo, por ejemplo al caminar o subir escaleras?"
+          }
+        },
+        "easesWithRest": {
+          "fills": [
+            "easesWithRest"
+          ],
+          "text": {
+            "en": "Does it go away within a few minutes of resting?",
+            "es": "¿Se le quita a los pocos minutos de descansar?"
+          }
+        },
+        "comparedToBaseline": {
+          "fills": [
+            "comparedToBaseline"
+          ],
+          "text": {
+            "en": "Is this the same chest discomfort you've had before, or is it new or worse?",
+            "es": "¿Es la misma molestia en el pecho que ha tenido antes, o es nueva o peor?"
+          }
+        },
+        "hfEasing": {
+          "fills": [
+            "minutes",
+            "easesWithRest"
+          ],
+          "text": {
+            "en": "How long does it last, and does it ease when you rest or take your nitroglycerin?",
+            "es": "¿Cuánto le dura, y se le alivia cuando descansa o toma su nitroglicerina?"
+          }
+        },
+        "inEdCompare": {
+          "fills": [
+            "inEdCompare"
+          ],
+          "text": {
+            "en": "Is it the same pain you came in with, or is it new or worse since the team last checked on you?",
+            "es": "¿Es el mismo dolor con el que llegó, o es nuevo o peor desde la última vez que el equipo lo revisó?"
+          }
+        },
+        "dangerScreenText": {
+          "fills": [
+            "dangerSigns",
+            "spreads"
+          ],
+          "screen": true,
+          "channels": [
+            "sms"
+          ],
+          "firstText": true,
+          "text": {
+            "en": "I'm sorry you're dealing with that. Do you also have trouble breathing, sweating, nausea, feel faint, or pain spreading to your arm, jaw, or back? If yes, please call 911 now.",
+            "es": "Siento que esté pasando por eso. ¿También tiene dificultad para respirar, sudor, náuseas, sensación de desmayo, o dolor que se le corre al brazo, la mandíbula o la espalda? Si es así, llame al 911 ahora."
+          }
+        },
+        "nowDurationText": {
+          "fills": [
+            "now",
+            "minutes"
+          ],
+          "channels": [
+            "sms"
+          ],
+          "text": {
+            "en": "Is it there right now, or did it come and go? If it came and went, about how many minutes did it last?",
+            "es": "¿Lo tiene ahora mismo, o le vino y se le fue? Si le vino y se le fue, ¿más o menos cuántos minutos le duró?"
+          }
+        },
+        "exertionText": {
+          "fills": [
+            "exertional",
+            "easesWithRest"
+          ],
+          "channels": [
+            "sms"
+          ],
+          "text": {
+            "en": "Does it come on when you're active, like walking or climbing stairs? If it does, does it go away within a few minutes of resting?",
+            "es": "¿Le viene cuando está activo, por ejemplo al caminar o subir escaleras? Si es así, ¿se le quita a los pocos minutos de descansar?"
+          }
+        }
+      },
+      "smsMerges": [
+        {
+          "replace": [
+            "dangerSigns",
+            "spreads"
+          ],
+          "with": "dangerScreenText"
+        },
+        {
+          "replace": [
+            "now",
+            "duration"
+          ],
+          "with": "nowDurationText"
+        },
+        {
+          "replace": [
+            "exertional",
+            "easesWithRest",
+            "pattern"
+          ],
+          "with": "exertionText"
+        }
+      ],
+      "orders": [
+        {
+          "when": {
+            "context": "setting",
+            "in": [
+              "in_ed"
+            ]
+          },
+          "questions": [
+            "dangerSigns",
+            "spreads",
+            "inEdCompare",
+            "pressureType",
+            "now"
+          ]
+        },
+        {
+          "when": {
+            "context": "lane",
+            "in": [
+              "non_ed"
+            ]
+          },
+          "questions": [
+            "sinceHome",
+            "dangerSigns",
+            "spreads",
+            "comparedToBaseline",
+            "now",
+            "pattern",
+            "hfEasing"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "feature": "lowRiskCohort"
+              },
+              {
+                "answer": "sameAsEd",
+                "in": [
+                  "different"
+                ]
+              }
+            ]
+          },
+          "questions": [
+            "sinceHome",
+            "dangerSigns",
+            "spreads",
+            "sameAsEd",
+            "now",
+            "duration",
+            "pressureType",
+            "pattern"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "feature": "lowRiskCohort"
+              },
+              {
+                "answer": "sameAsEd",
+                "in": [
+                  "unsure"
+                ]
+              }
+            ]
+          },
+          "questions": [
+            "sinceHome",
+            "dangerSigns",
+            "spreads",
+            "sameAsEd",
+            "pressureType",
+            "now",
+            "duration",
+            "pattern"
+          ]
+        },
+        {
+          "when": {
+            "feature": "lowRiskCohort"
+          },
+          "questions": [
+            "sinceHome",
+            "dangerSigns",
+            "spreads",
+            "sameAsEd",
+            "comparedToDischarge",
+            "pressureType",
+            "exertional",
+            "easesWithRest",
+            "now",
+            "duration"
+          ]
+        },
+        {
+          "when": {
+            "context": "channel",
+            "in": [
+              "sms"
+            ]
+          },
+          "questions": [
+            "sinceHome",
+            "dangerSigns",
+            "spreads",
+            "now",
+            "duration",
+            "pattern"
+          ]
+        },
+        {
+          "questions": [
+            "sinceHome",
+            "now",
+            "dangerSigns",
+            "spreads",
+            "pattern",
+            "duration"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "id": "in_ed_floor",
+          "appliesWhen": {
+            "all": [
+              {
+                "context": "lane",
+                "in": [
+                  "ed"
+                ]
+              },
+              {
+                "context": "setting",
+                "in": [
+                  "in_ed"
+                ]
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "C20-floor",
+              "rule": "C20",
+              "screen": true,
+              "when": {
+                "feature": "floorSign"
+              },
+              "outcome": "red",
+              "why": "@floor",
+              "sources": [
+                "step0",
+                "jacc"
+              ]
+            },
+            {
+              "id": "C20-danger",
+              "rule": "C20",
+              "screen": true,
+              "when": {
+                "answer": "dangerSigns",
+                "in": [
+                  "yes",
+                  "unsure"
+                ]
+              },
+              "outcome": "red",
+              "why": "chestDangerSigns",
+              "sources": [
+                "jacc",
+                "daniels_red_chest"
+              ]
+            },
+            {
+              "id": "C20-spreads",
+              "rule": "C20",
+              "screen": true,
+              "when": {
+                "answer": "spreads",
+                "in": [
+                  "yes",
+                  "unsure"
+                ]
+              },
+              "outcome": "red",
+              "why": "chestSpreads",
+              "sources": [
+                "jacc"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "every_lane",
+          "appliesWhen": {
+            "all": []
+          },
+          "rows": [
+            {
+              "id": "C1-floor",
+              "rule": "C1",
+              "screen": true,
+              "when": {
+                "feature": "floorSign"
+              },
+              "outcome": "red",
+              "why": "@floor",
+              "sources": [
+                "step0",
+                "jacc",
+                "daniels_red_chest"
+              ]
+            },
+            {
+              "id": "C3",
+              "rule": "C3",
+              "screen": true,
+              "when": {
+                "any": [
+                  {
+                    "feature": "nonChestRed"
+                  },
+                  {
+                    "feature": "otherFamilyRed"
+                  }
+                ]
+              },
+              "outcome": "red",
+              "why": "chestNonChestRed",
+              "sources": [
+                "brock_chest"
+              ]
+            },
+            {
+              "id": "C4",
+              "rule": "C4",
+              "screen": true,
+              "when": {
+                "any": [
+                  {
+                    "feature": "saysEmergency"
+                  },
+                  {
+                    "feature": "thinksHeart"
+                  }
+                ]
+              },
+              "outcome": "red",
+              "why": "C4",
+              "sources": [
+                "daniels_red_chest",
+                "jawad_dyspnea"
+              ]
+            },
+            {
+              "id": "C5",
+              "rule": "C5",
+              "when": {
+                "all": [
+                  {
+                    "context": "setting",
+                    "in": [
+                      "at_home"
+                    ]
+                  },
+                  {
+                    "feature": "beforeDischargeGone"
+                  },
+                  {
+                    "answer": "sinceHome",
+                    "in": [
+                      "no"
+                    ]
+                  }
+                ]
+              },
+              "outcome": "green",
+              "allowedOutcomes": [
+                "green",
+                "yellow"
+              ],
+              "why": {
+                "green": "C5",
+                "yellow": "C5yellow"
+              },
+              "sources": [
+                "royi_2026_10_16"
+              ]
+            },
+            {
+              "id": "C1-danger",
+              "rule": "C1",
+              "screen": true,
+              "when": {
+                "answer": "dangerSigns",
+                "in": [
+                  "yes"
+                ]
+              },
+              "outcome": "red",
+              "why": "chestDangerSigns",
+              "sources": [
+                "jacc",
+                "daniels_red_chest"
+              ]
+            },
+            {
+              "id": "C1-spreads",
+              "rule": "C1",
+              "screen": true,
+              "when": {
+                "answer": "spreads",
+                "in": [
+                  "yes"
+                ]
+              },
+              "outcome": "red",
+              "why": "chestSpreads",
+              "sources": [
+                "jacc",
+                "daniels_red_chest"
+              ]
+            },
+            {
+              "id": "C2",
+              "rule": "C2",
+              "screen": true,
+              "when": {
+                "any": [
+                  {
+                    "answer": "dangerSigns",
+                    "in": [
+                      "unsure"
+                    ]
+                  },
+                  {
+                    "answer": "spreads",
+                    "in": [
+                      "unsure"
+                    ]
+                  }
+                ]
+              },
+              "outcome": "red",
+              "why": "chestUnsure",
+              "sources": [
+                "jawad_dyspnea"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "in_ed",
+          "appliesWhen": {
+            "all": [
+              {
+                "context": "lane",
+                "in": [
+                  "ed"
+                ]
+              },
+              {
+                "context": "setting",
+                "in": [
+                  "in_ed"
+                ]
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "C21",
+              "rule": "C21",
+              "when": {
+                "all": [
+                  {
+                    "answer": "inEdCompare",
+                    "in": [
+                      "same"
+                    ]
+                  },
+                  {
+                    "any": [
+                      {
+                        "answer": "now",
+                        "in": [
+                          "no"
+                        ]
+                      },
+                      {
+                        "answer": "pressureType",
+                        "in": [
+                          "no"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "outcome": "green",
+              "allowedOutcomes": [
+                "green",
+                "yellow"
+              ],
+              "why": {
+                "green": "C21",
+                "yellow": "C22"
+              },
+              "sources": [
+                "royi_2026_10_16"
+              ]
+            },
+            {
+              "id": "C22",
+              "rule": "C22",
+              "when": {
+                "any": [
+                  {
+                    "answer": "inEdCompare",
+                    "in": [
+                      "new_or_worse"
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "answer": "now",
+                        "in": [
+                          "yes"
+                        ]
+                      },
+                      {
+                        "answer": "pressureType",
+                        "in": [
+                          "yes"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "outcome": "yellow",
+              "allowedOutcomes": [
+                "yellow",
+                "red"
+              ],
+              "why": {
+                "yellow": "C22",
+                "red": "C22"
+              },
+              "sources": [
+                "daniels_new_or_worse"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ed_low_risk",
+          "appliesWhen": {
+            "all": [
+              {
+                "context": "lane",
+                "in": [
+                  "ed"
+                ]
+              },
+              {
+                "context": "setting",
+                "in": [
+                  "at_home"
+                ]
+              },
+              {
+                "feature": "lowRiskCohort"
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "C6",
+              "rule": "C6",
+              "when": {
+                "all": [
+                  {
+                    "answer": "pressureType",
+                    "in": [
+                      "yes"
+                    ]
+                  },
+                  {
+                    "any": [
+                      {
+                        "answer": "now",
+                        "in": [
+                          "yes",
+                          "unsure"
+                        ]
+                      },
+                      {
+                        "minutes": "minutes",
+                        "gt": "yellowMaxMinutes"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "outcome": "red",
+              "why": "C6",
+              "sources": [
+                "brock_chest",
+                "jacc"
+              ]
+            },
+            {
+              "id": "C7",
+              "rule": "C7",
+              "when": {
+                "all": [
+                  {
+                    "answer": "sameAsEd",
+                    "in": [
+                      "same"
+                    ]
+                  },
+                  {
+                    "answer": "comparedToDischarge",
+                    "in": [
+                      "worse"
+                    ]
+                  }
+                ]
+              },
+              "outcome": "red",
+              "why": "C7",
+              "sources": [
+                "brock_chest"
+              ]
+            },
+            {
+              "id": "C8",
+              "rule": "C8",
+              "when": {
+                "all": [
+                  {
+                    "answer": "sameAsEd",
+                    "in": [
+                      "same"
+                    ]
+                  },
+                  {
+                    "answer": "now",
+                    "in": [
+                      "no"
+                    ]
+                  },
+                  {
+                    "answer": "comparedToDischarge",
+                    "in": [
+                      "same",
+                      "milder"
+                    ]
+                  },
+                  {
+                    "answer": "pressureType",
+                    "in": [
+                      "no"
+                    ]
+                  },
+                  {
+                    "answer": "exertional",
+                    "in": [
+                      "no"
+                    ]
+                  }
+                ]
+              },
+              "outcome": "yellow",
+              "allowedOutcomes": [
+                "yellow",
+                "green",
+                "red"
+              ],
+              "proposedOutcome": "green",
+              "greenOnlyWhen": {
+                "not": {
+                  "feature": "papersBlockChestGreen"
+                }
+              },
+              "why": {
+                "yellow": "C8C9yellow",
+                "green": "C8C9green",
+                "red": "C8C9red"
+              },
+              "decision": "D1",
+              "sources": [
+                "royi_2026_10_16",
+                "brock_chest",
+                "brock_calibration"
+              ]
+            },
+            {
+              "id": "C9",
+              "rule": "C9",
+              "when": {
+                "all": [
+                  {
+                    "answer": "sameAsEd",
+                    "in": [
+                      "same"
+                    ]
+                  },
+                  {
+                    "answer": "now",
+                    "in": [
+                      "yes"
+                    ]
+                  },
+                  {
+                    "answer": "comparedToDischarge",
+                    "in": [
+                      "same",
+                      "milder"
+                    ]
+                  },
+                  {
+                    "answer": "pressureType",
+                    "in": [
+                      "no"
+                    ]
+                  },
+                  {
+                    "answer": "exertional",
+                    "in": [
+                      "no"
+                    ]
+                  }
+                ]
+              },
+              "outcome": "yellow",
+              "allowedOutcomes": [
+                "yellow",
+                "green",
+                "red"
+              ],
+              "proposedOutcome": "green",
+              "greenOnlyWhen": {
+                "not": {
+                  "feature": "papersBlockChestGreen"
+                }
+              },
+              "why": {
+                "yellow": "C8C9yellow",
+                "green": "C8C9green",
+                "red": "C8C9red"
+              },
+              "decision": "D1",
+              "sources": [
+                "royi_2026_10_16",
+                "brock_chest",
+                "brock_calibration"
+              ]
+            },
+            {
+              "id": "C10",
+              "rule": "C10",
+              "when": {
+                "all": [
+                  {
+                    "answer": "sameAsEd",
+                    "in": [
+                      "same"
+                    ]
+                  },
+                  {
+                    "answer": "exertional",
+                    "in": [
+                      "yes"
+                    ]
+                  },
+                  {
+                    "answer": "easesWithRest",
+                    "in": [
+                      "yes"
+                    ]
+                  },
+                  {
+                    "minutes": "minutes",
+                    "lte": "yellowMaxMinutes"
+                  }
+                ]
+              },
+              "outcome": "yellow",
+              "why": "C10",
+              "sources": [
+                "brock_chest",
+                "ed_module_items",
+                "daniels_yellow_chest"
+              ]
+            },
+            {
+              "id": "C11-exertional",
+              "rule": "C11",
+              "when": {
+                "all": [
+                  {
+                    "answer": "sameAsEd",
+                    "in": [
+                      "different"
+                    ]
+                  },
+                  {
+                    "answer": "now",
+                    "in": [
+                      "no"
+                    ]
+                  },
+                  {
+                    "minutes": "minutes",
+                    "lte": "yellowMaxMinutes"
+                  },
+                  {
+                    "answer": "exertional",
+                    "in": [
+                      "yes"
+                    ]
+                  },
+                  {
+                    "answer": "easesWithRest",
+                    "in": [
+                      "yes"
+                    ]
+                  }
+                ]
+              },
+              "outcome": "yellow",
+              "why": "C11",
+              "sources": [
+                "ed_module_items",
+                "daniels_yellow_chest"
+              ]
+            },
+            {
+              "id": "C11-at-rest",
+              "rule": "C11",
+              "when": {
+                "all": [
+                  {
+                    "answer": "sameAsEd",
+                    "in": [
+                      "different"
+                    ]
+                  },
+                  {
+                    "answer": "now",
+                    "in": [
+                      "no"
+                    ]
+                  },
+                  {
+                    "minutes": "minutes",
+                    "lte": "yellowMaxMinutes"
+                  },
+                  {
+                    "answer": "pressureType",
+                    "in": [
+                      "no"
+                    ]
+                  }
+                ]
+              },
+              "outcome": "yellow",
+              "allowedOutcomes": [
+                "yellow",
+                "red"
+              ],
+              "why": {
+                "yellow": "C11",
+                "red": "C12"
+              },
+              "decision": "D2",
+              "sources": [
+                "ed_module_items"
+              ]
+            },
+            {
+              "id": "C12-new",
+              "rule": "C12",
+              "when": {
+                "all": [
+                  {
+                    "answer": "sameAsEd",
+                    "in": [
+                      "different"
+                    ]
+                  },
+                  {
+                    "any": [
+                      {
+                        "answer": "now",
+                        "in": [
+                          "yes",
+                          "unsure"
+                        ]
+                      },
+                      {
+                        "minutes": "minutes",
+                        "gt": "yellowMaxMinutes"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "outcome": "red",
+              "why": "C12",
+              "sources": [
+                "brock_chest",
+                "ed_module_items"
+              ]
+            },
+            {
+              "id": "C12-exertion-not-eased",
+              "rule": "C12",
+              "when": {
+                "all": [
+                  {
+                    "answer": "exertional",
+                    "in": [
+                      "yes"
+                    ]
+                  },
+                  {
+                    "answer": "easesWithRest",
+                    "in": [
+                      "no"
+                    ]
+                  },
+                  {
+                    "any": [
+                      {
+                        "answer": "now",
+                        "in": [
+                          "yes",
+                          "unsure"
+                        ]
+                      },
+                      {
+                        "minutes": "minutes",
+                        "gt": "yellowMaxMinutes"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "outcome": "red",
+              "why": "chestResolved",
+              "sources": [
+                "brock_chest",
+                "daniels_red_chest"
+              ]
+            },
+            {
+              "id": "C13",
+              "rule": "C13",
+              "when": {
+                "any": [
+                  {
+                    "answer": "sameAsEd",
+                    "in": [
+                      "unsure"
+                    ]
+                  },
+                  {
+                    "answer": "comparedToDischarge",
+                    "in": [
+                      "unsure"
+                    ]
+                  },
+                  {
+                    "answer": "pressureType",
+                    "in": [
+                      "unsure"
+                    ]
+                  },
+                  {
+                    "answer": "now",
+                    "in": [
+                      "unsure"
+                    ]
+                  }
+                ]
+              },
+              "outcome": "yellow",
+              "allowedOutcomes": [
+                "yellow",
+                "red"
+              ],
+              "why": {
+                "yellow": "C13",
+                "red": "chestUnsure"
+              },
+              "decision": "D6",
+              "sources": [
+                "jawad_dyspnea"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ed_other",
+          "appliesWhen": {
+            "all": [
+              {
+                "context": "lane",
+                "in": [
+                  "ed"
+                ]
+              },
+              {
+                "context": "setting",
+                "in": [
+                  "at_home"
+                ]
+              },
+              {
+                "not": {
+                  "feature": "lowRiskCohort"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "C14-now",
+              "rule": "C14",
+              "when": {
+                "answer": "now",
+                "in": [
+                  "yes",
+                  "unsure"
+                ]
+              },
+              "outcome": "red",
+              "why": "chestCurrent",
+              "sources": [
+                "brock_chest"
+              ]
+            },
+            {
+              "id": "C14-yellow",
+              "rule": "C14",
+              "when": {
+                "all": [
+                  {
+                    "answer": "now",
+                    "in": [
+                      "no"
+                    ]
+                  },
+                  {
+                    "answer": "dangerSigns",
+                    "in": [
+                      "no"
+                    ]
+                  },
+                  {
+                    "answer": "spreads",
+                    "in": [
+                      "no"
+                    ]
+                  },
+                  {
+                    "answer": "exertional",
+                    "in": [
+                      "yes"
+                    ]
+                  },
+                  {
+                    "answer": "easesWithRest",
+                    "in": [
+                      "yes"
+                    ]
+                  },
+                  {
+                    "minutes": "minutes",
+                    "lte": "yellowMaxMinutes"
+                  },
+                  {
+                    "not": {
+                      "feature": "qualityBlocksYellow"
+                    }
+                  }
+                ]
+              },
+              "outcome": "yellow",
+              "why": "C14yellow",
+              "sources": [
+                "daniels_yellow_chest"
+              ]
+            },
+            {
+              "id": "C14-resolved",
+              "rule": "C14",
+              "when": {
+                "answer": "now",
+                "in": [
+                  "no"
+                ]
+              },
+              "outcome": "red",
+              "why": "chestResolved",
+              "sources": [
+                "daniels_red_chest"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "non_ed",
+          "appliesWhen": {
+            "context": "lane",
+            "in": [
+              "non_ed"
+            ]
+          },
+          "rows": [
+            {
+              "id": "C15",
+              "rule": "C15",
+              "when": {
+                "answer": "comparedToBaseline",
+                "in": [
+                  "new",
+                  "worse",
+                  "unsure"
+                ]
+              },
+              "outcome": "red",
+              "why": "C15",
+              "decision": "D5",
+              "sources": [
+                "daniels_new_or_worse",
+                "daniels_red_chest"
+              ]
+            },
+            {
+              "id": "C16",
+              "rule": "C16",
+              "when": {
+                "all": [
+                  {
+                    "answer": "comparedToBaseline",
+                    "in": [
+                      "same"
+                    ]
+                  },
+                  {
+                    "answer": "now",
+                    "in": [
+                      "yes",
+                      "unsure"
+                    ]
+                  },
+                  {
+                    "any": [
+                      {
+                        "all": [
+                          {
+                            "answer": "exertional",
+                            "in": [
+                              "no"
+                            ]
+                          },
+                          {
+                            "minutes": "minutes",
+                            "gt": "hfRestMinutes"
+                          }
+                        ]
+                      },
+                      {
+                        "answer": "easesWithRest",
+                        "in": [
+                          "no",
+                          "unsure"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "outcome": "red",
+              "why": "C16",
+              "sources": [
+                "daniels_red_chest"
+              ]
+            },
+            {
+              "id": "C17",
+              "rule": "C17",
+              "when": {
+                "all": [
+                  {
+                    "answer": "comparedToBaseline",
+                    "in": [
+                      "same"
+                    ]
+                  },
+                  {
+                    "answer": "now",
+                    "in": [
+                      "yes",
+                      "unsure"
+                    ]
+                  },
+                  {
+                    "answer": "easesWithRest",
+                    "in": [
+                      "yes"
+                    ]
+                  },
+                  {
+                    "minutes": "minutes",
+                    "lte": "hfRestMinutes"
+                  }
+                ]
+              },
+              "outcome": "yellow",
+              "why": "C17",
+              "sources": [
+                "daniels_yellow_chest"
+              ]
+            },
+            {
+              "id": "C18",
+              "rule": "C18",
+              "when": {
+                "all": [
+                  {
+                    "answer": "comparedToBaseline",
+                    "in": [
+                      "same"
+                    ]
+                  },
+                  {
+                    "answer": "now",
+                    "in": [
+                      "no"
+                    ]
+                  },
+                  {
+                    "answer": "exertional",
+                    "in": [
+                      "yes"
+                    ]
+                  },
+                  {
+                    "answer": "easesWithRest",
+                    "in": [
+                      "yes"
+                    ]
+                  },
+                  {
+                    "minutes": "minutes",
+                    "lte": "hfResolvedMaxMinutes"
+                  }
+                ]
+              },
+              "outcome": "yellow",
+              "why": "C18",
+              "sources": [
+                "daniels_yellow_chest",
+                "card_s18"
+              ]
+            },
+            {
+              "id": "C19",
+              "rule": "C19",
+              "when": {
+                "all": [
+                  {
+                    "answer": "comparedToBaseline",
+                    "in": [
+                      "same"
+                    ]
+                  },
+                  {
+                    "answer": "now",
+                    "in": [
+                      "no"
+                    ]
+                  },
+                  {
+                    "any": [
+                      {
+                        "answer": "exertional",
+                        "in": [
+                          "no",
+                          "unsure"
+                        ]
+                      },
+                      {
+                        "minutes": "minutes",
+                        "gt": "hfResolvedMaxMinutes"
+                      },
+                      {
+                        "answer": "easesWithRest",
+                        "in": [
+                          "no",
+                          "unsure"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "outcome": "red",
+              "why": "chestResolved",
+              "decision": "D11",
+              "sources": [
+                "daniels_red_chest"
+              ]
+            }
+          ]
+        }
+      ],
+      "identityRefusedContext": {
+        "lane": "ed",
+        "features": {
+          "lowRiskCohort": false
+        }
+      },
+      "budget": {
+        "voice": 11,
+        "web": 11,
+        "sms": 7
+      },
+      "onBudget": {
+        "voice": {
+          "rule": "C25",
+          "outcome": "red",
+          "why": "chestNotFinished"
+        },
+        "web": {
+          "rule": "C25",
+          "outcome": "red",
+          "why": "chestNotFinished"
+        },
+        "sms": {
+          "rule": "C26",
+          "outcome": "yellow",
+          "outcomeWhenScreenNotCleared": "red",
+          "why": "C26"
+        }
+      },
+      "onUnresolved": {
+        "level": "emergency",
+        "levelAfterScreen": "emergency",
+        "firstAnswerMinutes": 5,
+        "smsAnswerMinutes": 10
+      },
+      "promptTypes": {
+        "ed": {
+          "red": "ed-red-flag",
+          "yellow": "ed-red-flag"
+        },
+        "non_ed": {
+          "red": "chest-pain-syncope",
+          "yellow": "chest-pain-syncope"
+        }
+      },
+      "safetyLine": {
+        "voice": "@chest:yellowSafetyLine",
+        "sms": {
+          "en": "If it comes back and does not go away within a few minutes of rest, or comes with trouble breathing, sweating, or feeling faint, call 911.",
+          "es": "Si le vuelve y no se le quita a los pocos minutos de descansar, o le viene con falta de aire, sudor o sensación de desmayo, llame al 911."
+        }
+      },
+      "unresolvedText": {
+        "lead": {
+          "en": "I didn't hear back about your chest pain. If it is getting worse, or comes with trouble breathing, sweating, or feeling faint, call 911 now.",
+          "es": "No supe más de usted sobre su dolor de pecho. Si está empeorando, o le viene con falta de aire, sudor o sensación de desmayo, llame al 911 ahora."
+        },
+        "tail": {
+          "ed": "edOfficeToday",
+          "non_ed": "careTeamLetKnow"
+        }
+      },
+      "contextMentionPatterns": [
+        "\\b(?:hurts?|hurting|pains?|aches?|aching|sore|soreness|pressure|tight|tightness|discomfort|burning|twinges?)\\b",
+        "\\b(?:worse|(?:came|come|coming|is|it'?s) back)\\b"
+      ]
+    },
+    "breathing": {
+      "name": {
+        "en": "breathing",
+        "es": "respiración"
+      },
+      "lanes": [
+        "non_ed"
+      ],
+      "mentionPatterns": [
+        "\\bshort(?:ness)? of breath\\b",
+        "\\bout of breath\\b",
+        "\\bbreathless\\w*\\b",
+        "\\bwinded\\b",
+        "\\b(?:trouble|difficulty|hard time|problems?) breathing\\b",
+        "\\b(?:hard|harder|difficult) to breathe\\b",
+        "\\bbreathing (?:is|has been|got|gets|feels) (?:worse|bad|hard|harder|heavy|off|funny)\\b",
+        "\\bcan'?t (?:get|take) a (?:full|deep) breath\\b",
+        "\\bsob\\b"
+      ],
+      "mentionExclusions": [],
+      "floor": [
+        {
+          "id": "struggling",
+          "patterns": [
+            "\\bcan'?t (?:catch my )?breath(?:e)?\\b",
+            "\\bcannot breathe\\b",
+            "\\bstruggling to breathe\\b",
+            "\\bgasping\\b",
+            "\\bcan (?:only|barely) (?:say|get out) a (?:few )?words?\\b",
+            "\\bcan'?t (?:finish|say) a (?:full )?sentence\\b",
+            "\\bfighting for (?:air|breath)\\b",
+            "\\b(?:severe|terrible)\\s+(?:shortness of breath|breathing trouble)\\b"
+          ],
+          "why": "B1",
+          "sources": [
+            "step0",
+            "jawad_dyspnea"
+          ],
+          "standalone": true
+        },
+        {
+          "id": "blue",
+          "patterns": [
+            "\\b(?:blue|gray|grey)\\s+(?:lips?|face|fingers?|fingertips?|nails?)\\b",
+            "\\b(?:lips?|face|fingers?|fingertips?|nails?)\\s+(?:are\\s+|is\\s+)?(?:turning\\s+|turned\\s+|going\\s+|getting\\s+|looks?\\s+|looking\\s+)?(?:blue|gray|grey)\\b"
+          ],
+          "why": "B1",
+          "sources": [
+            "step0",
+            "jawad_dyspnea"
+          ],
+          "standalone": true
+        },
+        {
+          "id": "confusion",
+          "patterns": [
+            "\\b(?:i'?m|i am|feel|feeling) (?:really )?(?:confused|drowsy|out of it)\\b",
+            "\\bpassing out\\b",
+            "\\bpassed out\\b"
+          ],
+          "why": "B1",
+          "sources": [
+            "step0",
+            "jawad_dyspnea"
+          ],
+          "standalone": false
+        },
+        {
+          "id": "throat",
+          "patterns": [
+            "\\b(?:throat|tongue|lips?|face)\\s+(?:is\\s+)?(?:swelling|swollen|closing|tightening)\\b",
+            "\\bchoking\\b",
+            "\\bstuck in my throat\\b"
+          ],
+          "why": "B1",
+          "sources": [
+            "step0",
+            "jawad_dyspnea"
+          ],
+          "standalone": true
+        },
+        {
+          "id": "sudden_with_leg_or_surgery",
+          "patterns": [
+            "\\bsudden\\w*\\b[^.!?;]*\\b(?:leg|calf)\\b[^.!?;]*\\b(?:swell\\w*|swollen)\\b",
+            "\\bsudden\\w*\\b[^.!?;]*\\b(?:surgery|operation)\\b"
+          ],
+          "why": "B1",
+          "sources": [
+            "jawad_dyspnea"
+          ],
+          "standalone": false
+        }
+      ],
+      "screenVars": [
+        "step0"
+      ],
+      "defaultOutcome": "yellow",
+      "defaultWhy": "unsure",
+      "features": {
+        "floorSign": {
+          "source": "caller"
+        },
+        "otherFamilyRed": {
+          "source": "caller"
+        },
+        "chestMentioned": {
+          "source": "caller"
+        },
+        "highRisk": {
+          "source": "caller"
+        },
+        "saysSerious": {
+          "source": "words",
+          "patterns": [
+            "\\b(?:feels?|felt|seems?) (?:really |very )?(?:serious|scary|bad|wrong)\\b",
+            "\\bi'?m (?:really |very )?(?:scared|frightened|terrified)\\b",
+            "\\bthis is serious\\b"
+          ]
+        }
+      },
+      "prefill": {},
+      "vars": {
+        "step0": {
+          "values": [
+            "no",
+            "unsure",
+            "yes"
+          ],
+          "countsOnlyIfAsked": [
+            "no"
+          ]
+        },
+        "onset": {
+          "values": [
+            "gradual",
+            "unsure",
+            "sudden"
+          ],
+          "severity": [
+            "gradual",
+            "sudden"
+          ]
+        },
+        "restVsExertion": {
+          "values": [
+            "exertion",
+            "unsure",
+            "rest"
+          ],
+          "severity": [
+            "exertion",
+            "rest"
+          ]
+        },
+        "comparedToUsual": {
+          "values": [
+            "same",
+            "unsure",
+            "new_or_worse"
+          ],
+          "severity": [
+            "same",
+            "new_or_worse"
+          ]
+        },
+        "associated": {
+          "values": [
+            "no",
+            "unsure",
+            "other",
+            "chest"
+          ],
+          "severity": [
+            "no",
+            "other",
+            "chest"
+          ],
+          "countsOnlyIfAsked": [
+            "no"
+          ]
+        },
+        "knownTrigger": {
+          "values": [
+            "yes",
+            "unsure",
+            "no"
+          ]
+        }
+      },
+      "answerLexicon": {
+        "onset": {
+          "sudden": [
+            "\\bsudden\\w*\\b",
+            "\\ball of a sudden\\b",
+            "\\bjust now\\b",
+            "\\bout of nowhere\\b",
+            "\\bquick\\w*\\b"
+          ],
+          "gradual": [
+            "\\bgradual\\w*\\b",
+            "\\bslow\\w*\\b",
+            "\\bover (?:a few |several |the last )?(?:days|hours|weeks)\\b",
+            "\\bbeen building\\b",
+            "\\blittle by little\\b"
+          ]
+        },
+        "restVsExertion": {
+          "rest": [
+            "\\bsitting\\b",
+            "\\bat rest\\b",
+            "\\bresting\\b",
+            "\\blying\\b",
+            "\\bsitting still\\b",
+            "\\ball the time\\b",
+            "\\beven when i'?m still\\b",
+            "\\bright now\\b"
+          ],
+          "exertion": [
+            "\\bonly when i (?:move|walk)\\b",
+            "\\bwhen i move\\b",
+            "\\bmoving around\\b",
+            "\\bwalking\\b",
+            "\\bstairs\\b",
+            "\\bactivity\\b",
+            "\\bexert\\w*\\b",
+            "\\bonly when\\b"
+          ]
+        },
+        "comparedToUsual": {
+          "same": [
+            "\\bsame\\b",
+            "\\busual\\b",
+            "\\bnormal for me\\b",
+            "\\blike always\\b",
+            "\\bnothing new\\b"
+          ],
+          "new_or_worse": [
+            "\\bnew\\b",
+            "\\bworse\\b",
+            "\\bdifferent\\b",
+            "\\bmore than usual\\b"
+          ]
+        },
+        "associated": {
+          "chest": [
+            "\\bchest\\b"
+          ],
+          "other": [
+            "\\bfever\\b",
+            "\\bcough\\w*\\b",
+            "\\bphlegm\\b",
+            "\\bmucus\\b",
+            "\\bleg\\b",
+            "\\bcalf\\b",
+            "\\bwheez\\w*\\b",
+            "\\binhaler\\b",
+            "\\blying (?:down|flat)\\b",
+            "\\blie (?:down|flat)\\b",
+            "\\bpillows?\\b"
+          ]
+        }
+      },
+      "questions": {
+        "step0": {
+          "fills": [
+            "step0"
+          ],
+          "screen": true,
+          "text": {
+            "en": "Are you struggling to breathe right now, or is it hard to say a full sentence?",
+            "es": "¿Le está costando respirar ahora mismo, o le cuesta decir una frase completa?"
+          }
+        },
+        "step0Text": {
+          "fills": [
+            "step0"
+          ],
+          "screen": true,
+          "channels": [
+            "sms"
+          ],
+          "firstText": true,
+          "text": {
+            "en": "I'm sorry you're dealing with that. Are you struggling to breathe right now, or is it hard to say a full sentence? If yes, please call 911 now.",
+            "es": "Siento que esté pasando por eso. ¿Le está costando respirar ahora mismo, o le cuesta decir una frase completa? Si es así, llame al 911 ahora."
+          }
+        },
+        "onset": {
+          "fills": [
+            "onset"
+          ],
+          "text": {
+            "en": "When did this start: suddenly, just now, or gradually over hours or days?",
+            "es": "¿Cuándo empezó: de repente, ahora mismo, o poco a poco durante horas o días?"
+          }
+        },
+        "restVsExertion": {
+          "fills": [
+            "restVsExertion"
+          ],
+          "text": {
+            "en": "Are you short of breath right now while sitting still, or only when you move around?",
+            "es": "¿Le falta el aire ahora mismo estando quieto, o solo cuando se mueve?"
+          }
+        },
+        "comparedToUsual": {
+          "fills": [
+            "comparedToUsual"
+          ],
+          "text": {
+            "en": "Is this the same as your usual breathing, or is it new or worse?",
+            "es": "¿Es igual a como respira normalmente, o es nuevo o peor?"
+          }
+        },
+        "associated": {
+          "fills": [
+            "associated"
+          ],
+          "bareYesNeedsWhich": true,
+          "text": {
+            "en": "Along with the breathing, do you have chest pain or tightness, a fever or a cough with phlegm, one leg swollen or painful, wheezing your rescue inhaler isn't helping, or trouble lying flat?",
+            "es": "Además de la respiración, ¿tiene dolor u opresión en el pecho, fiebre o tos con flema, una pierna hinchada o adolorida, silbido en el pecho que no se le quita con su inhalador de rescate, o dificultad para acostarse plano?"
+          }
+        },
+        "knownTrigger": {
+          "fills": [
+            "knownTrigger"
+          ],
+          "text": {
+            "en": "Is there something that might explain it, like a recent cold, your asthma, or being less active lately?",
+            "es": "¿Hay algo que pueda explicarlo, como un resfriado reciente, su asma, o haber estado menos activo últimamente?"
+          }
+        }
+      },
+      "smsMerges": [
+        {
+          "replace": [
+            "step0"
+          ],
+          "with": "step0Text"
+        }
+      ],
+      "orders": [
+        {
+          "questions": [
+            "step0",
+            "onset",
+            "restVsExertion",
+            "comparedToUsual",
+            "associated",
+            "knownTrigger"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "id": "non_ed",
+          "appliesWhen": {
+            "context": "lane",
+            "in": [
+              "non_ed"
+            ]
+          },
+          "rows": [
+            {
+              "id": "B1",
+              "rule": "B1",
+              "screen": true,
+              "when": {
+                "any": [
+                  {
+                    "feature": "floorSign"
+                  },
+                  {
+                    "feature": "chestMentioned"
+                  },
+                  {
+                    "feature": "otherFamilyRed"
+                  },
+                  {
+                    "answer": "step0",
+                    "in": [
+                      "yes",
+                      "unsure"
+                    ]
+                  },
+                  {
+                    "answer": "associated",
+                    "in": [
+                      "chest"
+                    ]
+                  }
+                ]
+              },
+              "outcome": "red",
+              "why": "B1",
+              "sources": [
+                "step0",
+                "jawad_dyspnea"
+              ]
+            },
+            {
+              "id": "B2",
+              "rule": "B2",
+              "when": {
+                "feature": "saysSerious"
+              },
+              "outcome": "yellow",
+              "why": "B2",
+              "sources": [
+                "jawad_dyspnea"
+              ]
+            },
+            {
+              "id": "B3",
+              "rule": "B3",
+              "when": {
+                "all": [
+                  {
+                    "answer": "comparedToUsual",
+                    "in": [
+                      "same"
+                    ]
+                  },
+                  {
+                    "answer": "associated",
+                    "in": [
+                      "no"
+                    ]
+                  }
+                ]
+              },
+              "outcome": "green",
+              "allowedOutcomes": [
+                "green",
+                "yellow"
+              ],
+              "why": {
+                "green": "B3",
+                "yellow": "unsure"
+              },
+              "decision": "D15",
+              "sources": [
+                "jawad_dyspnea",
+                "daniels_new_or_worse"
+              ]
+            },
+            {
+              "id": "B4",
+              "rule": "B4",
+              "when": {
+                "any": [
+                  {
+                    "answer": "onset",
+                    "in": [
+                      "sudden"
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "answer": "restVsExertion",
+                        "in": [
+                          "rest"
+                        ]
+                      },
+                      {
+                        "answer": "comparedToUsual",
+                        "in": [
+                          "new_or_worse",
+                          "unsure"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "outcome": "yellow",
+              "why": "B4",
+              "decision": "D15",
+              "sources": [
+                "jawad_dyspnea"
+              ]
+            },
+            {
+              "id": "B5",
+              "rule": "B5",
+              "when": {
+                "all": [
+                  {
+                    "answer": "onset",
+                    "in": [
+                      "gradual"
+                    ]
+                  },
+                  {
+                    "answer": "restVsExertion",
+                    "in": [
+                      "exertion"
+                    ]
+                  },
+                  {
+                    "answer": "knownTrigger",
+                    "in": [
+                      "yes"
+                    ]
+                  },
+                  {
+                    "not": {
+                      "feature": "highRisk"
+                    }
+                  },
+                  {
+                    "answer": "associated",
+                    "in": [
+                      "no"
+                    ]
+                  }
+                ]
+              },
+              "outcome": "green",
+              "allowedOutcomes": [
+                "green",
+                "yellow"
+              ],
+              "why": {
+                "green": "B5",
+                "yellow": "B6"
+              },
+              "sources": [
+                "jawad_dyspnea"
+              ]
+            },
+            {
+              "id": "B6",
+              "rule": "B6",
+              "when": {
+                "all": [
+                  {
+                    "answer": "onset",
+                    "in": [
+                      "gradual"
+                    ]
+                  },
+                  {
+                    "answer": "restVsExertion",
+                    "in": [
+                      "exertion"
+                    ]
+                  },
+                  {
+                    "any": [
+                      {
+                        "answer": "knownTrigger",
+                        "in": [
+                          "no",
+                          "unsure"
+                        ]
+                      },
+                      {
+                        "feature": "highRisk"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "outcome": "yellow",
+              "why": "B6",
+              "decision": "D15",
+              "sources": [
+                "jawad_dyspnea",
+                "daniels_new_or_worse"
+              ]
+            }
+          ]
+        }
+      ],
+      "budget": {
+        "voice": 7,
+        "web": 7,
+        "sms": 7
+      },
+      "onBudget": {
+        "voice": {
+          "rule": "B7",
+          "outcome": "yellow",
+          "outcomeWhenScreenNotCleared": "red",
+          "why": "unsure"
+        },
+        "web": {
+          "rule": "B7",
+          "outcome": "yellow",
+          "outcomeWhenScreenNotCleared": "red",
+          "why": "unsure"
+        },
+        "sms": {
+          "rule": "B7",
+          "outcome": "yellow",
+          "outcomeWhenScreenNotCleared": "red",
+          "why": "unsure"
+        }
+      },
+      "onUnresolved": {
+        "level": "emergency",
+        "levelAfterScreen": "urgent",
+        "firstAnswerMinutes": 5,
+        "smsAnswerMinutes": 10
+      },
+      "promptTypes": {
+        "non_ed": {
+          "red": "dyspnea-worsening",
+          "yellow": "dyspnea-worsening"
+        }
+      },
+      "yellowPromptTypeByAnswer": {
+        "associated": {
+          "other": "dyspnea-worsening"
+        }
+      },
+      "safetyLine": {
+        "voice": {
+          "en": "If your breathing gets much worse, or you can't catch your breath or finish a sentence, call 9-1-1.",
+          "es": "Si su respiración empeora mucho, o no puede recuperar el aliento o terminar una frase, llame al 9-1-1."
+        },
+        "sms": {
+          "en": "If your breathing gets much worse, or you can't catch your breath or finish a sentence, call 911.",
+          "es": "Si su respiración empeora mucho, o no puede recuperar el aliento o terminar una frase, llame al 911."
+        }
+      },
+      "unresolvedText": {
+        "lead": {
+          "en": "I didn't hear back about your breathing. If it is getting worse, or you can't catch your breath or finish a sentence, call 911 now.",
+          "es": "No supe más de usted sobre su respiración. Si está empeorando, o no puede recuperar el aliento o terminar una frase, llame al 911 ahora."
+        },
+        "tail": {
+          "non_ed": "careTeamLetKnow"
+        }
+      },
+      "contextMentionPatterns": [
+        "\\b(?:breath|breathe|breathing|winded|air)\\b",
+        "\\b(?:worse|(?:came|come|coming|is|it'?s) back)\\b"
+      ]
+    },
+    "heart_rhythm": {
+      "name": {
+        "en": "heartbeat",
+        "es": "latidos del corazón"
+      },
+      "lanes": [
+        "non_ed"
+      ],
+      "mentionPatterns": [
+        "\\bpalpitations?\\b",
+        "\\bheart(?:'s|\\s+is|\\s+keeps|\\s+has|\\s+was)?(?:\\s+been)?\\s+(?:racing|pounding|fluttering|flutters|skipping|skips|flip-?flopping|jumping|beating (?:really |very |so )?(?:fast|hard|funny|irregular\\w*))\\b",
+        "\\b(?:racing|pounding|fluttering|irregular) (?:heart|heartbeat|heart beat|pulse)\\b",
+        "\\birregular (?:heart ?beat|pulse)\\b",
+        "\\bskipp(?:ed|ing) (?:a )?beats?\\b",
+        "\\bfluttering\\b"
+      ],
+      "mentionExclusions": [],
+      "floor": [
+        {
+          "id": "faint",
+          "patterns": [
+            "\\bfaint(?:ed|ing)\\b",
+            "\\bfeel(?:ing)? faint\\b",
+            "\\b(?:going to|gonna|about to|might) pass out\\b",
+            "\\bpass(?:ed|ing)? out\\b",
+            "\\bblack(?:ed|ing)? out\\b",
+            "\\blight-?headed\\b",
+            "\\bdizzy\\b",
+            "\\bnear(?:ly)? (?:fainted|passed out)\\b"
+          ],
+          "why": "R1",
+          "sources": [
+            "daniels_red_rhythm"
+          ],
+          "standalone": false
+        },
+        {
+          "id": "confusion",
+          "patterns": [
+            "\\b(?:i'?m|i am|feel|feeling) (?:really )?confused\\b"
+          ],
+          "why": "R1",
+          "sources": [
+            "daniels_red_rhythm",
+            "step0"
+          ],
+          "standalone": false
+        }
+      ],
+      "screenVars": [
+        "dangerScreen"
+      ],
+      "defaultOutcome": "yellow",
+      "defaultWhy": "unsure",
+      "features": {
+        "floorSign": {
+          "source": "caller"
+        },
+        "otherFamilyRed": {
+          "source": "caller"
+        },
+        "chestMentioned": {
+          "source": "caller"
+        },
+        "breathingMentioned": {
+          "source": "caller"
+        }
+      },
+      "prefill": {},
+      "vars": {
+        "dangerScreen": {
+          "values": [
+            "no",
+            "unsure",
+            "yes"
+          ],
+          "countsOnlyIfAsked": [
+            "no"
+          ]
+        },
+        "newOrMore": {
+          "values": [
+            "no",
+            "unsure",
+            "yes"
+          ],
+          "countsOnlyIfAsked": [
+            "no"
+          ]
+        }
+      },
+      "answerLexicon": {
+        "newOrMore": {
+          "yes": [
+            "\\bnew\\b",
+            "\\bmore often\\b",
+            "\\bstronger\\b",
+            "\\bworse\\b",
+            "\\bmore than usual\\b"
+          ],
+          "no": [
+            "\\bsame\\b",
+            "\\busual\\b",
+            "\\blike always\\b",
+            "\\bnothing new\\b",
+            "\\bnormal for me\\b"
+          ]
+        }
+      },
+      "questions": {
+        "dangerScreen": {
+          "fills": [
+            "dangerScreen"
+          ],
+          "screen": true,
+          "text": {
+            "en": "When it happens, do you feel faint or dizzy, have chest pain, or get short of breath?",
+            "es": "Cuando le pasa, ¿se siente a punto de desmayarse o mareado, tiene dolor de pecho, o le falta el aire?"
+          }
+        },
+        "dangerScreenText": {
+          "fills": [
+            "dangerScreen"
+          ],
+          "screen": true,
+          "channels": [
+            "sms"
+          ],
+          "firstText": true,
+          "text": {
+            "en": "I'm sorry you're dealing with that. When it happens, do you feel faint or dizzy, have chest pain, or get short of breath? If that is happening right now, please call 911.",
+            "es": "Siento que esté pasando por eso. Cuando le pasa, ¿se siente a punto de desmayarse o mareado, tiene dolor de pecho, o le falta el aire? Si eso le está pasando ahora mismo, por favor llame al 911."
+          }
+        },
+        "newOrMore": {
+          "fills": [
+            "newOrMore"
+          ],
+          "text": {
+            "en": "Is this new for you, or happening more often or more strongly than usual?",
+            "es": "¿Es algo nuevo para usted, o le está pasando más seguido o con más fuerza que de costumbre?"
+          }
+        }
+      },
+      "smsMerges": [
+        {
+          "replace": [
+            "dangerScreen"
+          ],
+          "with": "dangerScreenText"
+        }
+      ],
+      "orders": [
+        {
+          "questions": [
+            "dangerScreen",
+            "newOrMore"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "id": "non_ed",
+          "appliesWhen": {
+            "context": "lane",
+            "in": [
+              "non_ed"
+            ]
+          },
+          "rows": [
+            {
+              "id": "R1",
+              "rule": "R1",
+              "screen": true,
+              "when": {
+                "any": [
+                  {
+                    "feature": "floorSign"
+                  },
+                  {
+                    "feature": "chestMentioned"
+                  },
+                  {
+                    "feature": "breathingMentioned"
+                  },
+                  {
+                    "feature": "otherFamilyRed"
+                  },
+                  {
+                    "answer": "dangerScreen",
+                    "in": [
+                      "yes",
+                      "unsure"
+                    ]
+                  }
+                ]
+              },
+              "outcome": "red",
+              "why": "R1",
+              "sources": [
+                "daniels_red_rhythm"
+              ]
+            },
+            {
+              "id": "R2",
+              "rule": "R2",
+              "when": {
+                "answer": "newOrMore",
+                "in": [
+                  "yes"
+                ]
+              },
+              "outcome": "yellow",
+              "why": "R2",
+              "sources": [
+                "daniels_yellow_palpitations"
+              ]
+            },
+            {
+              "id": "R3",
+              "rule": "R3",
+              "when": {
+                "answer": "newOrMore",
+                "in": [
+                  "no"
+                ]
+              },
+              "outcome": "green",
+              "allowedOutcomes": [
+                "green",
+                "yellow"
+              ],
+              "why": {
+                "green": "R3",
+                "yellow": "unsure"
+              },
+              "decision": "D7",
+              "sources": [
+                "daniels_new_or_worse"
+              ]
+            }
+          ]
+        }
+      ],
+      "budget": {
+        "voice": 4,
+        "web": 4,
+        "sms": 4
+      },
+      "onBudget": {
+        "voice": {
+          "rule": "R4",
+          "outcome": "yellow",
+          "outcomeWhenScreenNotCleared": "red",
+          "why": "unsure"
+        },
+        "web": {
+          "rule": "R4",
+          "outcome": "yellow",
+          "outcomeWhenScreenNotCleared": "red",
+          "why": "unsure"
+        },
+        "sms": {
+          "rule": "R4",
+          "outcome": "yellow",
+          "outcomeWhenScreenNotCleared": "red",
+          "why": "unsure"
+        }
+      },
+      "onUnresolved": {
+        "level": "emergency",
+        "levelAfterScreen": "urgent",
+        "firstAnswerMinutes": 5,
+        "smsAnswerMinutes": 10
+      },
+      "promptTypes": {
+        "non_ed": {
+          "red": "chest-pain-syncope",
+          "yellow": "chest-pain-syncope"
+        }
+      },
+      "safetyLine": {
+        "voice": {
+          "en": "If it comes with fainting, chest pain, or trouble breathing, call 9-1-1.",
+          "es": "Si le viene con desmayo, dolor de pecho, o dificultad para respirar, llame al 9-1-1."
+        },
+        "sms": {
+          "en": "If it comes with fainting, chest pain, or trouble breathing, call 911.",
+          "es": "Si le viene con desmayo, dolor de pecho, o dificultad para respirar, llame al 911."
+        }
+      },
+      "unresolvedText": {
+        "lead": {
+          "en": "I didn't hear back about your heartbeat. If it comes with fainting, chest pain, or trouble breathing, call 911 now.",
+          "es": "No supe más de usted sobre sus latidos. Si le vienen con desmayo, dolor de pecho, o dificultad para respirar, llame al 911 ahora."
+        },
+        "tail": {
+          "non_ed": "careTeamLetKnow"
+        }
+      },
+      "contextMentionPatterns": [
+        "\\b(?:heart|heartbeat|pulse|racing|pounding|fluttering|flutters|skipping|palpitations?)\\b",
+        "\\b(?:worse|(?:came|come|coming|is|it'?s) back)\\b"
+      ]
+    }
+  },
+  "riskContext": {
+    "ageOver": 65,
+    "historyPatterns": [
+      "\\b(?:mi|myocardial infarction|heart attack)\\b",
+      "\\b(?:pe|pulmonary embol\\w*|blood clots?|dvt|deep vein thrombosis)\\b",
+      "\\bcopd\\b",
+      "\\bemphysema\\b",
+      "\\b(?:interstitial|advanced) lung disease\\b",
+      "\\bpulmonary fibrosis\\b",
+      "\\boxygen\\b",
+      "\\b(?:advanced|severe|end-?stage|stage d|class (?:iii|iv|3|4)) heart failure\\b",
+      "\\bhfref\\b"
+    ],
+    "recentPatterns": [
+      "\\bsurgery\\b",
+      "\\boperation\\b",
+      "\\bhospitali[sz]\\w*\\b",
+      "\\badmitted\\b",
+      "\\bbed ?rest\\b",
+      "\\bimmobil\\w*\\b"
+    ]
+  },
+  "chestFloorWhyEs": {
+    "breathing": "El dolor de pecho con dificultad para respirar puede ser señal de un problema del corazón o de los pulmones, y eso necesita atención de emergencia de inmediato.",
+    "sweating": "El dolor de pecho con sudor puede ser señal de un problema del corazón, y eso necesita atención de emergencia de inmediato.",
+    "faint": "El dolor de pecho con sensación de desmayo o mareo necesita atención de emergencia de inmediato.",
+    "spreads": "El dolor de pecho que se corre al brazo, el hombro, el cuello, la mandíbula o la espalda puede ser señal de un problema del corazón, y eso necesita atención de emergencia de inmediato.",
+    "severe": "El dolor de pecho fuerte o aplastante necesita atención de emergencia de inmediato.",
+    "tearing": "Un dolor de pecho repentino que se siente como si algo se rasgara necesita atención de emergencia de inmediato.",
+    "racing_heart": "El dolor de pecho con latidos acelerados o irregulares necesita atención de emergencia de inmediato.",
+    "doom": "Cuando el dolor de pecho viene con la sensación de que algo anda muy mal, necesita atención de emergencia de inmediato.",
+    "nausea": "El dolor de pecho con náuseas o vómitos puede ser señal de un problema del corazón, y eso necesita atención de emergencia de inmediato."
+  }
+}

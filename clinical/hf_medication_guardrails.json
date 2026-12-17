@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "note": "Clinician-authored HF medication guardrails (CTP #3 Block 3.1). Dr. Jawad writes the rows; a row is INVISIBLE to the patient-facing prompt until reviewed_by is set. The three rows below are ENGINEERING EXAMPLES with reviewed_by: null — they show the shape and are not clinically signed. See clinical/README.md.",
+  "rows": [
+    {
+      "generic": "furosemide",
+      "brands": ["Lasix"],
+      "rxnorm_cui": null,
+      "class": "loop_diuretic",
+      "plain_name": "water pill",
+      "plain_purpose": "It helps your body get rid of extra fluid, so your heart does not have to work as hard.",
+      "class_phrase": "your water pill, the one that clears extra fluid",
+      "missed_dose": {
+        "one_day": "moderate",
+        "several_days": "high",
+        "watch_for": [
+          "weight up 2-3 pounds in a day or 5 in a week",
+          "new or worse swelling in the legs, ankles, or belly",
+          "more short of breath, especially lying flat",
+          "needing more pillows to sleep"
+        ],
+        "probes": [
+          "When did you last take the water pill?",
+          "Has your weight gone up since then?"
+        ]
+      },
+      "escalation_hint": "Missed or stopped loop diuretic within 72h + any weight gain tier -> escalate one tier. This is the combination Dr. Jawad named: 'missing your water pill with weight gain, you're about to tank.'",
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "generic": "sacubitril/valsartan",
+      "brands": ["Entresto"],
+      "rxnorm_cui": null,
+      "class": "arni",
+      "plain_name": "heart medicine",
+      "plain_purpose": "It lowers the strain on your heart and helps it pump better over time.",
+      "class_phrase": "one of your heart failure medicines, the one that eases the strain on your heart",
+      "missed_dose": {
+        "one_day": "low",
+        "several_days": "moderate",
+        "watch_for": [
+          "blood pressure running higher than usual",
+          "more tired than usual over several days",
+          "swelling creeping back"
+        ],
+        "probes": [
+          "Do you have the medicine in hand right now?",
+          "Did someone tell you to hold it, or did it just get missed?"
+        ]
+      },
+      "escalation_hint": "One missed day is low risk on its own (Dr. Jawad: 'missing one day of Entresto is not a huge deal'). Held or missed GDMT + new or worse fatigue/SOB + no weight reported -> watch, next-morning recheck, no tier change.",
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "generic": "clopidogrel",
+      "brands": ["Plavix"],
+      "rxnorm_cui": null,
+      "class": "antiplatelet",
+      "plain_name": "blood thinner",
+      "plain_purpose": "It keeps your blood from clotting too easily, which protects the stent in your heart.",
+      "class_phrase": "your blood thinner",
+      "missed_dose": {
+        "one_day": "moderate",
+        "several_days": "high",
+        "watch_for": [
+          "chest pain or pressure",
+          "unusual bruising",
+          "black or tarry stool",
+          "blood in the stool or vomit"
+        ],
+        "probes": [
+          "Did anyone tell you to stop it, or did it run out?",
+          "Have you noticed any unusual bleeding or bruising?"
+        ]
+      },
+      "escalation_hint": "Antiplatelet or anticoagulant on file + blood in stool, black stool, or vomiting blood -> orange at minimum; red if dizziness, fainting, or chest pain are also present. Never advise stopping or restarting it.",
+      "reviewed_by": null,
+      "reviewed_at": null
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "version": "sdoh-coding-rules-v1",
+  "status": "draft",
+  "note": "Paraphrases of the regulatory and coding guidance the SDOH code bank is cross-checked against. Every row ships reviewedBy: null. A certified coder / compliance reviewer must confirm each paraphrase against the cited source and sign it before any figure or code from the bank is used outside the care team. Nothing here puts a code on a claim.",
+  "rules": [
+    {
+      "id": "icd_sdoh_sources",
+      "source": "ICD-10-CM Official Guidelines for Coding and Reporting FY2026, Section I.B.14 (Documentation by clinicians other than the patient's provider)",
+      "paraphrase": "Codes describing social determinants of health may be assigned from documentation by clinicians involved in the patient's care who are not the patient's provider (for example social workers, community health workers, case managers, nurses), and from information the patient self-reports, provided it is signed off by and incorporated into the health record by a clinician or provider.",
+      "howApplied": "A MedComm conversation is patient self-report captured by an automated agent. Every suggestion stays 'suggested' until a named care-team member accepts it; the documentation text records who reviewed it. The bank never marks a code final on its own.",
+      "check": "human_signoff_required",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "icd_sdoh_chapter21",
+      "source": "ICD-10-CM Official Guidelines FY2026, Section I.C.21.c.17 (Social determinants of health) and the Z55-Z65 category notes",
+      "paraphrase": "Codes from categories Z55-Z65 describe social problems, conditions or risk factors that influence a patient's health. Assign as many as are needed to describe the problems documented during the current episode of care.",
+      "howApplied": "Evidence must come from the conversation being coded (its date is the date of service). Chart history or an earlier call is never the evidence for a new suggestion; repeat mentions are appended as fresh evidence with their own date.",
+      "check": "evidence_from_this_contact",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "icd_specificity",
+      "source": "ICD-10-CM Official Guidelines FY2026, Section I.B.1-I.B.3 (code to the highest degree of specificity documented; unspecified codes only when the record lacks detail)",
+      "paraphrase": "Report the most specific code the documentation supports. Use an 'unspecified' code only when the detail needed for a more specific code is not documented.",
+      "howApplied": "Catalog rows carry an exclusive group; within one conversation only one code per group survives (the most specific one the model supported with a quote). Unspecified rows say so on the card.",
+      "check": "exclusive_group",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "icd_excludes1_housing",
+      "source": "ICD-10-CM Tabular List FY2026, Z59.0- Homelessness / Z59.81- Housing instability, housed (Excludes1 notes)",
+      "paraphrase": "Homelessness (Z59.0-) and housing instability while housed (Z59.81-) are not reported together for the same period.",
+      "howApplied": "Z59.0- and Z59.81- share one exclusive group.",
+      "check": "exclusive_group",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "icd_underdosing_pairing",
+      "source": "ICD-10-CM Official Guidelines FY2026, Section I.C.19.e.5(c) (Underdosing)",
+      "paraphrase": "Noncompliance codes Z91.12- and Z91.13- (and, per current guidelines, Z91.14-) are used together with an underdosing code (T36-T50 with 6th character 6) to show intent, when known. The underdosing code identifies the drug and is chosen by the clinician.",
+      "howApplied": "Z91.12-/Z91.13-/Z91.14- suggestions carry a pairing note: the reviewer must add the drug-specific underdosing code. MedComm never selects the T-code.",
+      "check": "pairing_required",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "code_set_date_of_service",
+      "source": "HIPAA code set standard (45 CFR 162.1002); ICD-10-CM is updated every October 1 and the code set in effect on the date of service applies",
+      "paraphrase": "A code must be valid in the ICD-10-CM release in effect on the date of service.",
+      "howApplied": "The catalog records the fiscal-year release every row was verified against. A conversation dated outside that window is flagged 'code set not verified for this date of service' until the catalog is re-verified against the new release.",
+      "check": "code_set_current",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "evidence_patient_voice_only",
+      "source": "MedComm policy (derived from icd_sdoh_sources)",
+      "paraphrase": "Only what the patient (or a caregiver speaking for them) said counts as evidence. Heather's own questions or summaries, a negated statement, or an absence of information never support a code.",
+      "howApplied": "The quote must appear verbatim in a patient turn of this conversation; otherwise the candidate is rejected and logged on the run.",
+      "check": "quote_verbatim_patient_turn",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "no_payment_claim",
+      "source": "MedComm policy",
+      "paraphrase": "A Z-code by itself carries no payment. SDOH documentation supports care planning, quality/equity reporting and the eligibility documentation of services such as Community Health Integration (G0019/G0022) and Principal Illness Navigation (G0023/G0024), each of which has its own initiating-visit, consent and staffing requirements.",
+      "howApplied": "The bank shows codes and documentation only. It shows no dollar figures and never marks a service billable.",
+      "check": "none",
+      "reviewedBy": null,
+      "reviewedAt": null
+    }
+  ]
+}

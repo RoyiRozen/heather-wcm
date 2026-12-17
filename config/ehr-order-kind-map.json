@@ -1,0 +1,32 @@
+{
+  "_comment": "Reviewable map from a FHIR ServiceRequest code (or category, or, as a last resort, text) to a discharge order kind. Read by apps/api/src/lib/ehr/discharge-facts.ts. Unknown orders map to 'other' and are reported in DischargeFacts.unmappedOrders, never dropped. 'label' is the short patient-safe name used in templates; 'requirementType' is the followup_requirements type the order becomes when it is a visit. Codes verified 2026-09-26 (SNOMED/LOINC via tx.fhir.org; CPT 78452 by code only, CPT displays are licensed). The two https://medcomm.ai demo-order codes are local to the demo bundles.",
+  "version": 1,
+  "codes": [
+    { "system": "http://www.ama-assn.org/go/cpt", "code": "78452", "kind": "imaging", "label": "stress test", "requirementType": "imaging" },
+    { "system": "http://snomed.info/sct", "code": "183519002", "kind": "referral", "label": "heart doctor", "specialty": "cardiology", "requirementType": "specialist" },
+    { "system": "http://loinc.org", "code": "51990-0", "kind": "lab", "label": "blood test", "requirementType": "lab" },
+    { "system": "http://loinc.org", "code": "24331-1", "kind": "lab", "label": "cholesterol test", "requirementType": "lab" },
+    { "system": "https://medcomm.ai/fhir/CodeSystem/demo-order", "code": "dme-bathroom-scale", "kind": "dme", "label": "bathroom scale", "requirementType": null },
+    { "system": "https://medcomm.ai/fhir/CodeSystem/demo-order", "code": "home-health-skilled-nursing", "kind": "home_health", "label": "home nurse visits", "requirementType": null }
+  ],
+  "categories": [
+    { "system": "http://snomed.info/sct", "code": "363679005", "kind": "imaging" },
+    { "system": "http://snomed.info/sct", "code": "108252007", "kind": "lab" }
+  ],
+  "textRules": [
+    { "pattern": "\\b(durable medical equipment|walker|commode|oxygen|bathroom scale|wheelchair)\\b", "kind": "dme" },
+    { "pattern": "\\bhome health\\b", "kind": "home_health" },
+    { "pattern": "\\b(physical|occupational|speech) therapy\\b", "kind": "therapy" },
+    { "pattern": "\\b(referral to|follow[- ]up visit)\\b", "kind": "referral" }
+  ],
+  "specialtyByCode": {
+    "http://snomed.info/sct|183519002": "cardiology"
+  },
+  "criticalStart": {
+    "_comment": "Medicines whose first dose must not wait (plan §5.2: antibiotics, anticoagulants, insulin) — their fill loop is checked at +12h instead of +24h. Matched case-insensitively against the medication name. Clinical list, pending Brock review.",
+    "reviewedBy": null,
+    "antibiotic": ["amoxicillin", "clavulanate", "cephalexin", "cefdinir", "cefuroxime", "ceftriaxone", "ciprofloxacin", "levofloxacin", "doxycycline", "azithromycin", "sulfamethoxazole", "trimethoprim", "nitrofurantoin", "clindamycin", "metronidazole", "penicillin", "linezolid", "vancomycin"],
+    "anticoagulant": ["warfarin", "apixaban", "rivaroxaban", "dabigatran", "edoxaban", "enoxaparin", "heparin", "fondaparinux"],
+    "insulin": ["insulin"]
+  }
+}

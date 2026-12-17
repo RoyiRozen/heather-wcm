@@ -1,0 +1,110 @@
+.git
+.gitignore
+.github
+
+# Local env files (Railway provides env vars at runtime)
+.env
+.env.local
+.env.save
+.env.production
+
+# Node / build artifacts (rebuilt inside the image)
+node_modules
+**/node_modules
+dist
+**/dist
+apps/dashboard/dist
+apps/dashboard/frontend/dist
+apps/dashboard/frontend/node_modules
+
+# Caches
+.eslintcache
+.prettiercache
+**/.cache
+.next
+.turbo
+.nx
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode
+.idea
+
+# Legacy deploy metadata is not needed in an image build context
+.vercel
+
+# Runtime-image builds do not execute repo tests or local/evaluation tooling
+**/__tests__
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+/packages/evals
+# Demo-only tooling; imports packages/evals, which is excluded above
+/apps/api/src/demo
+/scripts/*
+!/scripts/test-deploy-critical.ts
+# test-deploy-critical.ts imports the ED roster gate helpers (ED pilot program)
+!/scripts/ed-pilot/ed-roster-gate.ts
+# WCM first-time setup (package K), bundled into the migration image, and the two seed files it reuses
+!/scripts/wcm-setup.ts
+!/scripts/seed-organizations.ts
+!/scripts/seed-protocol-presets.ts
+/public
+/apps/dashboard/frontend/public/landing-page
+/apps/dashboard/frontend/public/legal
+/apps/dashboard/frontend/public/cornell-tech.webp
+/apps/dashboard/frontend/public/methodist.png
+/apps/dashboard/frontend/public/nsf-icorps.png
+/apps/dashboard/frontend/public/NW.png
+/apps/dashboard/frontend/public/NYP.png
+/apps/dashboard/frontend/public/vite.svg
+
+# Product/business archives and agent-only material are not build inputs
+/brand-guidelines
+/dashboard-svg
+/knowledge_guides
+/knowledge_sources_raw
+/medcomm-brand-guidelines
+/pilot-launch
+/pitch-style
+/skill-updates
+/team-model-gtm
+*.docx
+*.pdf
+*.pptx
+*.csv
+*.ics
+*.skill
+/*.md
+/*.py
+/*.js
+/*.sql
+
+# The runtime reads one clinical policy file; other docs stay outside the context
+docs/*
+!docs/escalation_zones_daniels.md
+
+# Local agent / editor settings
+.claude
+.cursor
+.agent
+**/.claude/worktrees
+
+# Local-only docs / scratch (large, not needed at runtime)
+*.xlsx
+.~lock.*
+
+# Test coverage
+coverage
+
+# tmp dirs
+tmp
+**/tmp

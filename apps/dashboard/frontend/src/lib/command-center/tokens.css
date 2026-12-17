@@ -1,0 +1,375 @@
+/*
+ * Care Team Command Center — scoped design tokens, MedComm brand edition.
+ *
+ * Everything is namespaced under .cc-root so it never leaks into the rest of
+ * the app. This applies MedComm's official brand identity: Poppins typography,
+ * the brand color system, and the Rose→Sky brand gradient. Risk colors stay
+ * conventional (red / amber / green) for patient-safety clarity, tuned to sit
+ * warmly alongside the brand palette.
+ */
+
+/* Poppins is already imported globally by the app; this @import is a safe
+   fallback so the scope renders correctly even in isolation. */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Token definitions are shared with `.cc-portal` so content rendered through a
+   React portal (e.g. modals appended to <body>, outside `.cc-root`) still
+   resolves the brand custom properties. `.cc-portal` carries ONLY the variables,
+   not the full-page background paint below. */
+.cc-root,
+.cc-portal {
+  /* ── MedComm brand: main colors ── */
+  --cc-ink: #111111;          /* primary text / dark surfaces */
+  --cc-white: #f8f9fa;        /* light background — neutral, so fills sit with the Sky wash */
+  --cc-mid-gray: #4b5563;     /* secondary / muted text */
+  --cc-light-gray: #e5e7eb;   /* borders + subtle dividers */
+  --cc-elevated: #EAF6FF;     /* soft elevated section background */
+
+  /* ── MedComm brand: accents ── */
+  --cc-sky: #A7CFF2;          /* primary brand color */
+  --cc-coral: #F27F68;        /* primary accent (logo color) */
+  --cc-peach: #FBBAAA;        /* warm secondary accent */
+  --cc-rose: #D99B96;         /* tertiary accent */
+  --cc-lavender: #BBBAD9;     /* supporting accent */
+  /* a deeper sky for text/icons that need contrast on white */
+  --cc-sky-deep: #4E7BA6;
+  --cc-sky-deeper: #3F6589;
+  --cc-sky-bg: #E6F1FB;       /* pale Sky fill — selection, info, after-hours */
+  --cc-lavender-deep: #6F6EA8;
+  --cc-lavender-bg: #EDEDF6;
+  --cc-slate: #1f2b37;        /* the TopBar slate — primary buttons, headings */
+
+  /* ── semantic surface + text tokens (mapped to brand) ── */
+  --cc-paper: var(--cc-white);
+  --cc-paper-2: #f1f3f5;
+  --cc-card: #ffffff;
+  --cc-ink-soft: var(--cc-mid-gray);
+  --cc-ink-faint: #9aa1ab;
+  --cc-line: var(--cc-light-gray);
+  --cc-line-strong: #d3d7de;
+
+  /* ── status scale drawn from the warm brand accents (coral / peach / sky-green)
+        rather than harsh saturated traffic-light colors, so it reads on-brand ── */
+  --cc-red: #D2553F;       /* high — brand coral, deepened just enough for legible text */
+  --cc-red-bg: #FBE7E0;    /* soft peach wash */
+  --cc-amber: #B57A43;     /* watch — warm sand/peach */
+  --cc-amber-bg: #F8EADB;
+  --cc-green: #4E8C73;     /* stable — soft sage, calm not neon */
+  --cc-green-bg: #E5F0EA;
+
+  /* ── type: Poppins everywhere (brand), Arial fallback ── */
+  --cc-display: 'Poppins', Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+  --cc-body: 'Poppins', Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+  --cc-mono: 'Poppins', Arial, sans-serif; /* figures use Poppins w/ tabular nums */
+
+  /* ── depth ── */
+  --cc-shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04), 0 2px 8px -2px rgba(17, 24, 39, 0.06);
+  --cc-shadow-md: 0 2px 4px rgba(17, 24, 39, 0.04), 0 10px 24px -8px rgba(31, 43, 55, 0.14);
+  --cc-shadow-lg: 0 4px 8px rgba(17, 24, 39, 0.04), 0 28px 56px -20px rgba(31, 43, 55, 0.28);
+  --cc-radius: 18px;
+  --cc-radius-sm: 12px;
+
+  /* ── brand gradient: Rose → Sky, 135deg ── */
+  --cc-brand-grad: linear-gradient(135deg, #D99B96 0%, #A7CFF2 100%);
+}
+
+.cc-portal {
+  font-family: var(--cc-body);
+  color: var(--cc-ink);
+}
+
+.cc-root {
+  position: relative;
+  font-family: var(--cc-body);
+  color: var(--cc-ink);
+  /* Match the app's signature backdrop used on the landing, dashboard and chat
+     pages: a soft white → sky (#AFCFF1) → peach (#FDB6AA) wash. The vertical
+     linear wash spans the full viewport height so the brand gradient reads top
+     to bottom and fills the screen, layered over a soft sky/peach glow. */
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.97) 0%,
+      rgba(255, 255, 255, 0.90) 22%,
+      rgba(175, 207, 241, 0.32) 60%,
+      rgba(253, 182, 170, 0.28) 100%
+    ),
+    radial-gradient(
+      circle at top,
+      rgba(255, 255, 255, 0.90),
+      rgba(255, 255, 255, 0.80) 30%,
+      rgba(175, 207, 241, 0.24) 75%,
+      rgba(253, 182, 170, 0.18) 100%
+    );
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  min-height: 100vh;
+}
+
+/* CommandCenter (Clinician Dashboard) fills the visible area below the nav bars.
+   Like the population variant, size the box to the real remaining viewport
+   (divided back out of the 0.8 zoom) and paint the gradient across the element's
+   own box — NOT background-attachment: fixed, which anchors to the unzoomed
+   viewport and leaves a white bar at the bottom. */
+.cc-root--fill {
+  --cc-chrome: 113px;
+  min-height: calc((100vh - var(--cc-chrome)) / 0.8);
+  background-attachment: scroll;
+}
+
+/* Population Monitor keeps the heavier wash: a top-to-bottom linear gradient
+   layered over a deeper sky/peach glow. The wash must read fully from the top
+   to the bottom of the *visible* area — but this page is rendered inside the
+   `.app-content-zoom` container (`zoom: 0.8`) and below the TopBar + SubNavBar.
+   So we (1) paint the gradient across the element's own box (background-size
+   100% 100%, NOT background-attachment: fixed, which would anchor to the
+   unzoomed viewport and push the colored bottom off-screen), and (2) size that
+   box to exactly fill the remaining viewport: real space below the nav bars,
+   converted back to element units by dividing out the 0.8 zoom. */
+.cc-root--population {
+  /* TopBar (64px + border) + SubNavBar (48px + border) ≈ 113px of real viewport above us. */
+  --cc-chrome: 113px;
+  min-height: calc((100vh - var(--cc-chrome)) / 0.8);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.97) 0%,
+      rgba(255, 255, 255, 0.90) 22%,
+      rgba(175, 207, 241, 0.32) 60%,
+      rgba(253, 182, 170, 0.28) 100%
+    ),
+    radial-gradient(
+      circle at top,
+      rgba(255, 255, 255, 0.90),
+      rgba(255, 255, 255, 0.80) 30%,
+      rgba(175, 207, 241, 0.24) 75%,
+      rgba(253, 182, 170, 0.18) 100%
+    );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* faint grain overlay for atmosphere */
+.cc-root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+.cc-root > * { position: relative; z-index: 1; }
+
+/* Pages already wrap themselves in `.cc-root`. When the authenticated app
+   shell also paints the dashboard wash, nested roots must not layer a second
+   gradient or grain on top. */
+.cc-root .cc-root {
+  background: none;
+  min-height: 0;
+  background-attachment: scroll;
+}
+.cc-root .cc-root::before {
+  display: none;
+}
+
+/* Patient profile: keep the dashboard wash, drop the wave band under the nav. */
+.cc-root--no-waves > div[aria-hidden].pointer-events-none {
+  display: none;
+}
+
+/* Brand uses Poppins for headings + body. "display" = heavier Poppins. */
+.cc-display { font-family: var(--cc-display); font-weight: 600; letter-spacing: -0.01em; }
+/* "mono" slot is repurposed as a Poppins label/figure style (tabular numerals,
+   tracked-out uppercase) so metrics stay aligned while remaining on-brand. */
+.cc-mono { font-family: var(--cc-mono); font-variant-numeric: tabular-nums; }
+
+.cc-card {
+  background: var(--cc-card);
+  border: 1px solid var(--cc-line);
+  border-radius: var(--cc-radius);
+  box-shadow: var(--cc-shadow-sm);
+}
+
+/* eyebrow / section label. 12px because the shell renders at zoom 0.8 — an
+   11px tracked-out cap line lands under 9px on screen and stops being legible. */
+.cc-eyebrow {
+  font-family: var(--cc-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #69717d;
+}
+
+/* ── Page frame ────────────────────────────────────────────────────────────
+   One container + one masthead for every authenticated page, so titles land
+   on the same baseline under the wave band and content shares the nav's left
+   edge. Width variants: default 1500 (dashboards), --narrow caps content at 1240
+   (forms, reading pages). */
+.cc-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1500px;
+  padding: 64px 40px 56px;
+}
+/* Narrow pages keep the SAME outer frame (so the title still shares the nav's
+   left edge) and cap their content instead of centring a smaller column. */
+.cc-page--narrow > * { max-width: 1240px; }
+/* Single-column form pages (enrollment) centre that capped column instead:
+   hugging the left edge leaves a lopsided gap under the nav's right side. */
+.cc-page--centered > * { margin-inline: auto; }
+@media (max-width: 1023px) {
+  .cc-page { padding: 56px 24px 40px; }
+}
+
+.cc-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 32px;
+}
+.cc-page-header h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.cc-page-header .cc-eyebrow { margin-bottom: 10px; }
+.cc-page-sub {
+  margin-top: 10px;
+  max-width: 72ch;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--cc-ink-soft);
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  border: 1px solid var(--cc-line-strong);
+  background: var(--cc-card);
+  color: var(--cc-slate);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.cc-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--cc-shadow-md);
+  border-color: var(--cc-sky-deep);
+}
+.cc-btn:active:not(:disabled) { transform: translateY(0); }
+.cc-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.cc-btn--primary { background: var(--cc-slate); border-color: var(--cc-slate); color: #fff; }
+.cc-btn--primary:hover:not(:disabled) { background: #2a3a4a; border-color: #2a3a4a; }
+.cc-btn--sky { background: var(--cc-sky-deep); border-color: var(--cc-sky-deep); color: #fff; }
+.cc-btn--sky:hover:not(:disabled) { background: var(--cc-sky-deeper); border-color: var(--cc-sky-deeper); }
+.cc-btn--danger { background: var(--cc-red); border-color: var(--cc-red); color: #fff; }
+.cc-btn--danger:hover:not(:disabled) { background: #b04431; border-color: #b04431; }
+.cc-btn--sm { padding: 6px 12px; font-size: 13px; border-radius: 10px; }
+
+/* ── Filter / tab chips ────────────────────────────────────────────────── */
+.cc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--cc-line-strong);
+  background: var(--cc-card);
+  color: var(--cc-ink-soft);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.cc-chip:hover { border-color: var(--cc-sky-deep); color: var(--cc-slate); }
+.cc-chip[aria-pressed='true'],
+.cc-chip[aria-selected='true'],
+.cc-chip.is-active {
+  background: var(--cc-slate);
+  border-color: var(--cc-slate);
+  color: #fff;
+}
+
+/* ── Empty / error states ──────────────────────────────────────────────── */
+.cc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--cc-ink-soft);
+  font-size: 14px;
+}
+.cc-empty strong { font-size: 16px; font-weight: 600; color: var(--cc-slate); }
+
+.cc-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cc-banner--error { background: var(--cc-red-bg); color: #8c3829; border: 1px solid #f5b3a2; }
+.cc-banner--warn { background: var(--cc-amber-bg); color: #774f2f; border: 1px solid #e5bf92; }
+.cc-banner--info { background: var(--cc-sky-bg); color: #33526f; border: 1px solid #cce3f7; }
+.cc-banner--ok { background: var(--cc-green-bg); color: #345c4c; border: 1px solid #cbe1d5; }
+
+@keyframes cc-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes cc-pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(210, 85, 63, 0.40); }
+  70% { box-shadow: 0 0 0 8px rgba(210, 85, 63, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(210, 85, 63, 0); }
+}
+.cc-pulse { animation: cc-pulse-ring 2.4s infinite; }
+
+@keyframes cc-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.cc-skel {
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    var(--cc-line) 25%,
+    var(--cc-line-strong) 37%,
+    var(--cc-line) 63%
+  );
+  background-size: 200% 100%;
+  animation: cc-shimmer 1.4s ease-in-out infinite;
+}
+
+.cc-scroll::-webkit-scrollbar { width: 8px; }
+.cc-scroll::-webkit-scrollbar-thumb { background: var(--cc-line-strong); border-radius: 99px; }
+.cc-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* KPI card hover lift used on overview tiles */
+.cc-kpi {
+  transition: transform 180ms cubic-bezier(.2,.9,.2,1), box-shadow 180ms cubic-bezier(.2,.9,.2,1);
+}
+.cc-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--cc-shadow-md);
+}
+.cc-kpi:active {
+  transform: translateY(0);
+}

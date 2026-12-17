@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "note": "Universal emergency warning signs for generic ED-discharge calls. A row is invisible to the patient-facing prompt until a named clinical reviewer sets reviewedBy and reviewedAt.",
+  "rows": [
+    {
+      "key": "chest_pain_or_pressure",
+      "en": "Chest pain or pressure",
+      "es": "Dolor o presión en el pecho",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "trouble_breathing",
+      "en": "Trouble breathing",
+      "es": "Dificultad para respirar",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "fainting_or_near_fainting",
+      "en": "Fainting or feeling like you may faint",
+      "es": "Desmayarse o sentir que está a punto de desmayarse",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "possible_stroke_changes",
+      "en": "New changes in your face, arm, or speech that could be signs of a stroke",
+      "es": "Cambios nuevos en la cara, el brazo o el habla que podrían ser señales de un derrame cerebral",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "severe_bleeding_will_not_stop",
+      "en": "Severe bleeding that will not stop",
+      "es": "Sangrado intenso que no se detiene",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "severe_spreading_abdominal_pain_vomiting",
+      "en": "Severe or spreading belly pain with vomiting",
+      "es": "Dolor abdominal intenso o que se extiende, acompañado de vómitos",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "fever_stiff_neck_or_confusion",
+      "en": "Fever with a stiff neck or confusion",
+      "es": "Fiebre con rigidez en el cuello o confusión",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "thoughts_of_self_harm",
+      "en": "Thoughts of harming yourself",
+      "es": "Pensamientos de hacerse daño",
+      "reviewedBy": null,
+      "reviewedAt": null
+    }
+  ]
+}

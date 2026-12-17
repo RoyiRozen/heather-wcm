@@ -1,0 +1,11 @@
+-- 0092 (2026-08-23): has this patient confirmed, out loud, that the number we
+-- call is the right one to reach them on?
+--
+-- CTP #3 Block 1.4. Heather asked "is this the right number for them?" after
+-- EVERY escalation — three times on one Aug 21 test call. Nadine: "She keeps
+-- asking my phone number." The question is worth asking once; after that it is
+-- noise, and it belongs at enrollment rather than in the middle of a clinical
+-- alert. With this stamp set, the escalation lines drop the question entirely.
+--
+-- Additive + idempotent.
+ALTER TABLE "patients" ADD COLUMN IF NOT EXISTS "phone_verified_at" timestamp;

@@ -1,0 +1,1 @@
+ALTER TABLE "hf_patient_profiles" ALTER COLUMN "profile_id" SET DATA TYPE text;

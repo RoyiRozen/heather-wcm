@@ -1,0 +1,15 @@
+{
+  "demoData": true,
+  "_comment": "DEMO DATA. Which non-drug orders need prior authorization for which payer. Real rules come from each payer's Coverage Requirements Discovery (Da Vinci CRD) once payers expose it; until then this file is the demo's stand-in and must never be read as a real payer's policy. Drug orders never match: CMS-0057-F excludes drugs, so drug PA stays a prescriber handoff. Read by packages/triage/src/prior-auth-rules.ts.",
+  "version": 1,
+  "rules": [
+    {
+      "id": "ma-78452",
+      "payerMatch": { "payerClass": "medicare", "isMedicareAdvantage": true },
+      "codeSystem": "cpt",
+      "code": "78452",
+      "expedited": false,
+      "note": "Demo: Medicare Advantage plans commonly require PA for nuclear cardiac stress imaging (CPT 78452)."
+    }
+  ]
+}

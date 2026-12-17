@@ -1,0 +1,637 @@
+{
+  "key": "wound_le_12wk",
+  "version": "0.1.0-draft",
+  "status": "draft_for_clinical_review",
+  "title": "Lower-extremity wound follow-up: Methodist South to the South Wound Healing Center, 12 weeks",
+  "owner": {
+    "clinicalApprover": null,
+    "approvedAt": null,
+    "draftedBy": "MedComm (Royi Rozen)",
+    "draftedAt": "2026-09-21"
+  },
+  "courseWeeks": 12,
+  "firstVisitTargetDays": 7,
+  "cohort": {
+    "include": [
+      "Adults discharged from Methodist South with a lower-extremity wound: diabetic foot ulcer, venous leg ulcer, pressure injury of the foot or heel, or a slow-healing surgical wound of the leg or foot",
+      "Wound care follow-up is ordered or recommended in the discharge paperwork",
+      "Reachable by phone (call or text), directly or through a caregiver, in English or Spanish"
+    ],
+    "exclude": [
+      "Discharged to a skilled nursing facility, inpatient rehabilitation or hospice",
+      "Already established at the South or North Wound Healing Center with the next visit and transport booked (monitored, not navigated)",
+      "No working phone for the patient or a caregiver"
+    ],
+    "payers": "All payers. TennCare reported separately. Final cohort is Dr. Prasad's and Krystal Kimble's decision."
+  },
+  "schedule": [
+    {
+      "key": "wound_bedside_intro",
+      "channel": "bedside",
+      "day": 0,
+      "purpose": "Introduce Heather at the bedside and leave with the visit, the ride and the supplies already arranged",
+      "identityGate": false,
+      "agenda": [
+        "Introduce Heather in one sentence: who she is, that she works with the South care team, and what she shares with them",
+        "Confirm the best number and the best time of day to reach her",
+        "Confirm the first wound-center visit is booked, or propose booking one within 7 days",
+        "Ask how she will get there; if there is no ride, propose a TennCare ride",
+        "Confirm dressing supplies are ordered to her home, and when they arrive",
+        "Tell her Heather calls on Day 2, and why"
+      ]
+    },
+    {
+      "key": "wound_visit_confirm_sms",
+      "channel": "sms",
+      "day": 1,
+      "timeOfDay": "morning",
+      "purpose": "Put the visit, the ride and a way to reach the team in writing",
+      "identityGate": false,
+      "agenda": [
+        "Visit date, time and place",
+        "Ride pickup time, or who is driving",
+        "How to reach the team"
+      ]
+    },
+    {
+      "key": "wound_day2_call",
+      "channel": "call",
+      "day": 2,
+      "timeOfDay": "morning",
+      "purpose": "First call at home: screen for trouble, confirm supplies, and check she can do the dressing",
+      "identityGate": true,
+      "agenda": [
+        "Identity check",
+        "How she is; screen every red flag in plain words",
+        "Are the dressing supplies in the house?",
+        "Teach-back: dressing change, offloading or compression and elevation by wound type, and when to call",
+        "Confirm the first visit and the ride",
+        "Tell her when the next contact is"
+      ]
+    },
+    {
+      "key": "wound_visit_reminder_day_before",
+      "channel": "sms",
+      "day": "visit_minus_1",
+      "purpose": "Day-before reminder with the ride time",
+      "identityGate": false,
+      "agenda": ["Tomorrow's visit, time and place", "Ride pickup time"]
+    },
+    {
+      "key": "wound_visit_reminder_morning_of",
+      "channel": "sms",
+      "day": "visit_day",
+      "timeOfDay": "morning",
+      "purpose": "Morning-of reminder with the ride time",
+      "identityGate": false,
+      "agenda": ["Today's visit", "Ride pickup time"]
+    },
+    {
+      "key": "wound_visit_attendance_check",
+      "channel": "sms",
+      "day": "visit_plus_3h",
+      "purpose": "Find out whether the visit happened (fallback; the pilot reads the wound center's schedule)",
+      "identityGate": false,
+      "agenda": ["Ask whether she made it to the wound visit today"]
+    },
+    {
+      "key": "wound_missed_visit_outreach",
+      "channel": "call",
+      "day": "on_missed_visit",
+      "purpose": "Same-day call after a missed visit: find the reason and rebook the visit and the ride",
+      "identityGate": true,
+      "agenda": [
+        "What got in the way, without blame",
+        "Red-flag screen",
+        "Propose a new visit within 7 days and a ride",
+        "Care manager FYI the same day"
+      ]
+    },
+    {
+      "key": "wound_weekly_call",
+      "channel": "call",
+      "day": 7,
+      "timeOfDay": "afternoon",
+      "purpose": "Weekly call: screen, confirm the next visit and ride, and re-teach anything not yet said back",
+      "identityGate": true,
+      "repeatWeeks": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "agenda": [
+        "Identity check",
+        "Red-flag screen",
+        "Supplies",
+        "Next visit and ride confirmed",
+        "Keeping weight off the wound",
+        "Re-teach anything not yet said back correctly"
+      ]
+    },
+    {
+      "key": "wound_course_wrap_call",
+      "channel": "call",
+      "day": 90,
+      "timeOfDay": "afternoon",
+      "purpose": "Close the course: where the wound stands, what happens next, and that the calls are ending",
+      "identityGate": true,
+      "agenda": [
+        "Where the wound stands in her words: healed, still in care, or stopped",
+        "If still in care, confirm the next visit and ride",
+        "If she stopped early, why, and offer to rebook",
+        "Explain that the calls are ending"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "key": "limb_ischemia",
+      "tier": "emergency",
+      "en": "Foot or toes suddenly cold, pale, blue or black, especially with new severe pain or numbness",
+      "es": null,
+      "patientPhrases": [
+        "my toes look blue",
+        "my foot is ice cold and it really hurts",
+        "the toe turned black"
+      ],
+      "action": "Tell her to call 911 now. Stay calm and direct. Page the on-call clinician.",
+      "source": "IWGDF 2023 guideline on peripheral artery disease in diabetes (acute limb ischemia)",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "sepsis_signs",
+      "tier": "emergency",
+      "en": "Fever or chills together with confusion, fainting, a racing heart, or trouble breathing",
+      "es": null,
+      "patientPhrases": [
+        "I'm burning up and I feel confused",
+        "I almost passed out",
+        "my heart is racing and I have chills"
+      ],
+      "action": "Tell her to call 911 now. Stay calm and direct. Page the on-call clinician.",
+      "source": "IWGDF/IDSA 2023 guideline on diabetes-related foot infections (systemic signs of severe infection)",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "rapid_spread_or_gas",
+      "tier": "emergency",
+      "en": "Redness or swelling racing up the foot or leg within hours, dark purple skin or blisters, or a crackling feeling under the skin",
+      "es": null,
+      "patientPhrases": [
+        "the red is going up my leg fast",
+        "there are blisters and the skin looks purple",
+        "it crackles when I press it"
+      ],
+      "action": "Tell her to call 911 now. Stay calm and direct. Page the on-call clinician.",
+      "source": "IWGDF/IDSA 2023 (signs of necrotizing infection)",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "uncontrolled_bleeding",
+      "tier": "emergency",
+      "en": "Bleeding from the wound that does not stop after 10 minutes of firm pressure",
+      "es": null,
+      "patientPhrases": ["it won't stop bleeding"],
+      "action": "Tell her to call 911 now. Stay calm and direct. Page the on-call clinician.",
+      "source": "Standard first-aid guidance; confirm with the clinical champion",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "glucose_crisis",
+      "tier": "emergency",
+      "en": "Very high blood sugar with vomiting, confusion, or not able to keep fluids down",
+      "es": null,
+      "patientPhrases": ["my meter just says HI and I keep throwing up"],
+      "action": "Tell her to call 911 now. Stay calm and direct. Page the on-call clinician.",
+      "source": "ADA Standards of Care in Diabetes, hyperglycemic crises; numbers are the clinical champion's call",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "infection_local",
+      "tier": "same_day",
+      "en": "New redness spreading past the edge of the wound (more than about half a centimeter), or new warmth or swelling around it",
+      "es": null,
+      "patientPhrases": ["it's redder around the sore", "the skin around it is hot and puffy"],
+      "action": "South care manager today. Care team requests a same-day or next-day wound-center slot.",
+      "source": "IWGDF/IDSA 2023 (local signs: redness more than 0.5 cm around the wound, warmth, swelling, tenderness)",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "drainage_change",
+      "tier": "same_day",
+      "en": "New pus, thick or cloudy drainage, or a new bad smell",
+      "es": null,
+      "patientPhrases": ["there's yellow gunk on the bandage", "it smells bad"],
+      "action": "South care manager today. Care team requests a same-day or next-day wound-center slot.",
+      "source": "IWGDF/IDSA 2023 (purulent discharge)",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "new_pain",
+      "tier": "same_day",
+      "en": "New or worse pain in the foot or leg. With nerve damage, any new pain matters",
+      "es": null,
+      "patientPhrases": ["it's started to hurt, and it never hurt before"],
+      "action": "South care manager today. Care team requests a same-day or next-day wound-center slot.",
+      "source": "IWGDF/IDSA 2023 (pain or tenderness; neuropathy can hide pain)",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "fever_alone",
+      "tier": "same_day",
+      "en": "Temperature of 100.4°F (38°C) or higher, without any of the emergency signs",
+      "es": null,
+      "patientPhrases": ["I had 100.8 last night"],
+      "action": "South care manager today. Care team requests a same-day or next-day wound-center slot.",
+      "source": "Common post-discharge fever threshold; confirm with the clinical champion",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "wound_worse",
+      "tier": "same_day",
+      "en": "The wound looks bigger or deeper, has new black or dark tissue, or she can see or feel bone",
+      "es": null,
+      "patientPhrases": [
+        "the hole looks deeper",
+        "there's black stuff at the edge",
+        "I can see something white at the bottom"
+      ],
+      "action": "South care manager today. Care team requests a same-day or next-day wound-center slot.",
+      "source": "IWGDF/IDSA 2023 (necrosis or bone contact raises concern for deep infection or osteomyelitis)",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "sugars_running_high",
+      "tier": "same_day",
+      "en": "Blood sugars much higher than her usual for two days or more (the care team sets the number)",
+      "es": null,
+      "patientPhrases": ["my sugars have been over 300 since Saturday"],
+      "action": "South care manager today. Care team requests a same-day or next-day wound-center slot.",
+      "source": "ADA Standards of Care; threshold set by the clinical champion",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "offloading_failed",
+      "tier": "same_day",
+      "en": "The boot, shoe or device that keeps weight off the wound is broken, lost, or she cannot wear it",
+      "es": null,
+      "patientPhrases": ["the boot strap broke so I've been walking on it"],
+      "action": "South care manager today. Care team requests a same-day or next-day wound-center slot. Heather proposes a replacement device in one tap.",
+      "source": "IWGDF 2023 guideline on offloading",
+      "reviewedBy": null,
+      "reviewedAt": null
+    }
+  ],
+  "logistics": [
+    {
+      "key": "supplies_out",
+      "en": "Out of dressings or supplies, or will run out within 3 days",
+      "autonomy": "propose_one_tap",
+      "approverRole": "care_manager",
+      "verification": "She says they arrived, or the supplier confirms delivery",
+      "careManagerVisibility": "same_day_fyi"
+    },
+    {
+      "key": "ride_needed",
+      "en": "No ride to the next visit, or the ride fell through",
+      "autonomy": "propose_one_tap",
+      "approverRole": "care_manager",
+      "verification": "Ride confirmation read back to her (simulated in the demo)",
+      "careManagerVisibility": "same_day_fyi"
+    },
+    {
+      "key": "visit_rebook",
+      "en": "Visit time does not work, or a visit was missed",
+      "autonomy": "propose_one_tap",
+      "approverRole": "care_manager",
+      "verification": "New time confirmed by the wound center and read back to her",
+      "careManagerVisibility": "same_day_fyi"
+    },
+    {
+      "key": "dressing_question",
+      "en": "Question about doing the dressing",
+      "autonomy": "alone",
+      "verification": "She says it back correctly",
+      "careManagerVisibility": "task"
+    },
+    {
+      "key": "medication_question",
+      "en": "Any question about medicines, antibiotics, insulin or pain pills",
+      "autonomy": "never",
+      "verification": "Care manager closes the question",
+      "careManagerVisibility": "task"
+    },
+    {
+      "key": "wants_a_person",
+      "en": "She asks for a person",
+      "autonomy": "alone",
+      "verification": "Callback logged",
+      "careManagerVisibility": "task"
+    }
+  ],
+  "teachBack": [
+    {
+      "key": "dressing_change",
+      "priority": 1,
+      "elicit": {
+        "en": "Can you walk me through how you'll change your dressing at home, step by step?",
+        "es": null
+      },
+      "mustCover": {
+        "en": [
+          "How often, as ordered",
+          "Clean hands first",
+          "Clean the wound the way the instructions say",
+          "What goes on the wound, as ordered",
+          "What to do if it gets wet or comes off"
+        ],
+        "es": null
+      },
+      "reteach": {
+        "en": "Using your wound center's instructions: wash your hands, clean the wound the way they wrote down, put on what they ordered, and change it as often as they said. If it gets wet or falls off, change it then. Can you tell me that back?",
+        "es": null
+      },
+      "contentSource": "wound_center_written_instructions",
+      "source": "Wound center written discharge instructions (patient-specific)",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "offloading",
+      "priority": 1,
+      "elicit": { "en": "How are you keeping weight off the wound between visits?", "es": null },
+      "mustCover": {
+        "en": [
+          "Wear the boot, shoe or device as ordered",
+          "Walk on that foot as little as possible"
+        ],
+        "es": null
+      },
+      "reteach": {
+        "en": "Using your wound center's instructions: wear the boot or shoe they gave you whenever you are on your feet, and stay off that foot as much as you can. Can you tell me that back?",
+        "es": null
+      },
+      "contentSource": "wound_center_written_instructions",
+      "appliesTo": "foot_wound_only",
+      "source": "IWGDF 2023 guideline on offloading; patient-specific device per the wound center",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "compression_and_elevation",
+      "priority": 1,
+      "elicit": {
+        "en": "How are you using your compression wrap, and when are you raising your leg?",
+        "es": null
+      },
+      "mustCover": {
+        "en": [
+          "Wear the compression wrap or stocking as ordered",
+          "Raise the leg as the instructions say"
+        ],
+        "es": null
+      },
+      "reteach": {
+        "en": "Using your wound center's instructions: keep the wrap on the way they showed you, and put your leg up the way they wrote down. Can you tell me that back?",
+        "es": null
+      },
+      "contentSource": "wound_center_written_instructions",
+      "appliesTo": "venous_only",
+      "source": "Wound center written discharge instructions (patient-specific)",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "when_to_call",
+      "priority": 1,
+      "elicit": {
+        "en": "If the wound got worse, what would make you call us today, and what would make you call 911?",
+        "es": null
+      },
+      "mustCover": {
+        "en": [
+          "Spreading redness, pus, bad smell, new pain or fever: call the same day",
+          "Cold, blue or black foot, or fever with confusion: call 911"
+        ],
+        "es": null
+      },
+      "reteach": {
+        "en": "Call us the same day for spreading redness, pus, a bad smell, new pain or a fever. Call 911 if your foot goes cold, blue or black, or if a fever comes with confusion or fainting. Can you tell me that back?",
+        "es": null
+      },
+      "contentSource": "pathway",
+      "source": "This pathway's red-flag list",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "next_visit_and_ride",
+      "priority": 1,
+      "elicit": { "en": "When is your next wound visit, and how are you getting there?", "es": null },
+      "mustCover": { "en": ["The day and time", "The ride pickup time or who is driving"], "es": null },
+      "reteach": {
+        "en": "Your next wound visit is on the day and time I gave you, and your ride picks you up before that. Can you tell me both back?",
+        "es": null
+      },
+      "contentSource": "pathway",
+      "source": "This pathway's schedule and transport rules",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "daily_foot_check",
+      "priority": 2,
+      "elicit": { "en": "What do you look for when you check your feet each day?", "es": null },
+      "mustCover": {
+        "en": ["Look at both feet every day", "New redness, cuts, blisters or swelling"],
+        "es": null
+      },
+      "reteach": {
+        "en": "Look at both feet every day, including the bottoms, for new redness, cuts, blisters or swelling. Can you tell me that back?",
+        "es": null
+      },
+      "contentSource": "pathway",
+      "source": "IWGDF 2023 prevention guidance; confirm wording with the clinical champion",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "key": "sugar_checks",
+      "priority": 2,
+      "elicit": { "en": "How are you checking your blood sugar at home right now?", "es": null },
+      "mustCover": {
+        "en": ["Checks as her care team told her", "Knows which number means call"],
+        "es": null
+      },
+      "reteach": {
+        "en": "Check your sugar as often as your care team told you, and call them if it goes above the number they gave you. Can you tell me that back?",
+        "es": null
+      },
+      "contentSource": "pathway",
+      "appliesTo": "diabetic_only",
+      "source": "ADA Standards of Care in Diabetes; thresholds set by the clinical champion",
+      "reviewedBy": null,
+      "reviewedAt": null
+    }
+  ],
+  "transport": {
+    "minLeadBusinessDays": 2,
+    "source": "TennCare NEMT 'How to Schedule A Ride', revised 06/2026 (rides booked at least two business days before the appointment).",
+    "rideLinesByPlan": [
+      { "plan": "BlueCare", "label": "TennCare ride line (BlueCare, TennCare Select)" },
+      { "plan": "TennCare Select", "label": "TennCare ride line (BlueCare, TennCare Select)" },
+      {
+        "plan": "UnitedHealthcare Community Plan",
+        "label": "TennCare ride line (UnitedHealthcare, Wellpoint)"
+      },
+      { "plan": "Wellpoint", "label": "TennCare ride line (UnitedHealthcare, Wellpoint)" }
+    ]
+  },
+  "supplies": {
+    "checklist": [
+      "Dressings of the type ordered",
+      "Tape or wrap",
+      "Gloves",
+      "Cleanser or saline if ordered",
+      "The offloading boot, shoe or device"
+    ],
+    "verification": "She says they are in the house, or the supplier confirms delivery"
+  },
+  "missedVisit": {
+    "sameDay": [
+      "Reach her the same day (call, then text)",
+      "Find out what got in the way, without blame",
+      "Red-flag screen",
+      "Propose a new visit within 7 days and a ride",
+      "Care manager FYI the same day"
+    ],
+    "handoffWhen": [
+      "Second missed visit in the course (missed_twice)",
+      "Not reached after the retry ladder (unreachable_after_ladder)",
+      "No rebook confirmed by the next business day (booking_failed)"
+    ]
+  },
+  "never": [
+    "Give medication advice or doses (antibiotics, insulin, pain medicine)",
+    "Say what the wound is or is not, or promise it will heal",
+    "Teach wound care that is not in the wound center's written instructions",
+    "Discourage calling 911 or going to the emergency department",
+    "Book, cancel or change anything without the approval the pathway requires"
+  ],
+  "measures": [
+    {
+      "key": "first_visit_kept_14d",
+      "label": "First wound visit kept within 14 days",
+      "formula": "patients with visit 1 attended on or before day 14 ÷ patients enrolled",
+      "primary": true
+    },
+    {
+      "key": "visits_per_patient",
+      "label": "Wound-center visits per patient, days 0 to 90",
+      "formula": "attended wound-center visits in days 0 to 90 ÷ patients enrolled"
+    },
+    {
+      "key": "weekly_cadence_held",
+      "label": "Weekly cadence held",
+      "formula": "patients with no gap longer than 14 days between attended visits, from visit 1 to course end or day 90 ÷ patients with a visit 1"
+    },
+    {
+      "key": "escalations_same_day",
+      "label": "Same-day escalations acknowledged the same day",
+      "formula": "same-day escalations acknowledged by the care manager the same calendar day ÷ same-day escalations (target 100%)"
+    },
+    {
+      "key": "closed_by_heather",
+      "label": "Problems closed without staff time",
+      "formula": "resolution-ledger resolved_alone ÷ problems found (same definition as computeAutonomousResolution)"
+    },
+    {
+      "key": "tcm_eligible",
+      "label": "Transitional care management eligible",
+      "formula": "interactive contact within 2 business days and a face-to-face visit within 7 or 14 days; the billing clinician attests; a Heather-only contact is needs_attestation"
+    }
+  ],
+  "destinations": [
+    {
+      "key": "south_wound_center",
+      "kind": "wound_center",
+      "label": "South Wound Healing Center",
+      "networkStatus": "in_network",
+      "capabilities": ["wound_care"],
+      "payerClasses": [],
+      "schedulingMode": "coordinator_call",
+      "phone": "+15550100101",
+      "demo": true
+    },
+    {
+      "key": "north_wound_center",
+      "kind": "wound_center",
+      "label": "North Wound Healing Center",
+      "networkStatus": "in_network",
+      "capabilities": ["wound_care", "hyperbaric", "limb_preservation"],
+      "payerClasses": [],
+      "schedulingMode": "coordinator_call",
+      "phone": "+15550100102",
+      "demo": true
+    },
+    {
+      "key": "dme_supplier",
+      "kind": "dme_supplier",
+      "label": "Home medical equipment supplier",
+      "networkStatus": "in_network",
+      "capabilities": ["wound_dressings", "offloading_devices"],
+      "payerClasses": [],
+      "schedulingMode": "coordinator_call",
+      "phone": "+15550100103",
+      "demo": true
+    },
+    {
+      "key": "ride_line_bluecare",
+      "kind": "nemt_ride_line",
+      "label": "TennCare ride line (BlueCare, TennCare Select)",
+      "networkStatus": "in_network",
+      "capabilities": ["non_emergency_medical_transport"],
+      "payerClasses": ["medicaid"],
+      "schedulingMode": "coordinator_call",
+      "phone": "+15550100104",
+      "demo": true
+    },
+    {
+      "key": "ride_line_uhc_wellpoint",
+      "kind": "nemt_ride_line",
+      "label": "TennCare ride line (UnitedHealthcare, Wellpoint)",
+      "networkStatus": "in_network",
+      "capabilities": ["non_emergency_medical_transport"],
+      "payerClasses": ["medicaid"],
+      "schedulingMode": "coordinator_call",
+      "phone": "+15550100105",
+      "demo": true
+    },
+    {
+      "key": "south_care_manager",
+      "kind": "care_manager",
+      "label": "South care manager (named at kickoff)",
+      "networkStatus": "in_network",
+      "capabilities": ["care_management"],
+      "payerClasses": [],
+      "schedulingMode": "info_only",
+      "phone": null,
+      "demo": true
+    }
+  ],
+  "sources": [
+    "IWGDF/IDSA guideline on diabetes-related foot infections (2023 update)",
+    "IWGDF 2023 guidelines on peripheral artery disease and on offloading",
+    "ADA Standards of Care in Diabetes, current edition",
+    "TennCare NEMT 'How to Schedule A Ride', revised 06/2026",
+    "methodisthealth.org wound center and limb preservation pages, accessed September 2026",
+    "CMS transitional care management FAQs (99495, 99496)"
+  ]
+}

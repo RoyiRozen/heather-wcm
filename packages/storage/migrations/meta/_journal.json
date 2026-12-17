@@ -1,0 +1,853 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1763579182627,
+      "tag": "0000_brave_namora",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1763923292934,
+      "tag": "0001_reflective_snowbird",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1732618800000,
+      "tag": "0006_add_user_authentication",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1732618900000,
+      "tag": "0007_ensure_users_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1765410000000,
+      "tag": "0010_motivation_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1768600000000,
+      "tag": "0011_campaign_scheduler",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1767146255829,
+      "tag": "0006_pale_human_robot",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1767394408849,
+      "tag": "0007_purple_korg",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1767654513331,
+      "tag": "0008_naive_moon_knight",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1770812241995,
+      "tag": "0009_ambitious_talisman",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1775095264093,
+      "tag": "0010_cold_sage",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1775097010350,
+      "tag": "0011_stormy_hobgoblin",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1775097101499,
+      "tag": "0012_military_may_parker",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1775097793279,
+      "tag": "0013_nosy_toad",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1775097960060,
+      "tag": "0014_wealthy_thena",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1776124800000,
+      "tag": "0032_patient_memory_topic_summaries",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1776211200000,
+      "tag": "0033_protocol_graph_builder",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1776211800000,
+      "tag": "0034_message_feedback_monitoring_score_repair",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1776470400000,
+      "tag": "0035_patient_email_and_message_metadata",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1776499200000,
+      "tag": "0036_public_chat_transcripts_and_terms",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1776585600000,
+      "tag": "0037_call_recordings",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1781222400000,
+      "tag": "0038_pilot",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1781222460000,
+      "tag": "0039_voice_pipeline_turn_metrics",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1781297500000,
+      "tag": "0041_escalation_notification_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1781297560000,
+      "tag": "0042_patient_care_stage",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1781719200000,
+      "tag": "0042_runtime_logs",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1781805600000,
+      "tag": "0043_eval_run_patient_id",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1781892000000,
+      "tag": "0044_conversation_safety_audits",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1783892200000,
+      "tag": "0044_commercial_foundations",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1783123200000,
+      "tag": "0045_patient_status_summary_runs",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1783123260000,
+      "tag": "0045_early_access_leads",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1783430186457,
+      "tag": "0046_pilot_study_instrumentation",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1783787735000,
+      "tag": "0046_patient_memory_v2_full_replacement",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1783447997282,
+      "tag": "0047_patients_organization_id",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1783791600000,
+      "tag": "0048_cadence_recommendations",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1783791660000,
+      "tag": "0049_patient_billing_months",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1783641600000,
+      "tag": "0047_conversation_reviews",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1783728000000,
+      "tag": "0050_care_team_recommendation",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1783728060000,
+      "tag": "0051_third_party_consent_event",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1783790400000,
+      "tag": "0052_cadence_orchestrator_enums",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1783790460000,
+      "tag": "0053_cadence_orchestrator_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1783790520000,
+      "tag": "0054_patient_call_rubrics",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1783791932000,
+      "tag": "0055_developer_review_feedback",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1783885733000,
+      "tag": "0056_touchpoint_call_variant",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1783888248771,
+      "tag": "0057_cadence_new_moves",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1783892300596,
+      "tag": "0058_org_separation",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1783894689274,
+      "tag": "0059_organization_invites",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1783958400000,
+      "tag": "0060_clinical_concerns",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1784044800000,
+      "tag": "0061_recording_playback_audit",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1784048400000,
+      "tag": "0062_dev_protocol_review_runner",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1784563200000,
+      "tag": "0063_streaming_session_end_reason",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1785263042033,
+      "tag": "0064_patient_call_summaries",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1785529382495,
+      "tag": "0065_per_call_structured_summaries",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1785529792295,
+      "tag": "0066_escalation_patient_reported_resolution",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1785532854639,
+      "tag": "0067_fix_call_summary_upsert_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1786109515474,
+      "tag": "0068_clinician_feedback_loop",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1786118455869,
+      "tag": "0069_patient_day_summaries",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1786409201455,
+      "tag": "0070_escalation_notification_log",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1786411374473,
+      "tag": "0071_baseline_weight_as_of",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1786411374474,
+      "tag": "0072_fluid_sodium_targets",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1786411374475,
+      "tag": "0073_medication_discharge_directive",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1786472507750,
+      "tag": "0074_medicine_reference",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1786637149503,
+      "tag": "0075_fluid_restriction_waived",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1786646752691,
+      "tag": "0076_ed_pilot",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1786649535850,
+      "tag": "0077_medicine_appearance",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1786925800626,
+      "tag": "0078_laura_units_disposition_spine",
+      "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1786986677061,
+      "tag": "0081_recording_audit_access_kind",
+      "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1786986678061,
+      "tag": "0079_consumer_agent",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1786986679061,
+      "tag": "0080_consumer_phone_verifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1787084433006,
+      "tag": "0082_medication_access_barrier",
+      "breakpoints": true
+    },
+    {
+      "idx": 70,
+      "version": "7",
+      "when": 1787085393222,
+      "tag": "0083_caregiver_primary_contact",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1787088964679,
+      "tag": "0084_appointment_status_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1787089572612,
+      "tag": "0085_ed_cadence_needs_and_decisions",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1787259983755,
+      "tag": "0086_medication_indication",
+      "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1787260338804,
+      "tag": "0087_baseline_weight_source",
+      "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1787260911599,
+      "tag": "0088_pending_item_fluid_limit",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1787271419563,
+      "tag": "0089_pending_item_add_medication",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1787280375572,
+      "tag": "0090_clinical_studio",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1787281016714,
+      "tag": "0091_clinical_studio_calls",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "7",
+      "when": 1787516592480,
+      "tag": "0092_patient_phone_verified",
+      "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1787517091804,
+      "tag": "0093_user_must_change_password",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1787522823435,
+      "tag": "0094_weight_measurement_quality",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
+      "when": 1787523223281,
+      "tag": "0095_missed_dose_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 83,
+      "version": "7",
+      "when": 1787523439251,
+      "tag": "0096_supplies_and_discharge_items",
+      "breakpoints": true
+    },
+    {
+      "idx": 84,
+      "version": "7",
+      "when": 1787524265597,
+      "tag": "0097_medication_rxnorm_cui",
+      "breakpoints": true
+    },
+    {
+      "idx": 85,
+      "version": "7",
+      "when": 1787524860129,
+      "tag": "0098_escalation_reasoning",
+      "breakpoints": true
+    },
+    {
+      "idx": 86,
+      "version": "7",
+      "when": 1787525059020,
+      "tag": "0099_prescriber_question_item",
+      "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "7",
+      "when": 1787525406348,
+      "tag": "0100_refill_request_item",
+      "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "7",
+      "when": 1787606832440,
+      "tag": "0101_clinical_studio_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1789411648779,
+      "tag": "0102_coordinator_appointment_booking",
+      "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1789867112313,
+      "tag": "0104_appointment_followups",
+      "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "7",
+      "when": 1789915427429,
+      "tag": "0105_ed_transitions_loop",
+      "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "7",
+      "when": 1789915427430,
+      "tag": "0106_patient_navigation_outcomes",
+      "breakpoints": true
+    },
+    {
+      "idx": 93,
+      "version": "7",
+      "when": 1790005244090,
+      "tag": "0103_second_reader_decisions",
+      "breakpoints": true
+    },
+    {
+      "idx": 94,
+      "version": "7",
+      "when": 1790005933028,
+      "tag": "0107_teach_back_attempts",
+      "breakpoints": true
+    },
+    {
+      "idx": 95,
+      "version": "7",
+      "when": 1790021534193,
+      "tag": "0108_inbound_message_media",
+      "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "7",
+      "when": 1790029745061,
+      "tag": "0109_judge_production_scores",
+      "breakpoints": true
+    },
+    {
+      "idx": 97,
+      "version": "7",
+      "when": 1790111422464,
+      "tag": "0110_ed_knowledge_answers",
+      "breakpoints": true
+    },
+    {
+      "idx": 98,
+      "version": "7",
+      "when": 1790111822155,
+      "tag": "0111_ed_teachback_v2_followup_activity",
+      "breakpoints": true
+    },
+    {
+      "idx": 99,
+      "version": "7",
+      "when": 1790354590459,
+      "tag": "0112_sdoh_code_bank",
+      "breakpoints": true
+    },
+    {
+      "idx": 100,
+      "version": "7",
+      "when": 1790445698765,
+      "tag": "0113_care_loops",
+      "breakpoints": true
+    },
+    {
+      "idx": 101,
+      "version": "7",
+      "when": 1790533038571,
+      "tag": "0114_call_tasks",
+      "breakpoints": true
+    },
+    {
+      "idx": 102,
+      "version": "7",
+      "when": 1790720859508,
+      "tag": "0115_llm_usage_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 103,
+      "version": "7",
+      "when": 1791312995893,
+      "tag": "0116_weekly_investigator_report",
+      "breakpoints": true
+    },
+    {
+      "idx": 104,
+      "version": "7",
+      "when": 1792058060996,
+      "tag": "0117_discharge_photos",
+      "breakpoints": true
+    },
+    {
+      "idx": 105,
+      "version": "7",
+      "when": 1792097633596,
+      "tag": "0118_patient_journey_restarts",
+      "breakpoints": true
+    },
+    {
+      "idx": 106,
+      "version": "7",
+      "when": 1792114850754,
+      "tag": "0119_enrollment_scans",
+      "breakpoints": true
+    },
+    {
+      "idx": 107,
+      "version": "7",
+      "when": 1792190054024,
+      "tag": "0120_ed_pilot_program",
+      "breakpoints": true
+    },
+    {
+      "idx": 108,
+      "version": "7",
+      "when": 1792194732133,
+      "tag": "0121_symptom_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 109,
+      "version": "7",
+      "when": 1794184069321,
+      "tag": "0122_nurse_line",
+      "breakpoints": true
+    },
+    {
+      "idx": 110,
+      "version": "7",
+      "when": 1794228792041,
+      "tag": "0123_patient_outreach_stops",
+      "breakpoints": true
+    },
+    {
+      "idx": 111,
+      "version": "7",
+      "when": 1794228792879,
+      "tag": "0124_patient_conversation_summaries",
+      "breakpoints": true
+    },
+    {
+      "idx": 112,
+      "version": "7",
+      "when": 1794229231392,
+      "tag": "0125_call_supervision",
+      "breakpoints": true
+    },
+    {
+      "idx": 113,
+      "version": "7",
+      "when": 1794940277613,
+      "tag": "0126_call_provenance",
+      "breakpoints": true
+    },
+    {
+      "idx": 114,
+      "version": "7",
+      "when": 1795360566949,
+      "tag": "0127_tester_workflow",
+      "breakpoints": true
+    },
+    {
+      "idx": 115,
+      "version": "7",
+      "when": 1795379956802,
+      "tag": "0128_escalation_raised_by",
+      "breakpoints": true
+    },
+    {
+      "idx": 116,
+      "version": "7",
+      "when": 1795383575048,
+      "tag": "0129_triage_decisions",
+      "breakpoints": true
+    },
+    {
+      "idx": 117,
+      "version": "7",
+      "when": 1796852031664,
+      "tag": "0134_fresh_database_backfill",
+      "breakpoints": true
+    },
+    {
+      "idx": 118,
+      "version": "7",
+      "when": 1797013513523,
+      "tag": "0135_call_thinking",
+      "breakpoints": true
+    },
+    {
+      "idx": 119,
+      "version": "7",
+      "when": 1797287889448,
+      "tag": "0136_tester_reply_retries",
+      "breakpoints": true
+    },
+    {
+      "idx": 120,
+      "version": "7",
+      "when": 1797289766764,
+      "tag": "0137_tester_coached_calls",
+      "breakpoints": true
+    }
+  ]
+}

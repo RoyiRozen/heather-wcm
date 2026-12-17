@@ -1,0 +1,46 @@
+# www.medcomm.app: MedComm, after-ER follow-up for health systems
+# Marketing pages are open to all crawlers. App routes carry no public content.
+
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /login
+Disallow: /chat
+Disallow: /join
+Disallow: /signup/quick
+Disallow: /monitor
+Disallow: /api/
+
+# AI and answer-engine crawlers are explicitly welcome on the marketing pages.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://www.medcomm.app/sitemap.xml

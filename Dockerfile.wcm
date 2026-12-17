@@ -1,0 +1,192 @@
+# syntax=docker/dockerfile:1.7
+
+ARG NODE_VERSION=20
+
+FROM node:${NODE_VERSION}-bookworm-slim AS build-dependencies
+WORKDIR /app
+COPY package.json package-lock.json .npmrc ./
+RUN npm ci --include=dev --no-audit --no-fund
+
+FROM build-dependencies AS backend-build
+COPY . .
+RUN npm run build:backend
+# WCM first-time setup (package K): one self-contained file for the migration image.
+# bcrypt is native and installed there; pg-native is optional and never used.
+RUN npx esbuild scripts/wcm-setup.ts --bundle --platform=node --target=node20 --format=cjs \
+      --external:bcrypt --external:pg-native --log-level=warning --outfile=dist/wcm-setup.js
+
+FROM backend-build AS frontend-build
+RUN npm run build:frontend:wcm \
+    && rm -rf apps/dashboard/dist/landing-page apps/dashboard/dist/legal \
+    && rm -f apps/dashboard/dist/cornell-tech.webp \
+      apps/dashboard/dist/methodist.png \
+      apps/dashboard/dist/nsf-icorps.png \
+      apps/dashboard/dist/NW.png \
+      apps/dashboard/dist/NYP.png \
+      apps/dashboard/dist/vite.svg \
+    && ! find apps/dashboard/dist/assets -type f \
+      | grep -Eq '/(ChatPage|PatientApp|LandingPage|SignupPage|EvalsPage|FeedbackReviewPage|LangSmithPage|PlaygroundPage|DevPatientTestingPanel|TranscriptReviewRubric)-' \
+    && ! grep -rqE 'railway\.app|vercel\.app' apps/dashboard/dist \
+    && npm run build:copy-frontend
+
+FROM node:${NODE_VERSION}-bookworm-slim AS production-dependencies
+WORKDIR /app
+COPY package.json package-lock.json .npmrc ./
+RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
+
+# Package E: the local search model (MiniLM, used by the ED knowledge bank) is
+# downloaded here, once, while the image is built. The runtime reads it from
+# /app/search-model (LOCAL_EMBEDDING_MODEL_DIR) and never contacts huggingface.co.
+# The build fails if a file is missing, changed upstream, or gives the wrong size.
+FROM production-dependencies AS search-model
+RUN node <<'EOF'
+const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
+const MODEL = 'Xenova/all-MiniLM-L6-v2';
+const DIR = '/app/search-model';
+const EXPECTED_SHA256 = {
+  'config.json': '7135149f7cffa1a573466c6e4d8423ed73b62fd2332c575bf738a0d033f70df7',
+  'tokenizer.json': 'da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0',
+  'tokenizer_config.json': '9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3',
+  'onnx/model_quantized.onnx': 'afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1',
+};
+(async () => {
+  const t = await import('@xenova/transformers');
+  t.env.cacheDir = DIR;
+  t.env.allowLocalModels = false;
+  const embed = await t.pipeline('feature-extraction', MODEL);
+  const out = await embed('chest pain after I got home', { pooling: 'mean', normalize: true });
+  if (out.data.length !== 384) throw new Error(`search model gave ${out.data.length} numbers, expected 384`);
+  for (const [file, want] of Object.entries(EXPECTED_SHA256)) {
+    const got = crypto.createHash('sha256').update(fs.readFileSync(path.join(DIR, MODEL, file))).digest('hex');
+    console.log(`search-model ${file} sha256 ${got}`);
+    if (got !== want) throw new Error(`search model file ${file} changed upstream`);
+  }
+  console.log('search model ready');
+})().catch((e) => { console.error(e); process.exit(1); });
+EOF
+
+FROM node:${NODE_VERSION}-bookworm-slim AS migration-dependencies
+WORKDIR /app
+COPY deploy/wcm-migration/package.json deploy/wcm-migration/package-lock.json ./
+RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
+
+FROM node:${NODE_VERSION}-bookworm-slim AS artifact-base
+ARG BUILD_SHA=unknown
+ARG BUILD_TIME=unknown
+ARG RELEASE_VERSION=unversioned
+
+LABEL org.opencontainers.image.revision=$BUILD_SHA \
+      org.opencontainers.image.created=$BUILD_TIME \
+      org.opencontainers.image.version=$RELEASE_VERSION
+
+WORKDIR /app
+ENV NODE_ENV=production \
+    PORT=3000 \
+    MEDCOMM_RUNTIME_PROFILE=wcm-pilot \
+    BUILD_SHA=$BUILD_SHA \
+    BUILD_TIME=$BUILD_TIME \
+    RELEASE_VERSION=$RELEASE_VERSION
+
+COPY --from=production-dependencies --chown=node:node /app/node_modules ./node_modules
+COPY --from=production-dependencies --chown=node:node /app/package.json ./package.json
+# Package L: the Amazon RDS certificate bundle, so the database connection can be
+# encrypted AND checked. Use it with
+#   DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DB?sslmode=verify-full&sslrootcert=/app/certs/rds-global-bundle.pem
+# The fingerprint is pinned: when AWS publishes a new bundle the build stops here,
+# and someone updates the line on purpose.
+ADD --checksum=sha256:90a6f1a7978a1b1b096dca6c57511ca48d3b8cf052f8e704baf358f34ea2f21b --chown=node:node \
+    https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem /app/certs/rds-global-bundle.pem
+
+FROM artifact-base AS runtime
+COPY --from=backend-build --chown=node:node /app/dist/apps/api/src ./dist/apps/api/src
+COPY --from=frontend-build --chown=node:node /app/dist/apps/api/frontend ./dist/apps/api/frontend
+COPY --from=backend-build --chown=node:node /app/dist/packages ./dist/packages
+# JSON the compiled code requires by relative path (tsc emits it under dist/config/):
+# demo/stedi-test-mocks.json, ehr-order-kind-map.json, prior-auth-rules.json. Without
+# it the server crashes at startup with "Cannot find module" (found 2026-12-09).
+COPY --from=backend-build --chown=node:node /app/dist/config ./dist/config
+COPY --from=backend-build --chown=node:node /app/packages/storage/migrations ./dist/packages/storage/migrations
+COPY --from=backend-build --chown=node:node /app/knowledge ./knowledge
+# Clinical data tables (where to go, medicine limits, the study instrument, the knowledge
+# bank, chest check, tiers) and the per-site config the runtime reads. The loaders resolve
+# them from /app (one level above dist/) and fail closed when a file is missing.
+COPY --from=backend-build --chown=node:node /app/clinical ./clinical
+COPY --from=backend-build --chown=node:node /app/config/ed-knowledge-sites.json ./config/ed-knowledge-sites.json
+COPY --from=backend-build --chown=node:node /app/config/minute-standards.json ./config/minute-standards.json
+COPY --from=backend-build --chown=node:node /app/docs/escalation_zones_daniels.md ./docs/escalation_zones_daniels.md
+# The search model from the search-model stage, read from disk only (package E).
+COPY --from=search-model --chown=node:node /app/search-model ./search-model
+ENV LOCAL_EMBEDDING_MODEL_DIR=/app/search-model
+
+RUN find /app/dist -type f \( -name '*.map' -o -name '*.d.ts' \) -delete \
+    && rm -f /app/dist/apps/api/src/voice-lab/scenario.js \
+      /app/dist/apps/api/src/voice-lab/store.js \
+      /app/dist/apps/api/src/voice-lab/ws.js \
+    && rm -f /app/dist/apps/api/src/ws/web-client.js \
+      /app/dist/apps/api/src/routes/billing.js \
+      /app/dist/apps/api/src/routes/chat.js \
+      /app/dist/apps/api/src/routes/cron.js \
+      /app/dist/apps/api/src/routes/demo-request.js \
+      /app/dist/apps/api/src/routes/dev.js \
+      /app/dist/apps/api/src/routes/dev-hf-import.js \
+      /app/dist/apps/api/src/routes/evals.js \
+      /app/dist/apps/api/src/routes/feedback.js \
+      /app/dist/apps/api/src/routes/langsmith.js \
+      /app/dist/apps/api/src/routes/partner.js \
+      /app/dist/apps/api/src/routes/playground.js \
+      /app/dist/apps/api/src/routes/signup.js \
+      /app/dist/apps/api/src/routes/study-metrics.js \
+      /app/dist/apps/api/src/routes/transcript-reviews.js \
+      /app/dist/apps/api/src/routes/voice-lab.js \
+      /app/dist/apps/api/src/lib/chat-followups.js \
+      /app/dist/apps/api/src/lib/chat-session-context.js \
+      /app/dist/apps/api/src/lib/chat-session-store.js \
+      /app/dist/apps/api/src/lib/chat-translation.js \
+      /app/dist/apps/api/src/lib/partner-enrollment.js \
+      /app/dist/apps/api/src/lib/partner-webhook.js \
+      /app/dist/apps/api/src/lib/playground-voice-profile.js \
+      /app/dist/apps/api/src/lib/public-chat-tools.js \
+    && mkdir -p /app/tmp \
+    && chown node:node /app/tmp
+USER node
+EXPOSE 3000
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=30s --retries=3 \
+  CMD ["node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+CMD ["node", "dist/apps/api/src/runtime.js"]
+
+FROM node:${NODE_VERSION}-bookworm-slim AS migration
+ARG BUILD_SHA=unknown
+ARG BUILD_TIME=unknown
+ARG RELEASE_VERSION=unversioned
+
+LABEL org.opencontainers.image.revision=$BUILD_SHA \
+      org.opencontainers.image.created=$BUILD_TIME \
+      org.opencontainers.image.version=$RELEASE_VERSION
+
+WORKDIR /app
+ENV NODE_ENV=production \
+    BUILD_SHA=$BUILD_SHA \
+    BUILD_TIME=$BUILD_TIME \
+    RELEASE_VERSION=$RELEASE_VERSION
+
+COPY --from=migration-dependencies --chown=node:node /app/node_modules ./node_modules
+COPY --from=migration-dependencies --chown=node:node /app/package.json ./package.json
+# Package L: the Amazon RDS certificate bundle, so the database connection can be
+# encrypted AND checked. Use it with
+#   DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DB?sslmode=verify-full&sslrootcert=/app/certs/rds-global-bundle.pem
+# The fingerprint is pinned: when AWS publishes a new bundle the build stops here,
+# and someone updates the line on purpose.
+ADD --checksum=sha256:90a6f1a7978a1b1b096dca6c57511ca48d3b8cf052f8e704baf358f34ea2f21b --chown=node:node \
+    https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem /app/certs/rds-global-bundle.pem
+COPY --from=backend-build --chown=node:node /app/dist/packages/storage/src/migrate.js ./dist/packages/storage/src/migrate.js
+COPY --from=backend-build --chown=node:node /app/dist/packages/common/src/logger.js ./dist/packages/common/src/logger.js
+COPY --from=backend-build --chown=node:node /app/dist/packages/common/src/log-file.js ./dist/packages/common/src/log-file.js
+COPY --from=backend-build --chown=node:node /app/packages/storage/migrations ./dist/packages/storage/migrations
+# First-time setup, run after the migration: node dist/wcm-setup.js (scripts/wcm-setup.ts).
+COPY --from=backend-build --chown=node:node /app/dist/wcm-setup.js ./dist/wcm-setup.js
+RUN mkdir -p /app/tmp && chown node:node /app/tmp
+USER node
+CMD ["node", "dist/packages/storage/src/migrate.js"]

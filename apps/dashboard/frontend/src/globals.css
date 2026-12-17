@@ -1,0 +1,541 @@
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Poppins:wght@300;400;500;600;700;800&family=Dancing+Script:wght@400..700&family=Sarala:wght@400;700&display=swap');
+
+/* Tailwind's base, components, and utilities */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Landing: calm motion (paper depth, rise on reveal) */
+@keyframes landing-hero-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes landing-hero-visual-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.landing-paper-shadow {
+  box-shadow:
+    0 1px 2px rgba(17, 17, 17, 0.04),
+    0 8px 24px rgba(17, 17, 17, 0.06),
+    0 28px 56px rgba(78, 123, 166, 0.09);
+}
+
+.landing-paper-shadow-lg {
+  box-shadow:
+    0 2px 4px rgba(17, 17, 17, 0.04),
+    0 14px 36px rgba(17, 17, 17, 0.07),
+    0 48px 90px rgba(78, 123, 166, 0.12);
+}
+
+.landing-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  filter: blur(3px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+
+.landing-hero-copy > * {
+  opacity: 0;
+  animation: landing-hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.landing-hero-copy > *:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.landing-hero-copy > *:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.landing-hero-copy > *:nth-child(3) {
+  animation-delay: 0.26s;
+}
+
+.landing-hero-copy > *:nth-child(4) {
+  animation-delay: 0.34s;
+}
+
+.landing-hero-copy > *:nth-child(5) {
+  animation-delay: 0.42s;
+}
+
+.landing-hero-visual {
+  opacity: 0;
+  animation: landing-hero-visual-in 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+}
+
+/* Supporter logos: a slow carousel. Two identical halves, moved by half. */
+@keyframes landing-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.landing-marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+
+.landing-marquee-track {
+  width: max-content;
+  animation: landing-marquee 42s linear infinite;
+}
+
+.landing-marquee:hover .landing-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .landing-marquee-track {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .landing-marquee-dup {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-hero-copy > *,
+  .landing-hero-visual {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .landing-reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+/* ROI calculator range slider — coral thumb on a brand track */
+.roi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.roi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #F27F68;
+  border: 3px solid #ffffff;
+  box-shadow: 0 1px 6px rgba(17, 17, 17, 0.22);
+  transition: transform 0.15s ease;
+}
+
+.roi-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+.roi-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #F27F68;
+  border: 3px solid #ffffff;
+  box-shadow: 0 1px 6px rgba(17, 17, 17, 0.22);
+}
+
+/* MedComm Color Palette */
+:root {
+  /* brand primitives from Figma */
+  --mc-blush: #D9A7B0;
+  --mc-lavender: #BBBAD9;
+  --mc-sky: #AFCFF1;
+  --mc-peach: #FDB6AA;
+  --mc-coral: #F27F68;
+  --mc-rose: #D99B96;
+  --mc-ink: #464646;
+  --mc-white: #ffffff;
+  /* deepened accents — the only forms allowed for coloured text / white-on-fill */
+  --mc-sky-deep: #4E7BA6;
+  --mc-sky-deeper: #3F6589;
+  --mc-coral-deep: #D2553F;
+
+  /* semantic colors */
+  --bg: #ffffff;
+  --bg-elevated: #F1F7FD;
+  --fg: #111111;
+  --fg-muted: #4b5563;
+  --border: #e5e7eb;
+  /* Interactive colour. Sky itself (#AFCFF1) is a fill: it cannot carry white
+     text or read as a label, so the interactive token is its deepened form. */
+  --brand-primary: var(--mc-sky-deep);
+  --brand-primary-soft: #E6F1FB;
+  --brand-accent: #FDB6AA;
+
+  /* radii */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  /* depth — one soft, slightly cool shadow family across the app */
+  --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.05);
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04), 0 2px 8px -2px rgba(17, 24, 39, 0.06);
+  --shadow-md: 0 2px 4px rgba(17, 24, 39, 0.04), 0 10px 24px -8px rgba(31, 43, 55, 0.14);
+  --shadow-lg: 0 4px 8px rgba(17, 24, 39, 0.04), 0 28px 56px -20px rgba(31, 43, 55, 0.28);
+
+  /* gradients */
+  --mc-grad: linear-gradient(135deg, #FDB6AA 0%, #AFCFF1 100%);
+  /* Dialog/background gradient with subtle swirl from bottom-left to top-right (very light ~15% opacity) */
+  --dialog-grad:
+    /* subtle swirl overlay anchored at bottom-left */
+    conic-gradient(from 210deg at 0% 100%, rgba(255, 255, 255, 0.06) 0deg, rgba(255, 255, 255, 0.00) 60deg, rgba(255, 255, 255, 0.05) 120deg, rgba(255, 255, 255, 0.00) 180deg, rgba(255, 255, 255, 0.04) 240deg, rgba(255, 255, 255, 0.00) 300deg, rgba(255, 255, 255, 0.03) 360deg),
+    /* base diagonal gradient from #AFCFF1 (bottom-left) to #FDB6AA (top-right) */
+    linear-gradient(to top right, rgba(175, 207, 241, 0.15) 0%, rgba(253, 182, 170, 0.15) 100%);
+}
+
+/* Dark mode variables (optional) */
+[data-theme="dark"] {
+  --bg: #0b0b0b;
+  --bg-elevated: rgba(175, 207, 241, 0.12);
+  --fg: #fafafa;
+  --fg-muted: #a3a3a3;
+  --border: #262626;
+  --brand-primary: #7ab7e6;
+  --brand-accent: #f89e8a;
+}
+
+/* Typography + spacing baseline */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  color: var(--fg);
+  background: var(--bg);
+  background-image: var(--dialog-grad);
+  background-attachment: fixed;
+  line-height: 1.6;
+  font-family: 'Poppins', Arial, sans-serif;
+  /* Enforce Poppins everywhere */
+}
+
+.font-handwritten {
+  font-family: 'Dancing Script', cursive !important;
+}
+
+/* Dashboard content zoom (exclude TopBar, which is rendered above this container) */
+.app-content-zoom-container {
+  width: 100%;
+  /* `clip`, not `hidden`: hidden makes this a scroll container, which silently
+     disables `position: sticky` for everything inside the shell. */
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Prefer `zoom` because it scales layout + text like browser zoom. */
+.app-content-zoom {
+  zoom: 0.8;
+  /* 20% zoomed out */
+}
+
+/* Firefox fallback (no `zoom` support): scale via transform while keeping content centered. */
+@supports not (zoom: 1) {
+  .app-content-zoom {
+    position: relative;
+    left: 50%;
+    width: 125%;
+    transform: translateX(-50%) scale(0.8);
+    transform-origin: top center;
+  }
+}
+
+/* Text selection colors */
+::selection {
+  background: var(--brand-accent);
+  color: var(--fg);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.01em;
+  color: var(--mc-ink);
+  margin-bottom: 0.5em;
+}
+
+h1 {
+  font-size: clamp(1.875rem, 1.2rem + 2vw, 2.25rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.5rem);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* Inside the app (not the marketing pages) headings sit on deeper ink and
+   balance their line breaks. */
+/* (Re-pointing --mc-ink rather than setting `color`: a `:where()` rule has zero
+   specificity and would lose to the element rule above.) */
+.cc-root,
+.cc-portal,
+.mc-app {
+  --mc-ink: #1f2b37;
+}
+
+:where(.cc-root, .cc-portal, .mc-app) :where(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+/* Focus styles for accessibility — deepened Sky so the ring is visible on white */
+:focus-visible {
+  outline: 2px solid var(--mc-sky-deep);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Reduced motion friendly */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── App-wide control baseline ────────────────────────────────────────────
+   Scoped to the authenticated shell (`.cc-root`), portalled dialogs
+   (`.cc-portal`) and the sign-in screen (`.mc-app`) so the marketing pages are
+   untouched. `:where()` keeps specificity at a single element, so any utility
+   class on the control still wins — this only fills in what a page left unset. */
+:where(.cc-root, .cc-portal, .mc-app) :where(input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']), select, textarea) {
+  font-family: inherit;
+  border-radius: var(--radius-md);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+:where(.cc-root, .cc-portal, .mc-app) :where(input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']), select, textarea):focus {
+  outline: none;
+  border-color: var(--mc-sky-deep);
+  box-shadow: 0 0 0 3px rgba(167, 207, 242, 0.45);
+}
+
+:where(.cc-root, .cc-portal, .mc-app) :where(input, textarea)::placeholder {
+  color: #9aa1ab;
+  opacity: 1;
+}
+
+:where(.cc-root, .cc-portal, .mc-app) :where(input[type='checkbox'], input[type='radio'], input[type='range']) {
+  accent-color: var(--mc-sky-deep);
+}
+
+:where(.cc-root, .cc-portal, .mc-app) :where(button, [role='button'], a, select, summary) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(.cc-root, .cc-portal, .mc-app) :where(button:disabled) {
+  cursor: not-allowed;
+}
+
+/* Date and time fields on iPhone and iPad Safari only (paper facts PLAN 3.12.2).
+   iOS draws these as a menu button and forces content-box sizing after the
+   cascade, so a full-width field with padding ends about 30px wider than its
+   column (clipped by the card) and its value sits centered. Dropping the native
+   look lets them size like the selects above them, with the value on the left.
+   The native picker still opens on tap. Never add display: block here: a WebKit
+   bug then misplaces the value. Desktop browsers do not match the @supports test. */
+@supports (-webkit-touch-callout: none) {
+  :where(.cc-root, .cc-portal, .mc-app) input[type='date'],
+  :where(.cc-root, .cc-portal, .mc-app) input[type='time'],
+  :where(.cc-root, .cc-portal, .mc-app) input[type='datetime-local'] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(.cc-root, .cc-portal, .mc-app) input[type='date']::-webkit-date-and-time-value,
+  :where(.cc-root, .cc-portal, .mc-app) input[type='time']::-webkit-date-and-time-value,
+  :where(.cc-root, .cc-portal, .mc-app) input[type='datetime-local']::-webkit-date-and-time-value {
+    text-align: left;
+    margin: 0;
+    min-height: 1.375em;
+  }
+}
+
+/* Figures line up in tables and stat tiles */
+:where(.cc-root, .cc-portal) :where(table, .tabular-nums) {
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.cc-root, .cc-portal) :where(th) {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Custom button styles */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white transition-all;
+  background: #1f2b37;
+  border: 1px solid #1f2b37;
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #2a3a4a;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all;
+  background: #fff;
+  border: 1px solid #d3d7de;
+  color: #1f2b37;
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--mc-sky-deep);
+  color: var(--mc-sky-deeper);
+  background: var(--brand-primary-soft);
+}
+
+/* Card style */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Badge gradient */
+.badge-gradient {
+  background: var(--mc-grad);
+  color: #1f2b37;
+  font-weight: 600;
+  border-radius: 9999px;
+  padding: 0.125rem 0.5rem;
+}
+
+/* Brand text gradient — Coral → Sky-deep keeps it legible on white */
+.text-gradient {
+  background: linear-gradient(90deg, #D2553F 0%, #6F6EA8 55%, #4E7BA6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-soft-gradient {
+  /* the signature white → Sky → Peach wash */
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.9) 22%, rgba(175, 207, 241, 0.32) 60%, rgba(253, 182, 170, 0.28) 100%);
+}
+
+/* Scrollbar styling — quiet neutral thumb, no coloured track */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d3d7de transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d3d7de;
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9aa1ab;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Enrollment scan (ENROLLMENT_SCAN): on phones the enrollment page renders at full
+   size, and form fields use 16px so iOS Safari does not zoom in on focus. The class is
+   set only while the enrollment page is open and the feature is on. */
+@media (max-width: 767px) {
+  html.enrollment-page .app-content-zoom { zoom: 1; }
+  html.enrollment-page .app-content-zoom input,
+  html.enrollment-page .app-content-zoom select,
+  html.enrollment-page .app-content-zoom textarea { font-size: 16px; }
+}
+@supports not (zoom: 1) {
+  @media (max-width: 767px) {
+    html.enrollment-page .app-content-zoom { left: auto; width: auto; transform: none; }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "version": "sdoh-code-catalog-v1",
+  "status": "draft",
+  "codeSet": {
+    "name": "ICD-10-CM",
+    "release": "FY2026",
+    "effectiveFrom": "2025-10-01",
+    "effectiveTo": "2026-09-30",
+    "verifiedHow": "Every code and title below was checked as existing and valid for HIPAA transactions in the FY2026 release on 2026-09-25. Re-verify against the FY2027 release before 2026-10-01 traffic is coded; until then those suggestions show 'code set not verified'."
+  },
+  "note": "The closed list of codes the reasoning model may suggest. Anything not listed here cannot become a suggestion. Every row ships reviewedBy: null; a certified coder signs rows. Criteria describe what the PATIENT must convey; the model never infers a code from silence or from Heather's own words.",
+  "codes": [
+    {
+      "code": "Z59.00", "title": "Homelessness unspecified", "domain": "housing", "exclusiveGroup": "housing_status",
+      "captureWhen": "Patient says they are homeless / have no place to live, and does not say whether they sleep in a shelter or unsheltered.",
+      "notWhen": "Patient is housed but worried about losing housing (use Z59.81-).",
+      "summary": "Patient reports homelessness (shelter status not stated).",
+      "rules": ["icd_sdoh_sources", "icd_specificity", "icd_excludes1_housing"], "reviewedBy": null
+    },
+    {
+      "code": "Z59.01", "title": "Sheltered homelessness", "domain": "housing", "exclusiveGroup": "housing_status",
+      "captureWhen": "Patient says they are staying in a shelter, transitional housing, or a motel paid by a program because they have no home.",
+      "notWhen": "Staying temporarily with family or friends while housed elsewhere.",
+      "summary": "Patient reports sheltered homelessness.",
+      "rules": ["icd_sdoh_sources", "icd_excludes1_housing"], "reviewedBy": null
+    },
+    {
+      "code": "Z59.02", "title": "Unsheltered homelessness", "domain": "housing", "exclusiveGroup": "housing_status",
+      "captureWhen": "Patient says they are sleeping outside, in a car, or another place not meant for living.",
+      "notWhen": "Patient is in a shelter (Z59.01).",
+      "summary": "Patient reports unsheltered homelessness.",
+      "rules": ["icd_sdoh_sources", "icd_excludes1_housing"], "reviewedBy": null
+    },
+    {
+      "code": "Z59.811", "title": "Housing instability, housed, with risk of homelessness", "domain": "housing", "exclusiveGroup": "housing_status",
+      "captureWhen": "Patient is housed now but reports an eviction notice, being told to leave, or being unable to pay rent such that they may lose their home.",
+      "notWhen": "General money worry with no stated risk to housing.",
+      "summary": "Patient reports being at risk of losing their housing.",
+      "rules": ["icd_sdoh_sources", "icd_excludes1_housing"], "reviewedBy": null
+    },
+    {
+      "code": "Z59.812", "title": "Housing instability, housed, homelessness in past 12 months", "domain": "housing", "exclusiveGroup": "housing_status",
+      "captureWhen": "Patient is housed now and says they were homeless at some point in the last year.",
+      "notWhen": "Homelessness more than 12 months ago, or timing not stated.",
+      "summary": "Patient reports homelessness within the past 12 months; currently housed.",
+      "rules": ["icd_sdoh_sources", "icd_excludes1_housing"], "reviewedBy": null
+    },
+    {
+      "code": "Z59.819", "title": "Housing instability, housed unspecified", "domain": "housing", "exclusiveGroup": "housing_status",
+      "captureWhen": "Patient is housed but describes unstable housing (moving between places, behind on rent, crowding) without a stated risk of homelessness.",
+      "notWhen": "A more specific Z59.81- or Z59.0- code is supported.",
+      "summary": "Patient reports unstable housing.",
+      "rules": ["icd_sdoh_sources", "icd_specificity", "icd_excludes1_housing"], "reviewedBy": null
+    },
+    {
+      "code": "Z59.11", "title": "Inadequate housing environmental temperature", "domain": "housing_quality", "exclusiveGroup": null,
+      "captureWhen": "Patient says their home has no working heat or cooling, or is too hot/cold to stay in.",
+      "notWhen": "Heat is off because a bill was not paid (Z59.12 and consider Z59.861).",
+      "summary": "Patient reports unsafe indoor temperature at home (no working heat/cooling).",
+      "rules": ["icd_sdoh_sources"], "reviewedBy": null
+    },
+    {
+      "code": "Z59.12", "title": "Inadequate housing utilities", "domain": "housing_quality", "exclusiveGroup": null,
+      "captureWhen": "Patient says electricity, gas, water or phone service at home is shut off or about to be shut off.",
+      "notWhen": "Service works but the patient worries about the bill (Z59.861).",
+      "summary": "Patient reports utilities shut off or at risk of shut-off.",
+      "rules": ["icd_sdoh_sources"], "reviewedBy": null
+    },
+    {
+      "code": "Z59.41", "title": "Food insecurity", "domain": "food", "exclusiveGroup": null,
+      "captureWhen": "Patient says they do not have enough food, skip meals because of money, or worry food will run out before they can buy more.",
+      "notWhen": "Only dislikes the prescribed diet, or cannot afford a special diet but has enough food (consider Z91.110).",
+      "summary": "Patient reports not having enough food.",
+      "rules": ["icd_sdoh_sources"], "reviewedBy": null
+    },
+    {
+      "code": "Z59.82", "title": "Transportation insecurity", "domain": "transportation", "exclusiveGroup": null,
+      "captureWhen": "Patient says they lack a reliable way to get to appointments, the pharmacy or other care (no car, no ride, cannot afford transport, cannot use transit).",
+      "notWhen": "A one-off scheduling conflict, or the patient already has a ride arranged.",
+      "summary": "Patient reports lacking reliable transportation to care.",
+      "rules": ["icd_sdoh_sources"], "reviewedBy": null
+    },
+    {
+      "code": "Z59.861", "title": "Financial insecurity, difficulty paying for utilities", "domain": "financial", "exclusiveGroup": "financial",
+      "captureWhen": "Patient says they are struggling to pay utility bills (electric, gas, water, heat).",
+      "notWhen": "Service already shut off with no mention of cost (Z59.12).",
+      "summary": "Patient reports difficulty paying utility bills.",
+      "rules": ["icd_sdoh_sources", "icd_specificity"], "reviewedBy": null
+    },
+    {
+      "code": "Z59.868", "title": "Other specified financial insecurity", "domain": "financial", "exclusiveGroup": "financial",
+      "captureWhen": "Patient names a specific money problem affecting their health or care (for example cannot afford copays, choosing between bills and medicine) not covered by a more specific row.",
+      "notWhen": "Medication skipped or rationed because of cost (use Z91.120 / Z91.141, which already carry the financial reason).",
+      "summary": "Patient reports a specific financial strain affecting their care.",
+      "rules": ["icd_sdoh_sources", "icd_specificity"], "reviewedBy": null
+    },
+    {
+      "code": "Z59.87", "title": "Material hardship due to limited financial resources, not elsewhere classified", "domain": "financial", "exclusiveGroup": "financial",
+      "captureWhen": "Patient says they cannot afford basic necessities (clothing, a working phone, household items needed for care) and no more specific row applies.",
+      "notWhen": "Food, housing, utilities or medication cost is the problem (use those rows).",
+      "summary": "Patient reports not being able to afford basic necessities.",
+      "rules": ["icd_sdoh_sources", "icd_specificity"], "reviewedBy": null
+    },
+    {
+      "code": "Z59.71", "title": "Insufficient health insurance coverage", "domain": "healthcare_access", "exclusiveGroup": null,
+      "captureWhen": "Patient says they have no insurance, lost coverage, or their plan will not cover needed care or medication.",
+      "notWhen": "A pharmacy or prior-authorization delay the patient expects to resolve.",
+      "summary": "Patient reports inadequate or no health insurance coverage.",
+      "rules": ["icd_sdoh_sources"], "reviewedBy": null
+    },
+    {
+      "code": "Z75.3", "title": "Unavailability and inaccessibility of health-care facilities", "domain": "healthcare_access", "exclusiveGroup": null,
+      "captureWhen": "Patient says there is no clinic, specialist or pharmacy they can reach or that will see them (none nearby, none taking new patients, none accepting their plan).",
+      "notWhen": "The barrier is only transportation (Z59.82).",
+      "summary": "Patient reports no accessible health-care facility for needed care.",
+      "rules": ["icd_sdoh_sources"], "reviewedBy": null
+    },
+    {
+      "code": "Z91.120", "title": "Patient's intentional underdosing of medication regimen due to financial hardship", "domain": "medication_access", "exclusiveGroup": "medication_adherence",
+      "captureWhen": "Patient says they take less than prescribed (skip doses, split pills, stretch a supply) to save money.",
+      "notWhen": "Doses missed by forgetting (Z91.138) or prescription never filled (Z91.141).",
+      "summary": "Patient reports taking less medication than prescribed because of cost.",
+      "pairing": "Add the drug-specific underdosing code (T36-T50, 6th character 6) chosen by the clinician.",
+      "rules": ["icd_sdoh_sources", "icd_underdosing_pairing"], "reviewedBy": null
+    },
+    {
+      "code": "Z91.128", "title": "Patient's intentional underdosing of medication regimen for other reason", "domain": "medication_adherence", "exclusiveGroup": "medication_adherence",
+      "captureWhen": "Patient says they deliberately take less than prescribed for a reason other than cost (side effects, fear, 'I feel fine').",
+      "notWhen": "Cost is the reason (Z91.120).",
+      "summary": "Patient reports deliberately taking less medication than prescribed (non-financial reason).",
+      "pairing": "Add the drug-specific underdosing code (T36-T50, 6th character 6) chosen by the clinician.",
+      "rules": ["icd_sdoh_sources", "icd_underdosing_pairing"], "reviewedBy": null
+    },
+    {
+      "code": "Z91.138", "title": "Patient's unintentional underdosing of medication regimen for other reason", "domain": "medication_adherence", "exclusiveGroup": "medication_adherence",
+      "captureWhen": "Patient says they missed doses unintentionally (forgot, confused about the schedule, ran out before a refill).",
+      "notWhen": "Missed doses due to age-related debility the clinician has documented, or the omission was deliberate.",
+      "summary": "Patient reports unintentionally missing medication doses.",
+      "pairing": "Add the drug-specific underdosing code (T36-T50, 6th character 6) chosen by the clinician.",
+      "rules": ["icd_sdoh_sources", "icd_underdosing_pairing"], "reviewedBy": null
+    },
+    {
+      "code": "Z91.141", "title": "Patient's other noncompliance with medication regimen due to financial hardship", "domain": "medication_access", "exclusiveGroup": "medication_adherence",
+      "captureWhen": "Patient says they did not fill or pick up a prescription because they cannot afford it.",
+      "notWhen": "They filled it but take less to save money (Z91.120).",
+      "summary": "Patient reports not filling a prescription because of cost.",
+      "pairing": "Clinician to confirm whether a drug-specific underdosing code (T36-T50, 6th character 6) also applies.",
+      "rules": ["icd_sdoh_sources", "icd_underdosing_pairing"], "reviewedBy": null
+    },
+    {
+      "code": "Z91.148", "title": "Patient's other noncompliance with medication regimen for other reason", "domain": "medication_adherence", "exclusiveGroup": "medication_adherence",
+      "captureWhen": "Patient says they did not fill, pick up or start a prescription for a reason other than cost (pharmacy access, did not know they needed it, has not had time).",
+      "notWhen": "Cost is the reason (Z91.141), or they are taking it but missing doses (Z91.12-/Z91.13-).",
+      "summary": "Patient reports not filling or starting a prescription (non-financial reason).",
+      "pairing": "Clinician to confirm whether a drug-specific underdosing code (T36-T50, 6th character 6) also applies.",
+      "rules": ["icd_sdoh_sources", "icd_underdosing_pairing"], "reviewedBy": null
+    },
+    {
+      "code": "Z91.110", "title": "Patient's noncompliance with dietary regimen due to financial hardship", "domain": "food", "exclusiveGroup": null,
+      "captureWhen": "Patient says they cannot follow the prescribed diet (low-salt, fluid, diabetic) because the right food costs too much.",
+      "notWhen": "They do not have enough food at all (Z59.41).",
+      "summary": "Patient reports being unable to afford the prescribed diet.",
+      "rules": ["icd_sdoh_sources"], "reviewedBy": null
+    },
+    {
+      "code": "Z60.2", "title": "Problems related to living alone", "domain": "social_support", "exclusiveGroup": null,
+      "captureWhen": "Patient says they live alone AND that this causes a problem for their health or recovery (no one to help, no one would notice if they got worse).",
+      "notWhen": "Patient lives alone with no stated problem.",
+      "summary": "Patient lives alone and reports this is a problem for their recovery.",
+      "rules": ["icd_sdoh_sources"], "reviewedBy": null
+    },
+    {
+      "code": "Z74.2", "title": "Need for assistance at home and no other household member able to render care", "domain": "social_support", "exclusiveGroup": null,
+      "captureWhen": "Patient says they need help at home (bathing, meals, getting around, medications) and no one in the household can provide it.",
+      "notWhen": "A household member helps them.",
+      "summary": "Patient reports needing help at home with no one in the household able to provide it.",
+      "rules": ["icd_sdoh_sources"], "reviewedBy": null
+    },
+    {
+      "code": "Z63.6", "title": "Dependent relative needing care at home", "domain": "social_support", "exclusiveGroup": null,
+      "captureWhen": "Patient says they are the caregiver for a dependent relative at home and it affects their own care (missed appointments, cannot rest).",
+      "notWhen": "Someone else is the patient's caregiver.",
+      "summary": "Patient is caring for a dependent relative at home, affecting their own care.",
+      "rules": ["icd_sdoh_sources"], "reviewedBy": null
+    },
+    {
+      "code": "Z55.6", "title": "Problems related to health literacy", "domain": "literacy", "exclusiveGroup": "literacy",
+      "captureWhen": "Patient says they cannot understand their health information (discharge papers, medication instructions) even after explanation.",
+      "notWhen": "A one-off question answered in the conversation, or a language barrier with an interpreter available.",
+      "summary": "Patient reports difficulty understanding health information.",
+      "rules": ["icd_sdoh_sources"], "reviewedBy": null
+    },
+    {
+      "code": "Z55.0", "title": "Illiteracy and low-level literacy", "domain": "literacy", "exclusiveGroup": "literacy",
+      "captureWhen": "Patient says they cannot read or have great difficulty reading (labels, papers, texts).",
+      "notWhen": "Vision problems are the reason.",
+      "summary": "Patient reports being unable to read or reading with great difficulty.",
+      "rules": ["icd_sdoh_sources"], "reviewedBy": null
+    },
+    {
+      "code": "Z56.0", "title": "Unemployment, unspecified", "domain": "employment", "exclusiveGroup": null,
+      "captureWhen": "Patient says they have lost their job or are unemployed and this affects their health or care.",
+      "notWhen": "Retired, or on planned medical leave.",
+      "summary": "Patient reports unemployment affecting their care.",
+      "rules": ["icd_sdoh_sources"], "reviewedBy": null
+    }
+  ]
+}
